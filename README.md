@@ -7,6 +7,7 @@ Live: https://sakib-ahmad-dev.github.io/bangladesh-districts/
 | District | Page |
 | --- | --- |
 | Sunamganj | https://sakib-ahmad-dev.github.io/bangladesh-districts/sunamganj/ |
+| Bandarban | https://sakib-ahmad-dev.github.io/bangladesh-districts/bandarban/ |
 
 ## Make the next one
 

@@ -21,7 +21,7 @@ const DISTRICTS=[
 {s:"shariatpur",n:["Shariatpur","শরীয়তপুর"],v:"dhaka"},
 {s:"chattogram",n:["Chattogram","চট্টগ্রাম"],v:"chattogram",g:"Chittagong"},
 {s:"coxs-bazar",n:["Cox's Bazar","কক্সবাজার"],v:"chattogram"},
-{s:"bandarban",n:["Bandarban","বান্দরবান"],v:"chattogram"},
+{s:"bandarban",n:["Bandarban","বান্দরবান"],v:"chattogram",ready:1,pic:"bandarban/img/hills.webp",line:["The monkeys' dam, the king's Rajpunyah and hills in the clouds","বানরের বাঁধ, রাজার রাজপুণ্যাহ আর মেঘের পাহাড়"]},
 {s:"rangamati",n:["Rangamati","রাঙ্গামাটি"],v:"chattogram"},
 {s:"khagrachhari",n:["Khagrachhari","খাগড়াছড়ি"],v:"chattogram"},
 {s:"cumilla",n:["Cumilla","কুমিল্লা"],v:"chattogram",g:"Comilla"},
