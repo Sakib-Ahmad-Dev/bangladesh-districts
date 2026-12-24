@@ -67,6 +67,7 @@ Give the live link first, then in a few plain sentences: what the signature chap
 - The signature thing comes first, before the famous sights.
 - Hero text must be easy to read on the picture. They noticed when it was not.
 - Every month in the month picker needs its own words and its own picture. Repeats look like a mistake.
+- A link that leaves the page opens in a new tab: `target="_blank" rel="noopener"`. Links to a part of the same page (`#…`) do not.
 - Drawn people must look whole: no floating heads, stump hands or cut necks. Zoom in on every figure.
 - Do not remake or alter something finished unless asked. Save variations separately.
 - No videos, voices or paid services unless asked, and never store a key in this repo.

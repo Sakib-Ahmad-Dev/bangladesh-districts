@@ -27,6 +27,7 @@ const run=async([W,H])=>{const c=await b.createBrowserContext(),p=await c.newPag
       const over=document.documentElement.scrollWidth-innerWidth;if(over>0)o.push('page is '+over+'px too wide');
       const L=document.documentElement.lang;document.querySelectorAll('h1,h2,h3,p,dt,dd,li,a,button,figcaption,summary,span,text').forEach(e=>{if(e.children.length||e.closest('#credits,#sources,[lang]:not(html)')||e.matches('.huge'))return;const s=e.textContent.trim();if(!s||/^[\d\s,.–-]+$/.test(s))return;if(L==='en'&&bn.test(s))o.push('Bangla in English mode: '+s.slice(0,40));if(L==='bn'&&!bn.test(s))o.push('English in Bangla mode: '+s.slice(0,40))});
       const bar=[...document.querySelectorAll('#bar .name,#bar .go,#bar .lang,#bar .burger')].filter(v).map(e=>e.getBoundingClientRect()).sort((a,b)=>a.left-b.left);if(!document.querySelector('.open'))bar.forEach((r,i)=>{if(r.right>innerWidth+1||i&&r.left<bar[i-1].right-1)o.push('top bar items collide')});
+      document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(h[0]!=='#'&&a.getAttribute('target')!=='_blank')o.push('link does not open in a new tab: '+h)});
       document.querySelectorAll('.menu a').forEach(a=>{if(a.hash&&!document.querySelector(a.hash))o.push('menu link goes nowhere: '+a.hash)});return[...new Set(o)]});
     r.forEach(x=>bad.push(`${t} ${lang}: ${x}`));
     if(home){await p.screenshot({path:`${O}/${t}-${lang}.jpg`,type:'jpeg',quality:80,fullPage:true});console.log('sheet',`${O}/${t}-${lang}.jpg`);continue}
