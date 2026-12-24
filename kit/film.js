@@ -97,8 +97,7 @@ $('#pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 const MON=[['Jan','জানু'],['Feb','ফেব'],['Mar','মার্চ'],['Apr','এপ্রিল'],['May','মে'],['Jun','জুন'],['Jul','জুলাই'],['Aug','আগস্ট'],['Sep','সেপ্টে'],['Oct','অক্টো'],['Nov','নভে'],['Dec','ডিসে']];
 let month=new Date().getMonth();
 // C.months: twelve of {l,t, img,cap,pos} for #yearpic or {l,t, lv,c} for #pond (water level 0 to 1 over land of colour c).
-// Sunamganj uses the older C.year, rows of [season, level], with C.seasons.
-const mon=m=>C.months?C.months[m]:{...C.seasons[C.year[m][0]],lv:C.year[m][1]};
+const mon=m=>C.months[m];
 function monPic(m){const y=$('#yearpic'),{img,pos}=mon(m);let e=y.querySelector(`[data-m="${m}"]`);
   if(!e){e=new Image;e.alt='';e.dataset.m=m;e.loading=m===month?'lazy':'eager';e.src=`img/${img}.webp`;if(pos)e.style.objectPosition=pos;y.prepend(e)}return e}
 function season(m,tap){month=m;const s=mon(m),y=$('#yearpic');

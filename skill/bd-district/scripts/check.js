@@ -52,7 +52,7 @@ const run=async([W,H])=>{const c=await b.createBrowserContext(),p=await c.newPag
       const m=await p.evaluate(()=>{const e=document.querySelector('#yearpic .on');return{t:document.querySelector('#now').textContent.trim(),p:document.querySelector('#yearpic')?e?.src:document.querySelector('#pond')?.style.getPropertyValue('--lv'),ok:!e||e.naturalWidth>0}});
       mo.push(m);if(!m.t||!m.p||!m.ok)bad.push(`${t} ${lang}: month ${i+1} has no ${m.t?'picture':'text'}`);
       if(lang==='bn'&&(W===390||W===1280)){await w(650);ms.push(await(await p.$('#year')).screenshot({type:'jpeg',quality:80}))}}
-    same('t','words',slug==='sunamganj'?warn:bad);same('p','picture',bad); // Sunamganj is the older page and shares words between some months
+    same('t','words',bad);same('p','picture',bad);
     if(ms.length){await grid(ms,W<H?560:330,1900,`${O}/months-${t}.jpg`)}
     // every place opens and has a loaded picture
     const pl=await p.evaluate(async()=>{const o=[];for(const b of[...document.querySelectorAll('#pick button')]){document.querySelector(`#pick [data-i="${b.dataset.i}"]`).click();const i=document.querySelector('#card img');if(i){await i.decode().catch(()=>o.push('picture missing for '+document.querySelector('#card h3').textContent))}const c=document.querySelector('.pin.on circle').getBoundingClientRect(),m=document.querySelector('#map').getBoundingClientRect();if(c.left<m.left||c.right>m.right||c.top<m.top||c.bottom>m.bottom)o.push('pin off the map: '+document.querySelector('#card h3').textContent)}return o});pl.forEach(x=>bad.push(`${t} ${lang}: ${x}`))}
