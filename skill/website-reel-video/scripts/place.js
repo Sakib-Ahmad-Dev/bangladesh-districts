@@ -1,0 +1,6 @@
+// Quiet sounds of a place, listed in video.json as [kind, from, to]: bees, water, birds
+module.exports=(list,SEC,R,wav)=>{const N=SEC*R,l=new Float32Array(N),r=new Float32Array(N);let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,nz=()=>rnd()*2-1,env=(t,a,b,f)=>Math.max(0,Math.min(1,(t-a)/f,(b-t)/f)),pan=(i,v,p)=>{if(i>=0&&i<N){l[i]+=v*(1-p)/2;r[i]+=v*(1+p)/2}};
+ const K={bees(a,b){for(let k=0;k<5;k++){let ph=0,w=0;for(let i=a*R|0;i<b*R;i++){const t=i/R;w+=.0004*(nz()-w);ph+=(185+k*17)*(1+.03*Math.sin(t*(2+k*.7)+k)+w*3)/R;pan(i,.02*(((ph%1)*2-1)*.6+Math.sin(4*Math.PI*ph)*.4)*env(t,a-(a?0:.6),b,.6)*(.55+.45*Math.sin(t*(1.1+k*.5)+k*2)),Math.sin(t*(.8+k*.3)+k))}}},
+ water(a,b){let x=0,y=0,p=0,q=0;for(let i=a*R|0;i<b*R&&i<N;i++){const t=i/R,e=.3*env(t,a,b,.8)*(.6+.4*Math.sin(t*2.1)*Math.sin(t*.9+1));x+=.09*(nz()-x);y+=.012*(x-y);p+=.09*(nz()-p);q+=.012*(p-q);l[i]+=(x-y)*e;r[i]+=(p-q)*e}},
+ birds(a,b){for(let t=a+.2;t<b-.4;t+=.7+rnd()*1.3){const f=2400+rnd()*1100,p=nz()*.7,n=2+(rnd()*3|0);for(let k=0;k<n;k++){let ph=0;const o=(t+k*.13)*R|0,D=.075*R;for(let i=0;i<D;i++){const u=i/D;ph+=2*Math.PI*f*(1+.22*Math.sin(u*Math.PI)-.1*u)/R;pan(o+i,.05*Math.sin(ph)*Math.sin(Math.PI*u)**2,p)}}}}};
+ for(const[k,a,b]of list)K[k]?K[k](a,b):console.log('FIX unknown sound',k);wav('voice/place.wav',l,r)};

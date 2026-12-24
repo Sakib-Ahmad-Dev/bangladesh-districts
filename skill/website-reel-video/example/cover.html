@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="bn"><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400..800&display=swap">
+<style>*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;position:relative;overflow:hidden;color:#fff;font-family:"Anek Bangla";background:radial-gradient(110% 60% at 50% 62%,#2f7ff0,#1257e0 48%,#0a2f8f)}
+h1{position:absolute;left:64px;top:270px;font-weight:800;line-height:1.05;white-space:nowrap}h1 b{display:block;color:#ffc72e;font-weight:800;font-size:236px;letter-spacing:-4px}h1 span{display:block;font-size:112px;font-weight:700;margin-top:-14px}
+svg{position:absolute;left:78px;top:670px;width:760px;height:900px;overflow:visible}path{fill:#0d43bb;stroke:#a9ccff;stroke-width:1.3}path.r{fill:#e5301b;stroke:#fff;stroke-width:2.4}
+#ln{position:absolute;inset:0;width:1080px;height:1920px;left:0;top:0}#ln line{stroke:#fff;stroke-width:6}
+.c{position:absolute;width:276px;height:276px;border-radius:50%;border:9px solid #fff;background-size:cover;background-position:center;box-shadow:0 14px 40px #0007}
+.c i{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);font-style:normal;font-weight:700;font-size:46px;line-height:1;padding:14px 24px 8px;border-radius:40px;background:#fff;color:#0a1633;white-space:nowrap}</style>
+<h1><b>৬৪ জেলা</b><span>এক ওয়েবসাইটে</span></h1><svg id="m"></svg><svg id="ln"></svg>
+<div class="c" data-s="sunamganj" style="left:774px;top:600px;background-image:url(../../sunamganj/img/shimul-red.webp)"><i>সুনামগঞ্জ</i></div>
+<div class="c" data-s="satkhira" style="left:30px;top:1352px;background-image:url(../../satkhira/img/board.webp);background-position:45% 50%"><i>সাতক্ষীরা</i></div>
+<div class="c" data-s="bandarban" style="left:774px;top:1010px;background-image:url(../../bandarban/img/jadi.webp)"><i>বান্দরবান</i></div>
+<script src="../../districts.js"></script><script src="../../bangladesh.js"></script><script>
+const s=document.querySelector('#m'),rd=new Set(DISTRICTS.filter(d=>d.ready).map(d=>d.s));s.setAttribute('viewBox',COUNTRY.box);s.innerHTML=[...COUNTRY.shapes].sort((a,b)=>rd.has(a.s)-rd.has(b.s)).map(x=>`<path data-s="${x.s}" class="${rd.has(x.s)?'r':''}" d="${x.d}"/>`).join('');
+document.querySelector('#ln').innerHTML=[...document.querySelectorAll('.c')].map(c=>{const a=c.getBoundingClientRect(),b=s.querySelector(`[data-s=${c.dataset.s}]`).getBoundingClientRect();return`<line x1="${a.x+138}" y1="${a.y+138}" x2="${b.x+b.width/2}" y2="${b.y+b.height*.4}"/>`}).join('')</script></html>

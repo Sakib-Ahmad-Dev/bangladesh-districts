@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400..700&family=Tiro+Bangla&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}body{width:360px;height:640px;overflow:hidden;background:#071a4d;color:#fff;font-family:"Anek Bangla"}
+.l{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden;opacity:0}
+iframe{border:0;display:block;transform-origin:0 0}
+#blue{width:360px;height:640px;background:radial-gradient(120% 70% at 50% 100%,#2f7ff0,#1257e0 45%,#0a2f8f)}
+.dev{overflow:hidden;background:#fff;box-shadow:0 0 0 5px #0b1020,0 0 0 6px #3a4566,0 24px 50px #0008}
+#cap{position:absolute;left:24px;right:24px;top:88px;z-index:50}
+.c{position:absolute;left:0;right:0;top:0;opacity:0;font-weight:600;font-size:25px;line-height:1.38;text-wrap:balance;text-shadow:0 1px 12px #0009,0 0 3px #0007}
+.c.big{font:400 50px/1.15 "Tiro Bangla"}.c.mid{text-align:center}
+.tag{position:absolute;left:24px;bottom:142px;z-index:50;opacity:0;font-weight:600;font-size:16px;padding:7px 15px;border-radius:20px;background:#fff;color:#0a1633}
+#topshade{width:360px;height:300px;background:linear-gradient(#0009,#0000);z-index:40}
+#end{width:360px;height:640px;z-index:30}#end svg{position:absolute;left:30px;top:268px;width:300px;height:330px;overflow:visible}
+#end path{fill:#0d43bb;stroke:#8fbcff;stroke-width:1}#end path.r{fill:#d92b17;stroke:#fff;stroke-width:2}
+#url{position:absolute;left:18px;right:18px;top:196px;text-align:center;font-weight:700;font-size:20.5px;color:#0a1633;background:#fff;border-radius:30px;padding:12px 0;opacity:0;z-index:51}
+</style></head><body>
+<div class="l" id="blue"></div><div class="l" id="end"><svg></svg></div><div class="l" id="topshade"></div>
+<div id="cap"></div><div id="tags"></div><div id="url">bangladeshdistricts.pages.dev</div>
+<script src="/districts.js"></script><script src="/bangladesh.js"></script>
+<script>
+const $=s=>document.querySelector(s),cl=x=>Math.max(0,Math.min(1,x)),ease=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2,out=x=>1-(1-x)**4;
+// keyframes [time,value], eased between; 'lin' keeps a steady drift
+const kf=(k,t,e=x=>x*x*(3-2*x))=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<=k[i][0]){const u=e((t-k[i-1][0])/(k[i][0]-k[i-1][0]));return k[i-1][1]+(k[i][1]-k[i-1][1])*u}return k.at(-1)[1]};
+const lin=x=>x,win=(t,a,b,f=.45)=>Math.min(cl((t-a)/f),cl((b-t)/f)),fade=(t,a,b,f)=>{const v=win(t,a,b,f);return v*v*(3-2*v)};
+// layers: [id,page,w,h,from,to]  pages only load when their time is needed
+const L=[['hook','satkhira/',360,640,0,3.5,1],['home','./',360,640,3.1,11],['cSun','sunamganj/',360,640,6.4,11.2],['cBan','bandarban/',360,640,6.4,11.2],['cSat','satkhira/',360,640,6.4,11.6],
+ ['sat','satkhira/',360,640,10.9,20.3,1],['path','satkhira/',360,640,19.7,22.6,1],['sunA','sunamganj/',360,640,22.1,31.9,1],['sunB','sunamganj/',360,640,23.7,33.4,1],
+ ['banA','bandarban/',360,640,32.9,39.8,1],['banB','bandarban/',360,640,39.2,44.4,1],['guide','satkhira/',360,640,43.8,55.6],['desk','sunamganj/',1280,800,51.6,55.6]];
+const F={};
+const warp=t=>t<3.9?t*3.1/3.9:t<7?3.1+(t-3.9)*3.2/3.1:t<10.3?6.3+(t-7)*4/3.3:t;
+async function load(a,b){a=warp(a);b=warp(b);
+  await Promise.all(L.filter(l=>l[4]<=b&&l[5]>=a).map(([id,src,w,h,,,clean])=>new Promise(res=>{const d=document.createElement('div');d.className='l';d.id=id;const f=document.createElement('iframe');f.width=w;f.height=h;f.src='/'+src.replace('./','');d.append(f);document.body.insertBefore(d,$('#topshade'));
+    f.onload=async()=>{const D=f.contentDocument,s=D.createElement('style');s.textContent='#now{height:176px}*{transition:none!important;scroll-behavior:auto!important}::-webkit-scrollbar{display:none}'+(clean?'.bar,.rail,.say,.hint,.skip,[data-k^=ibis]{display:none!important}':'.rail,.hint{display:none!important}');D.head.append(s);
+      D.querySelectorAll('[loading=lazy]').forEach(i=>i.loading='eager');
+      if(id==='guide'){for(let m=0;m<12;m++){D.querySelector(`#months [data-i="${m}"]`).click();await new Promise(r=>setTimeout(r,60))}for(let p=0;p<9;p++){D.querySelector(`#pick [data-i="${p}"]`).click();await D.querySelector('#card img').decode().catch(()=>{})}}
+      await D.fonts.ready;await Promise.all([...D.images].map(i=>i.decode().catch(()=>{})));F[id]={d,f,w:f.contentWindow,D};res()}})));
+  await document.fonts.ready;
+}
+function put(id,o,x=0,y=0,s=1,z=1,r=0){const e=F[id]?.d||$('#'+id);if(!e)return;e.style.opacity=o;e.style.visibility=o>.003?'visible':'hidden';e.style.transform=`translate(${x}px,${y}px) scale(${s})`;e.style.zIndex=z;e.style.borderRadius=r+'px'}
+function film(id,T){const g=F[id];if(!g)return;g.w.__v=T*(g.f.width>820?g.f.height*1.35:g.f.height*1.05);g.w.dispatchEvent(new g.w.Event('scroll'));g.w.__step();if(id==='sat'){const e=g.D.querySelector('[data-k=ground]');if(T>.42&&T<.8)e.style.opacity=cl((T-.42)/.22);else if(T>1.66&&T<1.88)e.style.opacity=cl((1.86-T)/.18)}}
+const CAP=[ // start, end, text, class
+ [-1,3.85,'সুন্দরবনে মধুর চাক কীভাবে ভাঙে, দেখেছেন কখনো?'],
+ [4.2,6.8,'৬৪ জেলা নিয়ে একটা ওয়েবসাইট বানাচ্ছি।'],[7.3,10.1,'তিনটা জেলা রেডি, চলেন ঘুরে আসি।'],
+ [11.4,12.9,'সাতক্ষীরা','big'],[13.0,15.12,'গাছতলায় ঘুমাচ্ছে এক পথিক,'],[15.18,17.95,'আর একটা সাপ ফণা তুলে তাকে ছায়া দিচ্ছে!'],[18.15,20.2,'এই গল্প থেকেই গুড়পুকুরের মেলা।'],
+ [22.45,23.85,'সুনামগঞ্জ','big'],[24.0,27.75,'বছরের ছয় মাস চারদিকে শুধু পানি আর পানি।'],[28.05,31.0,'আর কুস্তি হলে তো হাজার হাজার মানুষ মাঠে!'],
+ [33.3,34.5,'বান্দরবান','big'],[34.6,37.25,'বানরের দল লাইন ধরে ছড়া পার হতো,'],[37.3,39.5,'দূর থেকে মনে হতো একটা বাঁধ।'],[39.75,41.9,'সেই থেকেই নাম বান্দরবান।'],
+ [44.5,46.9,'কোথায় ঘুরবেন,'],[47.0,49.4,'কোন মাসে গেলে ভালো,'],[49.5,51.9,'কীভাবে যাবেন,'],[52.1,55.1,'সব এখানেই পাবেন।'],
+ [57.5,60.5,'আপনার জেলাটাও চান? কমেন্টে বলেন।','mid']];
+const TAG=[[20.3,22.2,'সুন্দরবন'],[31.4,33.0,'শিমুল বাগান'],[42.1,43.9,'সাঙ্গু নদী']];
+$('#cap').innerHTML=CAP.map(c=>`<div class="c ${c[3]||''}">${c[2]}</div>`).join('');$('#tags').innerHTML=TAG.map(c=>`<div class="tag">${c[2]}</div>`).join('');
+{const s=$('#end svg'),rd=new Set(DISTRICTS.filter(d=>d.ready).map(d=>d.s));s.setAttribute('viewBox',COUNTRY.box);s.innerHTML=[...COUNTRY.shapes].sort((a,b)=>rd.has(a.s)-rd.has(b.s)).map(x=>`<path class="${rd.has(x.s)?'r':''}" d="${x.d}"/>`).join('')}
+const mid=(D,s,h)=>{const r=D.querySelector(s).getBoundingClientRect();return r.top+D.defaultView.__real()+r.height/2-h};
+function seek(T0){let t=warp(T0);
+  for(const g of Object.values(F))g.D.getAnimations().forEach(a=>{a.pause();a.currentTime=t*1000+3000});
+  // full-screen shots of the site's film
+  put('hook',t<3.5?1-cl((t-3.1)/.4):0,0,0,1,2);film('hook',kf([[0,3.18],[3.5,3.82]],t,lin));
+  put('sat',fade(t,10.95,20.35,.5),0,0,1,6);film('sat',kf([[10.9,.2],[12.2,.3],[13.6,1.02],[17.3,1.42],[18.6,2.05],[20.4,2.6]],t));
+  put('path',fade(t,19.8,22.7,.55),0,0,1,7);film('path',kf([[19.7,4.2],[22.8,4.8]],t,lin));
+  put('sunA',fade(t,22.15,26.1,.5),0,0,1,8);if(t<27)film('sunA',kf([[22.1,0],[26.1,.3]],t,lin));
+  put('sunB',t<27.9?fade(t,25.5,99,.5):fade(t,-9,28.2,.4),0,0,1,9);if(t<30)film('sunB',kf([[25.4,2.2],[28.3,2.7]],t,lin));
+  if(t>=27.7&&t<31.7){put('sunA',fade(t,27.75,31.75,.45),0,0,1,10);film('sunA',kf([[27.7,.93],[31.8,1.43]],t,lin))}
+  if(t>=31.2){put('sunB',fade(t,31.25,33.4,.45),0,0,1,11);film('sunB',kf([[31.2,5.08],[33.5,5.5]],t,lin))}
+  put('banA',fade(t,32.95,39.8,.5),0,0,1,12);film('banA',kf([[32.9,0],[39.9,.44]],t,lin));
+  put('banB',fade(t,39.3,44.4,.5),0,0,1,13);film('banB',kf([[39.2,2.02],[41.6,2.58],[42.3,3.12],[44.5,3.6]],t));
+  // the site itself, on a phone and a computer
+  put('blue',Math.max(fade(t,3.1,11.5,.4),t>43.9?cl((t-43.9)/.45):0),0,0,1,t<20?1:14);
+  const P=.66,px=(360-360*P)/2;
+  {const i=out(cl((t-3.5)/.9)),o=ease(cl((t-6.25)/.55));put('home',i*(1-o),px,196+(1-i)*380-o*60,P,20,34);if(F.home){F.home.d.className='l dev';F.home.w.__v=null;F.home.w.scrollTo(0,kf([[4.3,0],[6.1,250]],t))}}
+  [['cSun',-32,.42,.12,21],['cBan',240,.42,.24,21],['cSat',90,.5,0,22]].forEach(([id,x,s,dl,z])=>{const i=out(cl((t-6.75-dl)/.95));if(!F[id])return;F[id].d.className='l dev';film(id,kf([[7.4,0],[10.6,.2]],t));
+    if(id==='cSat'){const g=ease(cl((t-10.2)/.85));put(id,i*(1-cl((t-11.1)/.4)),x*(1-g),(235+(1-i)*420)*(1-g),s+(1-s)*g,z,46*(1-g))}
+    else put(id,i*(1-cl((t-10.2)/.4)),x,268+(1-i)*420,s,z,46)});
+  if(F.guide){const g=F.guide,i=out(cl((t-44)/.9)),d=ease(cl((t-51.7)/.9));g.d.className='l dev';g.w.__v=null;
+    if(!g.y){g.D.querySelector('#pick [data-i="5"]').click();g.D.querySelector('#months [data-i="3"]').click();g.y=[mid(g.D,'#map',300),mid(g.D,'#card img',250),mid(g.D,'#months',215),mid(g.D,'#trip',0)];g.p=g.m=null}
+    const p=t<45.1?0:5,m=t<48?3:t<48.8?8:11;
+    if(g.p!==p){g.p=p;g.D.querySelector(`#pick [data-i="${p}"]`).click()}if(g.m!==m){g.m=m;g.D.querySelector(`#months [data-i="${m}"]`).click()}
+    {const Y=[[3,0],[8,48],[11,48.8]];g.D.querySelectorAll('#yearpic img').forEach(e=>{const k=Y.findIndex(y=>y[0]==e.dataset.m);e.style.opacity=k<0?0:cl((t-Y[k][1])/.4);e.style.zIndex=k+1});const c=g.D.querySelector('#yearpic .cap');if(c)c.style.zIndex=9}
+    const tr=g.D.querySelector('#trip').getBoundingClientRect().top+g.w.__real();
+    g.w.scrollTo(0,kf([[44,g.y[0]-60],[44.8,g.y[0]],[45.3,g.y[0]],[45.9,g.y[1]],[46.8,g.y[1]],[47.4,g.y[2]],[49.5,g.y[2]],[50.1,tr-40],[51.8,tr+110]],t));g.w.__step();
+    const q=ease(cl((t-55)/.5));put('guide',i*(1-q),px+d*112,170+(1-i)*430+d*188,P-d*.28,24,34)}
+  if(F.desk){const i=out(cl((t-51.8)/.9)),q=ease(cl((t-55)/.5));F.desk.d.className='l dev';film('desk',kf([[51.6,2.3],[55.6,2.72]],t,lin));const en=t>=53.7;if((F.desk.D.documentElement.lang==='en')!==en)F.desk.D.querySelector('#lang').click();put('desk',i*(1-q),17,175+(1-i)*300,.2547,23,30)}
+  {const i=ease(cl((t-55.1)/.7));put('end',i,0,0,1,30);$('#end svg').style.transform=`scale(${.92+.08*out(cl((t-55.1)/1.6))+.05*cl((t-55.1)/5)})`}
+  const u=out(cl((t-55.4)/.7));$('#url').style.opacity=u;$('#url').style.transform=`translateY(${(1-u)*24}px)`;
+  put('topshade',Math.max(fade(t,-1,3.5,.4),fade(t,11.2,44.1,.4)),0,0,1,40);
+  document.documentElement.scrollTop=document.body.scrollTop=0;document.querySelectorAll('.l').forEach(e=>e.scrollTop=e.scrollLeft=0);
+  t=T0;document.querySelectorAll('.c').forEach((e,i)=>{const[a,b]=CAP[i],o=fade(t,a,b,.3);e.style.opacity=o;e.style.transform=`translateY(${(1-out(cl((t-a)/.5)))*16}px)`;e.style.top=e.classList.contains('mid')?'14px':e.classList.contains('big')?'10px':'0'});
+  document.querySelectorAll('.tag').forEach((e,i)=>{const[a,b]=TAG[i];e.style.opacity=fade(t,a,b,.3)});
+}
+</script></body></html>

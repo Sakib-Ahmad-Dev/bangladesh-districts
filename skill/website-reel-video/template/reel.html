@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400..800&family=Tiro+Bangla&display=swap">
+<style>
+/* TODO: the site's own colours and fonts */
+:root{--bg:radial-gradient(120% 70% at 50% 100%,#2f7ff0,#1257e0 45%,#0a2f8f);--ink:#0a1633}
+*{box-sizing:border-box;margin:0}body{width:360px;height:640px;overflow:hidden;background:var(--bg);color:#fff;font-family:"Anek Bangla"}
+.l{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden;opacity:0}iframe{border:0;display:block}
+.dev{overflow:hidden;background:#fff;box-shadow:0 0 0 5px #0b1020,0 0 0 6px #3a4566,0 24px 50px #0008}
+#cap{position:absolute;left:24px;right:24px;top:88px;z-index:99}
+.c{position:absolute;left:0;right:0;top:0;opacity:0;font-weight:600;font-size:25px;line-height:1.38;text-wrap:balance;text-shadow:0 1px 12px #0009,0 0 3px #0007}
+.c.big{font:400 50px/1.15 "Tiro Bangla"}.c.mid{text-align:center;top:14px}
+.tag{position:absolute;left:24px;bottom:142px;z-index:98;opacity:0;font-weight:600;font-size:16px;padding:7px 15px;border-radius:20px;background:#fff;color:var(--ink)}
+#topshade{width:360px;height:300px;background:linear-gradient(#0009,#0000)}
+#end{width:360px;height:640px;background:var(--bg)}#url{position:absolute;left:18px;right:18px;top:196px;text-align:center;font-weight:700;font-size:20.5px;color:var(--ink);background:#fff;border-radius:30px;padding:12px 0}
+</style></head><body>
+<div class="l" id="end"><div id="url">TODO.example</div></div>
+<div class="l" id="topshade"></div><div id="cap"></div><div id="tags"></div>
+<script src="kit.js"></script><script>
+// Shots in order, later ones on top. Let a full shot start about half a second before the one under it ends.
+// scroll: [time, pixels | '#id' | ['#id', distance from the top] | (win,doc)=>pixels]     act: [time, (win,doc)=>{...}]
+REEL({
+ shots:[
+  {page:'index.html',look:'full',from:0,to:4.1,scroll:[[0,0],[4.1,120]]},
+  {page:'index.html',look:'phone',from:3.9,to:12,scroll:[[5,0],[8,600],[12,900]]},
+  {page:'index.html',look:'desktop',from:11.8,to:20,scroll:[[13,0],[20,900]]},
+  {el:'#end',from:55,to:60,last:1}
+ ],
+ tags:[],             // [from, to, 'place name']
+ extra(t){}           // anything special, worked out from t alone
+});
+</script></body></html>

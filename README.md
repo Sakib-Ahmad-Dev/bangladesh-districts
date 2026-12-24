@@ -32,6 +32,7 @@ The tools need macOS, Node, Python 3 and Google Chrome.
 - `kit/`: the engine and look every district shares
 - `<district>/`: one district's scenes, words, map, colours and pictures
 - `skill/bd-district/`: instructions, template and tools
+- `skill/website-reel-video/`: makes a vertical promo video of any website. Link it the same way: `ln -s "$PWD/skill/website-reel-video" ~/.claude/skills/website-reel-video`
 
 There is no build step. To see it locally run `python3 -m http.server 4173` and open http://localhost:4173.
 
