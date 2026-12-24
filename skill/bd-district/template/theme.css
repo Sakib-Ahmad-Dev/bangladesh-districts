@@ -1,0 +1,11 @@
+/* TODO say in one line where these colours come from in {{EN}} */
+:root{
+  --blue:#1257e0;   /* TODO main colour: stage, map, year band */
+  --deep:#071a4d;   /* history band and footer */
+  --red:#d92b17;    /* culture band, chosen pin */
+  --gold:#f5b51e;   /* highlights; must carry dark text */
+  --sig:#0d5a34; --sig1:#1a7346; --sig2:#c22513;   /* signature chapter */
+  --mist:#06153f; --mapline:#0b3da5; --maptext:#cfe0ff; --pale:#b9c8e6;
+}
+.ground{--edge:#3fc1fe}                      /* sky colour at the top of the ground picture */
+.landmark{width:calc(var(--u)*100)}

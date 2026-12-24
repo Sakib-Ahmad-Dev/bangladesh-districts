@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+__pycache__/
+work/
+skill/bd-district/scripts/paint

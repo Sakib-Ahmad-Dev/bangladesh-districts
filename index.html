@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Districts of Bangladesh</title>
+<meta name="description" content="A painted journey through the districts of Bangladesh, one at a time. In Bangla and English.">
+<meta property="og:title" content="বাংলাদেশের জেলা">
+<meta property="og:description" content="নদী, পাহাড়, গান আর মানুষের গল্প, এক এক করে সব জেলা">
+<meta property="og:image" content="https://sakib-ahmad-dev.github.io/bangladesh-districts/sunamganj/img/haor.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="kit/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400..700&family=Tiro+Bangla&display=swap">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<header id="bar"><button class="lang" id="lang" lang="en">English</button></header>
+<main>
+  <section class="sky">
+    <div class="words">
+      <h1 data-bn="বাংলাদেশের চৌষট্টি জেলা">The 64 districts of Bangladesh</h1>
+      <p data-bn="প্রতিটি জেলার নিজের নদী আছে, নিজের গান আছে, নিজের গল্প আছে। এক এক করে সব জেলার পাতা তৈরি হচ্ছে। মানচিত্রের লাল জেলায় ছুঁয়ে যাত্রা শুরু করুন।">Each has its own rivers, its own songs and its own stories. Their pages are being made one at a time. Touch a red district on the map to begin.</p>
+    </div>
+    <div class="map"><svg id="country" role="group" aria-label="Map of Bangladesh"></svg><p id="which" aria-live="polite"></p></div>
+    <div class="river" aria-hidden="true"><img src="sunamganj/img/boat.webp" alt=""></div>
+  </section>
+  <section class="open" id="open"></section>
+  <section class="all">
+    <h2 data-bn="বিভাগ অনুযায়ী জেলা">Districts by division</h2>
+    <p id="count"></p>
+    <div id="divisions"></div>
+  </section>
+</main>
+<footer><p data-bn="এটি একটি স্বাধীন উদ্যোগ, সরকারি ওয়েবসাইট নয়। মানচিত্রের সীমারেখা geoBoundaries থেকে নেওয়া। ছবির কৃতিত্ব প্রতিটি জেলার পাতায় দেওয়া আছে।">An independent project, not a government website. Map outlines come from geoBoundaries. Picture credits are on each district's page.</p></footer>
+<script src="districts.js"></script>
+<script src="bangladesh.js"></script>
+<script src="home.js"></script>
+</body>
+</html>
