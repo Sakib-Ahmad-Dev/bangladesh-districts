@@ -1,0 +1,13 @@
+# Districts of Bangladesh (বাংলাদেশের জেলা)
+
+> An independent guide to the districts of Bangladesh in Bangla and English, made one district at a time. Each has places to visit, what happens in each month, people, history, how to get there, and a list of sources. It is not a government website.
+
+## Districts
+
+- [Sunamganj (সুনামগঞ্জ)](https://bangladeshdistricts.pages.dev/sunamganj/guide.txt): Haors, hills, kusti and Hason Raja's songs. Page for visitors: https://bangladeshdistricts.pages.dev/sunamganj/
+- [Bandarban (বান্দরবান)](https://bangladeshdistricts.pages.dev/bandarban/guide.txt): The monkeys' dam, the king's Rajpunyah and hills in the clouds. Page for visitors: https://bangladeshdistricts.pages.dev/bandarban/
+- [Satkhira (সাতক্ষীরা)](https://bangladeshdistricts.pages.dev/satkhira/guide.txt): A snake that gave shade, a fair, and the honey hunters of the Sundarbans. Page for visitors: https://bangladeshdistricts.pages.dev/satkhira/
+
+## About
+
+- [Contact](https://bangladeshdistricts.pages.dev/contact/): the maker of this site also builds websites for people and organisations

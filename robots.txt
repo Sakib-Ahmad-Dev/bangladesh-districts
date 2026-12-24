@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /skill/
+
+Sitemap: https://bangladeshdistricts.pages.dev/sitemap.xml

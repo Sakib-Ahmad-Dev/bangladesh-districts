@@ -55,7 +55,7 @@ It opens the page at five sizes in both languages, lists what to fix and saves c
 
 ### 6. Publish
 
-In `districts.js` give the district `ready:1`, `pic:"<slug>/img/<name>.webp"` and `line:["…","…"]`. The home page updates itself from that. Add its row to the table in `README.md`. Run `node S/scripts/check.js home`, then commit and push only that work. Asking for a district page is the go-ahead to publish it to this repo; if the user says to hold, stop before the push. Commit with the repo's own git identity (a no-reply address): never put the user's email in public files or commits. Pages takes a minute or two; confirm the live page and its pictures load before giving the link.
+In `districts.js` give the district `ready:1`, `pic:"<slug>/img/<name>.webp"` and `line:["…","…"]`. The home page updates itself from that. Add its row to the table in `README.md`. Run `node S/scripts/find.js` (again after any later text change): it writes the sitemap, `llms.txt`, each `guide.txt` and the plain home page links that Google and AI tools read. Run `node S/scripts/check.js home`, then commit and push only that work. Asking for a district page is the go-ahead to publish it to this repo; if the user says to hold, stop before the push. Commit with the repo's own git identity (a no-reply address): never put the user's email in public files or commits. Pages takes a minute or two; confirm the live page and its pictures load before giving the link.
 
 ### 7. Report
 
