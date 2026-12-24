@@ -17,13 +17,20 @@ const PLACES=[
  {"n": ["Keokradong", "কেওক্রাডং"], "ll": [21.9498, 92.5145], "img": "keok", "t": ["Long taught as the country’s highest peak, at 967 metres on the army’s sign. Saka Haphong, further south, is higher.", "বহুদিন দেশের সর্বোচ্চ চূড়া বলে পরিচিত। সেনাবাহিনীর ফলকে উচ্চতা ৯৬৭ মিটার। তবে আরও দক্ষিণের সাকা হাফং এর চেয়ে উঁচু।"], "w": ["Closed since 19 December 2026, until further notice", "১৯ ডিসেম্বর ২০২৬ থেকে বন্ধ, পরবর্তী নির্দেশ না দেওয়া পর্যন্ত"], "h": ["In open times, a walk up from Boga Lake", "স্বাভাবিক সময়ে বগালেক থেকে হেঁটে"]},
  {"n": ["Nafakhum", "নাফাখুম"], "ll": [21.7203, 92.5337], "img": "nafa", "t": ["The Remakri river drops 25 to 30 feet here. In Marma, nafa is a big river catfish.", "রেমাক্রি নদী এখানে ২৫ থেকে ৩০ ফুট নিচে ঝাঁপ দেয়। মারমা ভাষায় ‘নাফা’ মানে বাঘাইড় মাছ।"], "w": ["Closed since 19 December 2026, until further notice", "১৯ ডিসেম্বর ২০২৬ থেকে বন্ধ, পরবর্তী নির্দেশ না দেওয়া পর্যন্ত"], "h": ["In open times, boat from Thanchi to Remakri, then about two hours on foot", "স্বাভাবিক সময়ে থানচি থেকে নৌকায় রেমাক্রি, তারপর ঘণ্টা দুয়েক হাঁটা"]}];
 
-const SEASONS={
- cool:{"l": ["Winter", "শীত"], "t": ["Mist fills the valleys at dawn. In January jhum families start clearing the slopes for the new year.", "ভোরে উপত্যকা ভরে থাকে কুয়াশায়। জানুয়ারিতে শুরু হয় নতুন জুমের জঙ্গল কাটা।"]},
- spring:{"l": ["Fire, seed and Sangrai", "আগুন, বীজ আর সাংগ্রাই"], "t": ["The cut slopes are burned in March, and seed goes in after the first rain. In mid-April the Marma throw water to welcome their new year.", "ফাল্গুন-চৈত্রে পোড়ানো হয় জুম, বৈশাখের প্রথম বৃষ্টির পর বীজ বোনা। এপ্রিলের মাঝামাঝি পানি ছিটিয়ে নতুন বছর বরণ করেন মারমারা।"]},
- rain:{"l": ["Rain", "বর্ষা"], "t": ["The hills are at their greenest and the streams are loud. Slopes slip and roads close, so do not go up in heavy rain.", "পাহাড় সবচেয়ে সবুজ, ঝিরি ভরা। তবে পাহাড় ধসে, রাস্তাও বন্ধ হয়। টানা বৃষ্টিতে ওপরে যাবেন না।"]},
- harvest:{"l": ["Harvest", "জুমের ধান কাটা"], "t": ["The slopes turn gold. Families cut the rice from their jhum houses, and the new-rice feast follows.", "পাহাড় সোনালি হয়ে ওঠে। জুমঘরে থেকে ধান কাটে পরিবারগুলো, তারপর ঘরে ঘরে নবান্ন।"]}};
-// January to December
-const YEAR=[["cool", 0], ["cool", 0], ["spring", 0], ["spring", 0], ["spring", 0], ["rain", 0], ["rain", 0], ["rain", 0], ["harvest", 0], ["harvest", 0], ["cool", 0], ["cool", 0]];
+// January to December. cap: place and date of the picture. pos: what stays in view on a phone
+const MONTHS=[
+ {"l": ["Choosing a slope", "পাহাড় বাছাই"], "t": ["The jhum year begins. Families pick a slope and start cutting back the undergrowth.", "জুমের বছর শুরু। কোন পাহাড়ে এবার জুম হবে, তা ঠিক করে জঙ্গল কাটা শুরু করে পরিবারগুলো।"], "img": "m01", "cap": ["Debotakhum, January 2024", "দেবতাখুম, জানুয়ারি ২০২৪"], "pos": "42% 60%"},
+ {"l": ["Drying in the sun", "রোদে শুকানো"], "t": ["The cut branches and grass lie on the slopes to dry. The hills are turning from green to brown.", "কাটা ডালপালা আর লতাপাতা পড়ে থাকে ঢালে, রোদে শুকায়। পাহাড়ের সবুজ মুছে বাদামি রং ধরে।"], "img": "m02", "cap": ["Nilgiri, February 2019", "নীলগিরি, ফেব্রুয়ারি ২০১৯"], "pos": "35% 40%"},
+ {"l": ["Fire on the hills", "জুমে আগুন"], "t": ["The dry slopes are burned. First a strip 10 to 12 yards wide is cleared all round, so the fire does not run into the forest.", "শুকনো জুমে আগুন দেওয়া হয়। তার আগে চারপাশে ১০-১২ গজ জায়গা ফাঁকা রাখা হয়, আগুন যেন বনে না ছড়ায়।"], "img": "m03", "cap": ["The Sangu at Thanchi, March 2019", "থানচিতে সাঙ্গু, মার্চ ২০১৯"], "pos": "45% 60%"},
+ {"l": ["Sangrai", "সাংগ্রাই"], "t": ["The Marma new year. In 2026 the procession was on the 13th and the water throwing on the 15th. After the first rain, sowing starts.", "মারমাদের নববর্ষ। ২০২৬ সালে শোভাযাত্রা হয়েছে ১৩ এপ্রিল, পানি খেলা ১৫ এপ্রিল। প্রথম বৃষ্টি নামলেই জুমে বীজ বোনা শুরু।"], "img": "sangrai", "cap": ["Sangrai in Bandarban, April 2022", "বান্দরবানে সাংগ্রাই, এপ্রিল ২০২২"], "pos": "62% 50%"},
+ {"l": ["Sowing", "বীজ বোনা"], "t": ["Small holes are cut in the burnt earth with a dao. Rice, maize, sesame, cotton and marfa all go in together.", "পোড়া মাটিতে দা দিয়ে ছোট ছোট গর্ত। একসঙ্গে পড়ে ধান, ভুট্টা, তিল, তুলা আর মারফার বীজ।"], "img": "m05", "cap": ["Nilgiri, May 2024", "নীলগিরি, মে ২০২৪"], "pos": "55% 70%"},
+ {"l": ["Looking after the field", "জুমের যত্ন"], "t": ["Sowing is over by the middle of the month. Now come three or four months of tending the crop.", "মাসের মাঝামাঝি বীজ বোনা শেষ। এবার তিন-চার মাস ধরে চলবে জুমের পরিচর্যা।"], "img": "m06", "cap": ["The golden Jadi from above, June 2020", "ওপর থেকে সোনালি জাদি, জুন ২০২০"], "pos": "40% 42%"},
+ {"l": ["Rain and mangoes", "বৃষ্টি আর আম"], "t": ["The local rangwai mango ripens. Heavy rain also brings landslides: in July 2026 every tourist spot was shut for days.", "পাকে পাহাড়ের নিজের জাতের রাংগোয়াই আম। ভারী বৃষ্টিতে পাহাড়ও ধসে। ২০২৬ সালের জুলাইয়ে কয়েক দিন সব পর্যটনকেন্দ্র বন্ধ ছিল।"], "img": "ghor", "cap": ["A jhum house, July 2024", "জুমঘর, জুলাই ২০২৪"], "pos": "68% 65%"},
+ {"l": ["Guarding the rice", "ধান পাহারা"], "t": ["The first rice begins to ripen. Families keep watch from a raised hut in the field, so that elephants and other animals do not spoil it.", "ধানে পাক ধরতে শুরু করে। হাতি বা অন্য প্রাণী যেন ফসল নষ্ট না করে, তাই জুমের মাঝে টংঘর তুলে পাহারা চলে।"], "img": "m08", "cap": ["The Sangu from Milonchhari, August 2018", "মিলনছড়ি থেকে সাঙ্গু, আগস্ট ২০১৮"], "pos": "82% 55%"},
+ {"l": ["Harvest", "ধান কাটা"], "t": ["Some families move to the jhum house for a whole month. They cut, thresh and dry the rice there, then carry it home.", "অনেকে সপরিবার জুমঘরে গিয়ে ওঠেন, থাকেন মাসখানেক। ধান কাটা, মাড়াই, শুকানো সেরে তবেই ঘরে ফেরা।"], "img": "m09", "cap": ["Nilachal after rain, September 2017", "বৃষ্টির পর নীলাচল, সেপ্টেম্বর ২০১৭"], "pos": "80% 60%"},
+ {"l": ["Lanterns and a chariot", "ফানুস আর রথ"], "t": ["At Prabarana, the full moon of Ashwin, the Marma send up paper lanterns and float a chariot on the Sangu. The date moves with the moon.", "আশ্বিনী পূর্ণিমায় প্রবারণা, মারমারা বলেন ওয়াগ্যোয়াই পোয়ে। আকাশে ওড়ে ফানুস, রথ ভাসে সাঙ্গুতে। তারিখ বদলায় চাঁদের হিসাবে।"], "img": "m10", "cap": ["Keokradong, October 2014", "কেওক্রাডং, অক্টোবর ২০১৪"], "pos": "50% 60%"},
+ {"l": ["New rice", "নতুন ধানের নবান্ন"], "t": ["The harvest is home. From house to house, people celebrate the new jhum rice with nabanna.", "ধান উঠে গেছে ঘরে। জুমের নতুন চালে এখন ঘরে ঘরে নবান্ন।"], "img": "m11", "cap": ["Near Keokradong, November 2019", "কেওক্রাডংয়ের কাছে, নভেম্বর ২০১৯"], "pos": "70% 75%"},
+ {"l": ["Winter on the river", "শীতের সাঙ্গু"], "t": ["Cold nights and clear days. Check before you go: since 19 December 2026 travel to Ruma, Thanchi and Rowangchhari has been banned.", "রাতে শীত, দিনে ঝকঝকে রোদ। যাওয়ার আগে খোঁজ নিন: ১৯ ডিসেম্বর ২০২৬ থেকে রুমা, থানচি ও রোয়াংছড়িতে ভ্রমণ বন্ধ।"], "img": "m12", "cap": ["The Sangu at Tindu, December 2021", "তিন্দুতে সাঙ্গু, ডিসেম্বর ২০২১"], "pos": "78% 60%"}];
 
 const HISTORY=[
  [["1804", "১৮০৪"], ["The Bohmong royal family settles here under Kong Hla Prue. The place has no name yet.", "কং হ্লা প্রুর সময়ে বোমাং রাজপরিবার এখানে বসতি গড়ে। জায়গাটির তখনো কোনো নাম নেই।"]],
@@ -67,6 +74,10 @@ const SOURCES=[
  ["bdnews24: Menlay Mro’s alphabet", "https://bangla.bdnews24.com/bangladesh/fb1c8fa96f93"],
  ["bdnews24: jhum harvest and jhum houses", "https://bangla.bdnews24.com/samagrabangladesh/7vn31xpxt9"],
  ["The Daily Star Bangla: jhum rice and nabanna", "https://bangla.thedailystar.net/news/bangladesh/news-624681"],
+ ["Ittefaq: sowing the jhum", "https://www.ittefaq.com.bd/690600/"],
+ ["Ittefaq: clearing the hills in January and February", "https://www.ittefaq.com.bd/726187/"],
+ ["Prothom Alo: rangwai mangoes, July 2026", "https://www.prothomalo.com/bangladesh/district/t02lbsskne"],
+ ["The Daily Star Bangla: Prabarana in Bandarban", "https://bangla.thedailystar.net/news/bangladesh/news-622741"],
  ["Ittefaq: jhum and the eleven communities", "https://www.ittefaq.com.bd/648599/"],
  ["Southeast Asia Journal: Sangrai at Rajar Math, 2026", "https://southeast-asiajournal.com/archives/91506"],
  ["Wikipedia: U K Ching", "https://en.wikipedia.org/wiki/UK_Ching"],
@@ -92,12 +103,20 @@ const CREDITS=[
  ["Nilachal, Bandarban (2Q7A0635)", "Moheen Reeyad", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Nilachal,_Bandarban_(2Q7A0635).jpg"],
  ["Nafakhum falls", "Asikul Islam Himel", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Nafakhum_falls.jpg"],
  ["Keokradong, Ruma, Bandarban, Bangladesh", "Shamim2838", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Keokradong,_Ruma,_Bandarban,_Bangladesh.jpg"],
- ["View from the Meghla tourist point, Bandarban", "Syed Sajidul Islam", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:View_from_the_Meghla_tourist_point,_Bandarban.jpg"],
  ["Celebration of Sangrai Festival in Bandarban, Bangladesh", "SanjayBeen", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Celebration_of_Sangrai_Festival_in_Bandarban,_Bangladesh.jpg"],
- ["View of Nilachal hill after rain, Bandarban (2)", "Syed Sajidul Islam", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:View_of_Nilachal_hill_after_rain,_Bandarban_(2).jpg"],
  ["Jhum Ghar", "Jubersahel001", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Jhum_Ghar.jpg"],
- ["Bandarban Marmas with Bohmong in centre", "Hutchinson, R. H. Sneyd", "Public domain", "https://commons.wikimedia.org/wiki/File:Bandarban_Marmas_with_Bohmong_in_centre.png"]];
+ ["Bandarban Marmas with Bohmong in centre", "Hutchinson, R. H. Sneyd", "Public domain", "https://commons.wikimedia.org/wiki/File:Bandarban_Marmas_with_Bohmong_in_centre.png"],
+ ["Hilly walk", "Holud.himu.kalo.rab", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Hilly_walk.jpg"],
+ ["Nilgiri Hill Resort, Bandarban-Thanchi Road, Bandarban", "Minhas Kamal", "CC0", "https://commons.wikimedia.org/wiki/File:Nilgiri_Hill_Resort,_Bandarban-Thanchi_Road,_Bandarban.jpg"],
+ ["Thanchi Bridge", "Nafis Ehtesham", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Thanchi_Bridge.jpg"],
+ ["Nilgiri, Bandarban, Bangladesh 3", "Tanvir Rahat", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Nilgiri,_Bandarban,_Bangladesh_3.jpg"],
+ ["Buddha Dhatu Jadi DJI 0249-1", "Azim Khan Ronnie", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Buddha_Dhatu_Jadi_DJI_0249-1.jpg"],
+ ["IMG20180824120448ssa", "Mendizon", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:IMG20180824120448ssa.jpg"],
+ ["View of Nilachal hill after rain, Bandarban (3)", "Syed Sajidul Islam", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:View_of_Nilachal_hill_after_rain,_Bandarban_(3).jpg"],
+ ["Bandorban, Ruma, Boga Lake, Keokradong, Jadipai", "Asif Ahmed", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Bandorban,_Ruma,_Boga_Lake,_Keokradong,_Jadipai.jpg"],
+ ["View beside Keokradong 07", "Rocky Masum This work was made by Masum-al-Hasan Rocky and released under the license(s) stated below. Please feel free to use it for any purpose as long as you credit Masum-al-Hasan Rocky as author and follow the terms of the chosen license. If you use this work outside of the Wikimedia projects, I would very much like to get a note from you. Thanks!", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:View_beside_Keokradong_07.jpg"],
+ ["Sangu river Dec'21", "Rocky Masum This work was made by Masum-al-Hasan Rocky and released under the license(s) stated below. Please feel free to use it for any purpose as long as you credit Masum-al-Hasan Rocky as author and follow the terms of the chosen license. If you use this work outside of the Wikimedia projects, I would very much like to get a note from you. Thanks!", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Sangu_river_Dec%2721.jpg"]];
 
 const CONTENT={title:["Bandarban, the town the monkeys named","বান্দরবান, বানরের বাঁধ থেকে যে শহরের নাম"],
  scenes:[["The monkeys","বানরের বাঁধ"],["Rajpunyah","রাজপুণ্যাহ"],["Golden Jadi","সোনালি জাদি"],["Sangu","সাঙ্গু"],["Debotakhum","দেবতাখুম"],["Boga Lake","বগালেক"],["Jhum house","জুমঘর"],["People","মানুষ"],["Onward","সামনে"]],
- people:PEOPLE,places:PLACES,seasons:SEASONS,year:YEAR,history:HISTORY,lists:LISTS,sources:SOURCES,credits:CREDITS};
+ people:PEOPLE,places:PLACES,months:MONTHS,history:HISTORY,lists:LISTS,sources:SOURCES,credits:CREDITS};

@@ -156,6 +156,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* or one picture per season */
 .yearpic{position:relative;height:clamp(330px,46vw,620px);margin:40px calc(50% - 50vw) 0;overflow:hidden}
 .yearpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.yearpic .on{opacity:1}
+.yearpic .cap{position:absolute;left:0;bottom:0;margin:0;padding:8px 16px;background:#000b;color:#fff;font-size:15px}
 
 .past{background:var(--deep);color:#fff}
 .past ol{list-style:none;margin:52px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px clamp(24px,4vw,64px)}

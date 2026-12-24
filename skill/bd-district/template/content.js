@@ -8,13 +8,21 @@ const PEOPLE=[  // the big stars; at: position on the constellation
 const PLACES=[
  {n:["TODO","TODO"],ll:[0,0],img:"TODO",t:["TODO","TODO"],w:["TODO when","TODO"],h:["TODO how","TODO"]}];
 
-// key: {l: name, t: what it is like, c: field colour (only for #pond)}
-const SEASONS={
- cool:{l:["TODO","TODO"],t:["TODO","TODO"]},
- hot:{l:["TODO","TODO"],t:["TODO","TODO"]},
- rain:{l:["TODO","TODO"],t:["TODO","TODO"]}};
-// January to December: [season, water level 0 to 1 (only for #pond)]
-const YEAR=[["cool",.1],["cool",.1],["hot",.08],["hot",.08],["hot",.15],["rain",.4],["rain",.6],["rain",.6],["rain",.5],["rain",.3],["cool",.2],["cool",.15]];
+// January to December, twelve different rows. l: title, t: text, img: picture, cap: place and date of the picture, pos: what stays in view on a phone.
+// For #pond use lv (water level 0 to 1) and c (field colour) in place of img, cap and pos.
+const MONTHS=[
+ {l:["TODO","TODO"],t:["TODO","TODO"],img:"TODO",cap:["TODO place, month year","TODO"],pos:"50% 50%"},
+ {l:["TODO","TODO"],t:["TODO","TODO"],img:"TODO",cap:["TODO place, month year","TODO"],pos:"50% 50%"},
+ {l:["TODO","TODO"],t:["TODO","TODO"],img:"TODO",cap:["TODO place, month year","TODO"],pos:"50% 50%"},
+ {l:["TODO","TODO"],t:["TODO","TODO"],img:"TODO",cap:["TODO place, month year","TODO"],pos:"50% 50%"},
+ {l:["TODO","TODO"],t:["TODO","TODO"],img:"TODO",cap:["TODO place, month year","TODO"],pos:"50% 50%"},
+ {l:["TODO","TODO"],t:["TODO","TODO"],img:"TODO",cap:["TODO place, month year","TODO"],pos:"50% 50%"},
+ {l:["TODO","TODO"],t:["TODO","TODO"],img:"TODO",cap:["TODO place, month year","TODO"],pos:"50% 50%"},
+ {l:["TODO","TODO"],t:["TODO","TODO"],img:"TODO",cap:["TODO place, month year","TODO"],pos:"50% 50%"},
+ {l:["TODO","TODO"],t:["TODO","TODO"],img:"TODO",cap:["TODO place, month year","TODO"],pos:"50% 50%"},
+ {l:["TODO","TODO"],t:["TODO","TODO"],img:"TODO",cap:["TODO place, month year","TODO"],pos:"50% 50%"},
+ {l:["TODO","TODO"],t:["TODO","TODO"],img:"TODO",cap:["TODO place, month year","TODO"],pos:"50% 50%"},
+ {l:["TODO","TODO"],t:["TODO","TODO"],img:"TODO",cap:["TODO place, month year","TODO"],pos:"50% 50%"}];
 
 const HISTORY=[[["TODO year","TODO"],["TODO","TODO"]]];
 
@@ -29,4 +37,4 @@ const CREDITS=[];
 
 const CONTENT={title:["{{EN}}, TODO","{{BN}}, TODO"],
  scenes:[["TODO","TODO"],["TODO","TODO"],["TODO","TODO"],["TODO","TODO"],["TODO","TODO"],["People","মানুষ"],["Onward","সামনে"]],
- people:PEOPLE,places:PLACES,seasons:SEASONS,year:YEAR,history:HISTORY,lists:LISTS,sources:SOURCES,credits:CREDITS};
+ people:PEOPLE,places:PLACES,months:MONTHS,history:HISTORY,lists:LISTS,sources:SOURCES,credits:CREDITS};

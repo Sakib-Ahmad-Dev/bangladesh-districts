@@ -20,7 +20,9 @@ One pinned stage; scrolling moves a camera through painted cut-outs, with one sh
 
 **The signature chapter.** Shape it around the subject. Three steps suit a game or a craft; a food might need ingredients, a festival its days. Drop blocks that do not fit.
 
-**Seasons.** `#pond` (rising water) for haor, river and coast country. `#yearpic` (one picture per season) elsewhere.
+**Months.** The reader taps one month after another, so every tap has to change what they see. Two months with the same words or picture look like a broken button; the user reported exactly that on the first Bandarban page, which had four seasons spread over twelve months. So `MONTHS` has twelve rows, each with its own title, text and picture.
+- `#yearpic`: twelve different photos from the district. The date in `photos.py show` tells you the month a photo was taken; use one from that month whenever there is one, and give place and date in `cap`. If you must use one from another month, let `cap` say so. `pos` keeps the subject in view on a phone.
+- `#pond` (rising water) for haor, river and coast country: a different `lv` every month, and its own words too.
 
 **Text.** Hero: one true sentence that surprises. Scene text: two or three short sentences. Plain words, no slogans, no "hidden gem".
 

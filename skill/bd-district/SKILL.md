@@ -24,7 +24,7 @@ If the district is already `ready:1`, this is an edit: open its files, change wh
 
 ### 1. Research, and find the one thing
 
-Read `references/research.md`. Come away with the signature thing (the subject locals are proudest of, which becomes scene 1 and the first guide chapter), 6 to 8 places, 2 to 4 people, seasons, a short history, how to get there, and a source for every fact. Keep notes in `REPO/work/<slug>/notes.md` with the link beside each fact.
+Read `references/research.md`. Come away with the signature thing (the subject locals are proudest of, which becomes scene 1 and the first guide chapter), 6 to 8 places, 2 to 4 people, something true and different for each of the twelve months, a short history, how to get there, and a source for every fact. Keep notes in `REPO/work/<slug>/notes.md` with the link beside each fact.
 
 ### 2. Find pictures from that district
 
@@ -66,6 +66,7 @@ Give the live link first, then in a few plain sentences: what the signature chap
 - Bangla is the default language, English one tap away. Write natural Bangla, not translated English.
 - The signature thing comes first, before the famous sights.
 - Hero text must be easy to read on the picture. They noticed when it was not.
+- Every month in the month picker needs its own words and its own picture. Repeats look like a mistake.
 - Drawn people must look whole: no floating heads, stump hands or cut necks. Zoom in on every figure.
 - Do not remake or alter something finished unless asked. Save variations separately.
 - No videos, voices or paid services unless asked, and never store a key in this repo.

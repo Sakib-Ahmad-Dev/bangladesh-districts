@@ -96,14 +96,20 @@ $('#pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 /* ---------- Year ---------- */
 const MON=[['Jan','জানু'],['Feb','ফেব'],['Mar','মার্চ'],['Apr','এপ্রিল'],['May','মে'],['Jun','জুন'],['Jul','জুলাই'],['Aug','আগস্ট'],['Sep','সেপ্টে'],['Oct','অক্টো'],['Nov','নভে'],['Dec','ডিসে']];
 let month=new Date().getMonth();
-function season(m){month=m;const[k,l]=C.year[m],s=C.seasons[k];
+// C.months: twelve of {l,t, img,cap,pos} for #yearpic or {l,t, lv,c} for #pond (water level 0 to 1 over land of colour c).
+// Sunamganj uses the older C.year, rows of [season, level], with C.seasons.
+const mon=m=>C.months?C.months[m]:{...C.seasons[C.year[m][0]],lv:C.year[m][1]};
+function monPic(m){const y=$('#yearpic'),{img,pos}=mon(m);let e=y.querySelector(`[data-m="${m}"]`);
+  if(!e){e=new Image;e.alt='';e.dataset.m=m;e.loading=m===month?'lazy':'eager';e.src=`img/${img}.webp`;if(pos)e.style.objectPosition=pos;y.prepend(e)}return e}
+function season(m,tap){month=m;const s=mon(m),y=$('#yearpic');
   $('#now').innerHTML=`<h3>${esc(s.l[L])}</h3><p>${esc(s.t[L])}</p>`;
-  // #pond: water level l (0 dry to 1 full) over land of colour c.  #yearpic: one picture per season
-  $('#pond')?.style.setProperty('--lv',88-l*42+'%');if($('.pond .land'))$('.pond .land').style.background=s.c;
-  $$('#yearpic img').forEach(e=>e.classList.toggle('on',e.dataset.season===k));
+  $('#pond')?.style.setProperty('--lv',88-s.lv*42+'%');if($('.pond .land'))$('.pond .land').style.background=s.c;
+  if(y&&s.img){const e=monPic(m),on=()=>{if(month===m)$$('#yearpic img').forEach(i=>i.classList.toggle('on',i===e))};
+    if(tap){e.loading='eager';e.decode().then(on,on);[1,11].forEach(d=>monPic((m+d)%12))}else on(); // the old picture stays until the new one is ready
+    let c=y.querySelector('.cap');if(!c)y.append(c=Object.assign(document.createElement('p'),{className:'cap'}));c.textContent=s.cap[L]}
   $$('#months button').forEach((b,j)=>b.setAttribute('aria-pressed',j===m))}
 $('#months').innerHTML=MON.map((m,i)=>`<button data-i="${i}"></button>`).join('');
-$('#months').addEventListener('click',e=>{const b=e.target.closest('button');if(b)season(+b.dataset.i)});
+$('#months').addEventListener('click',e=>{const b=e.target.closest('button');if(b)season(+b.dataset.i,1)});
 
 /* ---------- Phone menu ---------- */
 const burger=$('#burger');

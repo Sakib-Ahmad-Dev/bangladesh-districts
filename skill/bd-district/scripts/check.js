@@ -11,7 +11,7 @@ if(!home){ // files
   const D64=[...fs.readFileSync(R+'/districts.js','utf8').matchAll(/\{s:"([^"]+)",n:\["([^"]+)"/g)];
   if(slug!=='sunamganj'&&/sunamganj|haor boat|হাছন|সুনামগঞ্জ/i.test(txt.replace(/sunamganj\/\w+\.\w+|<!--[^]*?-->/g,'')))warn.push('mentions Sunamganj or its people: make sure that is meant');
   if(!D64.some(d=>d[1]===slug))bad.push('folder name is not in districts.js');
-  let kb=0;for(const f of fs.readdirSync(D+'img')){const s=fs.statSync(D+'img/'+f).size/1024;kb+=s;const n=f.replace(/\.\w+$/,'');if(!txt.includes(`img/${f}`)&&!new RegExp(`img:"${n}"`).test(txt))warn.push('unused picture img/'+f);if(s>700)warn.push(`img/${f} is ${s|0} KB`)}
+  let kb=0;for(const f of fs.readdirSync(D+'img')){const s=fs.statSync(D+'img/'+f).size/1024;kb+=s;const n=f.replace(/\.\w+$/,'');if(!txt.includes(`img/${f}`)&&!new RegExp(`img"?: ?"${n}"`).test(txt))warn.push('unused picture img/'+f);if(s>700)warn.push(`img/${f} is ${s|0} KB`)}
   if(kb>6000)warn.push(`pictures total ${kb/1024|0} MB`);
 }
 srv.listen(0,'127.0.0.1',async()=>{const U=`http://127.0.0.1:${srv.address().port}/${home?'':slug+'/'}`;
@@ -45,6 +45,15 @@ const run=async([W,H])=>{const c=await b.createBrowserContext(),p=await c.newPag
       const mt=await Promise.all(a.map(x=>sharp(x).metadata())),cw=W<900?390:850,cols=W<900?4:2,hs=Array(cols).fill(0),cp=a.map((x,i)=>{const k=hs.indexOf(Math.min(...hs)),q={input:x,left:k*(cw+8),top:hs[k]};hs[k]+=mt[i].height+8;return q});
       await sharp({create:{width:cols*(cw+8),height:Math.max(...hs),channels:3,background:'#777'}}).composite(cp).jpeg({quality:80}).toFile(`${O}/guide-${t}-${lang}.jpg`);console.log('sheet',`${O}/guide-${t}-${lang}.jpg`)}
     if(p.hideBar){await p.hideBar.evaluate(e=>e.remove());p.hideBar=0}
+    // months: each of the twelve must change both the words and the picture
+    const mo=[],ms=[],same=(k,what,to)=>mo.forEach((x,i)=>{const j=mo.findIndex(y=>y[k]===x[k]);if(j<i)to.push(`${lang}: month ${i+1} repeats the ${what} of month ${j+1}`)});
+    for(let i=0;i<12;i++){await p.evaluate(i=>document.querySelector(`#months [data-i="${i}"]`).click(),i);
+      await p.waitForFunction(i=>{const y=document.querySelector('#yearpic');return!y||y.querySelector(`.on[data-m="${i}"]`)?.complete},{timeout:4000},i).catch(()=>bad.push(`${t} ${lang}: month ${i+1} does not bring its own picture`));
+      const m=await p.evaluate(()=>{const e=document.querySelector('#yearpic .on');return{t:document.querySelector('#now').textContent.trim(),p:document.querySelector('#yearpic')?e?.src:document.querySelector('#pond')?.style.getPropertyValue('--lv'),ok:!e||e.naturalWidth>0}});
+      mo.push(m);if(!m.t||!m.p||!m.ok)bad.push(`${t} ${lang}: month ${i+1} has no ${m.t?'picture':'text'}`);
+      if(lang==='bn'&&(W===390||W===1280)){await w(650);ms.push(await(await p.$('#year')).screenshot({type:'jpeg',quality:80}))}}
+    same('t','words',slug==='sunamganj'?warn:bad);same('p','picture',bad); // Sunamganj is the older page and shares words between some months
+    if(ms.length){await grid(ms,W<H?560:330,1900,`${O}/months-${t}.jpg`)}
     // every place opens and has a loaded picture
     const pl=await p.evaluate(async()=>{const o=[];for(const b of[...document.querySelectorAll('#pick button')]){document.querySelector(`#pick [data-i="${b.dataset.i}"]`).click();const i=document.querySelector('#card img');if(i){await i.decode().catch(()=>o.push('picture missing for '+document.querySelector('#card h3').textContent))}const c=document.querySelector('.pin.on circle').getBoundingClientRect(),m=document.querySelector('#map').getBoundingClientRect();if(c.left<m.left||c.right>m.right||c.top<m.top||c.bottom>m.bottom)o.push('pin off the map: '+document.querySelector('#card h3').textContent)}return o});pl.forEach(x=>bad.push(`${t} ${lang}: ${x}`))}
   if(W<=1100){await p.evaluate(()=>scrollTo(0,0));const bg=await p.$('#burger');if(bg){await bg.click();await w(350);const n=await p.evaluate(()=>[...document.querySelectorAll('.menu a')].filter(e=>getComputedStyle(e).visibility==='visible').length);if(!n)bad.push(t+': menu does not open');await p.keyboard.press('Escape');await w(250);if(await p.$('.bar.open'))bad.push(t+': Esc does not close the menu')}}
