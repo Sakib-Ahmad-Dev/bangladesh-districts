@@ -40,7 +40,7 @@ const DISTRICTS=[
 {s:"joypurhat",n:["Joypurhat","জয়পুরহাট"],v:"rajshahi"},
 {s:"khulna",n:["Khulna","খুলনা"],v:"khulna"},
 {s:"bagerhat",n:["Bagerhat","বাগেরহাট"],v:"khulna"},
-{s:"satkhira",n:["Satkhira","সাতক্ষীরা"],v:"khulna"},
+{s:"satkhira",n:["Satkhira","সাতক্ষীরা"],v:"khulna",ready:1,pic:"satkhira/img/moual.webp",line:["A snake that gave shade, a fair, and the honey hunters of the Sundarbans","সাপের ছায়ার গল্প, গুড়পুকুরের মেলা আর সুন্দরবনের মৌয়াল"]},
 {s:"jashore",n:["Jashore","যশোর"],v:"khulna",g:"Jessore"},
 {s:"jhenaidah",n:["Jhenaidah","ঝিনাইদহ"],v:"khulna"},
 {s:"magura",n:["Magura","মাগুরা"],v:"khulna"},

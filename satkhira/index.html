@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Satkhira, where the road ends at the tiger’s forest</title>
+<meta name="description" content="Satkhira in south-west Bangladesh: the Gurpukur fair and its snake, the honey hunters of the Sundarbans, Tetulia mosque, Shyamsundar temple and roof tiles. সাতক্ষীরার গুড়পুকুরের মেলা, সুন্দরবনের মৌয়াল, তেঁতুলিয়া মসজিদ, শ্যামসুন্দর মন্দির ও মাটির টালি।">
+<meta property="og:title" content="সাতক্ষীরা, রাস্তা ফুরোলেই সুন্দরবন">
+<meta property="og:description" content="গুড়পুকুরের মেলা, সুন্দরবনের মৌয়াল, পুরোনো মসজিদ-মন্দির আর মাটির টালির জেলা।">
+<meta property="og:image" content="https://sakib-ahmad-dev.github.io/bangladesh-districts/satkhira/img/river.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../kit/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400..700&family=Tiro+Bangla&display=swap">
+<link rel="stylesheet" href="../kit/site.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<a class="skip" href="#places" data-bn="সরাসরি গাইডে যান">Skip to the guide</a>
+<header class="bar" id="bar">
+  <a class="name" href="#top" data-bn="সাতক্ষীরা">Satkhira</a>
+  <nav class="menu" id="menu">
+    <a class="go" href="#signature" data-bn="গুড়পুকুর">Gurpukur</a>
+    <a class="go" href="#places" data-bn="দর্শনীয় স্থান">Places</a>
+    <a class="go" href="#year" data-bn="কখন যাবেন">When to go</a>
+    <a class="go" href="#history" data-bn="ইতিহাস">History</a>
+    <a class="go" href="#culture" data-bn="বন ও মাটি">Life here</a>
+    <a class="go" href="#trip" data-bn="কীভাবে যাবেন">Getting there</a>
+  </nav>
+  <button class="lang" id="lang" lang="bn">বাংলা</button>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+
+<main id="top">
+<!-- THE FILM. data-k names match FILM.K (pictures) and FILM.X (text) in scenes.js -->
+<div class="film" id="film">
+  <div class="stage" id="stage">
+    <img class="f" data-k="river" src="img/river.webp" alt="">
+    <div class="f" data-k="shade" style="background:linear-gradient(#5f1f0c 0,#84310ff5 26%,#a34516eb 42%,#dc83367a 62%,#f3b13626 74%,#2b171066 100%)"></div>
+    <canvas class="f" data-k="stars" id="stars"></canvas>
+    <div class="f" data-k="dusk" style="background:linear-gradient(#2a1030,#6b1f3a 36%,#d9622e 62%)"></div>
+    <div class="l lineart wheel" data-k="wheel" id="wheel"></div>
+    <img class="f" data-k="stalls" src="img/stalls.webp" alt="">
+    <img class="f" data-k="board" src="img/board.webp" alt="">
+    <div class="f" data-k="bshade" style="background:linear-gradient(100deg,#0d1a10f2,#0d1a10b8 32%,transparent 60%)"></div>
+    <img class="f" data-k="moual" src="img/moual.webp" alt="">
+    <div class="f" data-k="mshade" style="background:linear-gradient(100deg,#0d1a10f5,#0d1a10cc 32%,transparent 60%)"></div>
+    <img class="f" data-k="pond" src="img/pond.webp" alt="">
+    <div class="f" data-k="pshade" style="background:linear-gradient(105deg,#0b2036eb,#0b2036a8 28%,transparent 52%)"></div>
+    <img class="f" data-k="temple" src="img/temple.webp" alt="">
+    <div class="f" data-k="tshade" style="background:linear-gradient(100deg,#2b0f08f7,#2b0f08d9 34%,transparent 62%)"></div>
+    <div class="f ground" data-k="ground"><img src="img/field.webp" alt=""></div>
+    <div class="f" data-k="gshade" style="background:linear-gradient(112deg,#5a2408eb,#5a2408b3 30%,transparent 54%)"></div>
+    <img class="l" data-k="snake" src="img/snake.webp" alt="" style="width:calc(var(--u)*74)">
+    <img class="l" data-k="sleeper" src="img/sleeper.webp" alt="" style="width:calc(var(--u)*74)">
+    <img class="l" data-k="bee" src="img/bee.webp" alt="" style="width:calc(var(--u)*9)">
+    <img class="l" data-k="swarm" src="img/swarm.webp" alt="" style="width:calc(var(--u)*40)">
+    <img class="l" data-k="swarm2" src="img/swarm.webp" alt="" style="width:calc(var(--u)*52)">
+    <div id="petals"></div>
+
+    <section class="say top" data-k="x0">
+      <h1 data-bn="রাস্তা ফুরোলেই সুন্দরবন">Where the road ends, the forest begins</h1>
+      <p data-bn="সাতক্ষীরা থেকে সড়ক ধরে মুন্সিগঞ্জ পৌঁছালেই নদী, আর নদীর ওপারে বাঘের বন।">Drive south from Satkhira to Munshiganj and you come to a river. The tiger’s forest is on the other bank.</p>
+    </section>
+    <p class="hint" data-k="hint" data-bn="যাত্রা শুরু করতে স্ক্রল করুন">Scroll to set off</p>
+    <section class="say top" data-k="x1"><h2 data-bn="যে সাপ ছায়া দিয়েছিল">The snake that gave shade</h2><p data-bn="গল্পটা এমন: পলাশপোলের বটতলায় ঘুমিয়ে পড়েছিলেন এক ক্লান্ত পথিক। চোখ মেলে দেখেন, ফণা তুলে রোদ আড়াল করে আছে এক বিষধর সাপ।">The story goes that a tired walker fell asleep under a banyan at Palashpol. He woke to find a cobra, hood spread, keeping the sun off him.</p><a class="btn" href="#signature" data-bn="গুড়পুকুরের গল্প">The story of Gurpukur</a></section>
+    <section class="say top" data-k="x2"><h2 data-bn="গুড়পুকুরের মেলা">The Gurpukur fair</h2><p data-bn="সেই জায়গায় শুরু হলো সাপের দেবী মনসার পূজা, আর তাকে ঘিরে মেলা। লোকে বলে, তিনশ বছরের পুরোনো।">People began to worship Manasa, the snake goddess, on that spot, and a fair grew up around it. It has gone on for some three hundred years.</p></section>
+    <section class="say top" data-k="x3"><h2 data-bn="মৌয়াল">The honey hunters</h2><p data-bn="পয়লা এপ্রিল থেকে মৌয়ালরা নামেন সুন্দরবনে। মুখে গামছা, হাতে পাতার মশাল। ধোঁয়ায় মৌমাছি সরলে তবেই চাকে হাত।">From 1 April the mouals go into the Sundarbans. They wrap their faces, light a torch of leaves, and let the smoke move the bees.</p></section>
+    <section class="say top" data-k="x4"><h2 data-bn="বনের ভেতরে">Into the mangroves</h2><p data-bn="কাঠের পথের নিচে ধূসর কাদা। কাদা ফুঁড়ে দাঁড়িয়ে আছে গাছের শ্বাসমূল। দিনে দুবার জোয়ার এসে সব ডুবিয়ে দেয়।">Below the boards is grey mud, and out of the mud stand the breathing roots of the trees. Twice a day the tide covers them.</p></section>
+    <section class="say top" data-k="x5"><h2 data-bn="পুকুরের পানিতে তেঁতুলিয়া">Tetulia, in its pond</h2><p data-bn="যা দেখছেন, তা আসলে পুকুরের পানিতে মসজিদের ছায়া, উল্টে সোজা করা। তালার এই ছয় গম্বুজের মসজিদের পাশেই সেই পুকুর।">You are looking at a reflection, turned the right way up. The mosque stands beside this pond in Tala and has six domes.</p></section>
+    <section class="say top" data-k="x6"><h2 data-bn="শ্যামসুন্দর মন্দির">Shyamsundar temple</h2><p data-bn="১৭৬৭ সালে সোনাবাড়িয়ায় এটি গড়েন হরিরাম দাস। ইট আর পোড়ামাটির তিনতলা মন্দির, এখন দেয়াল ফুঁড়ে উঠছে সবুজ।">Hariram Das built it at Sonabaria in 1767, three storeys of brick and terracotta. Now green things grow from its walls.</p></section>
+    <div class="l sky" data-k="sky" id="sky"></div>
+    <section class="say" data-k="x7" id="singer" aria-live="polite"><h2></h2><p></p></section>
+    <section class="say centre top" data-k="x8">
+      <p class="huge" style="font-family:var(--display);margin:0" lang="bn">সাতক্ষীরা</p>
+      <a class="btn" href="#places" data-bn="জেলাটিকে চিনুন">Get to know the district</a>
+    </section>
+    <nav class="rail" id="rail" aria-label="Scenes"></nav>
+  </div>
+</div>
+
+<div class="guide" id="guide">
+  <section class="band sig" id="signature">
+    <div class="in">
+      <div class="duo">
+        <div><h2 data-bn="গুড়পুকুরের মেলা">The Gurpukur fair</h2><p class="lead" data-bn="সাতক্ষীরা শহরের পলাশপোলে একটা পুরোনো পুকুর আছে, নাম গুড়পুকুর। ভাদ্র মাসের শেষ দিনে তার পাড়ে মনসাতলায় পূজা হয়, আর সেখান থেকেই মেলার শুরু। মেলার বয়স কেউ বলেন তিনশ বছর, কেউ চারশ।">Gurpukur is an old pond at Palashpol in Satkhira town. On the last day of the month of Bhadra, in mid-September, there is a puja to Manasa beside it, and that is where the fair began. Some say it is three hundred years old, others four hundred.</p></div>
+        <figure><img width="1300" height="839" src="img/legend.webp" alt="Drawing: a man asleep on the grass under a banyan by a round pond, a cobra rising over him with its hood spread" loading="lazy">
+        <figcaption data-bn="এটি আঁকা ছবি, আলোকচিত্র নয়">This is a drawing, not a photograph</figcaption></figure>
+      </div>
+      <p class="rule" data-bn="নামটা এল কোথা থেকে? কেউ বলেন, গোল পুকুর থেকে গুড়পুকুর। কেউ বলেন, মনসার প্রসাদ পড়ে পড়ে পুকুরের পানি গুড়ের মতো মিষ্টি হয়ে গিয়েছিল।">Why gur, which means molasses? Some say it was gol pukur, the round pond. Others say so many sweet offerings to Manasa went into the water that it turned sweet.</p>
+      <h3 class="sub" data-bn="গল্প থেকে মেলা">From a story to a fair</h3>
+      <ol class="rounds" data-list="steps"></ol>
+      <figure style="margin:clamp(32px,4vw,56px) 0 0"><img width="1330" height="840" src="img/mela.webp" alt="Drawing: a row of lit stalls at dusk selling saplings, wooden furniture and pots, with families walking past" loading="lazy" style="width:100%;height:auto;display:block"><figcaption style="margin-top:10px" data-bn="মেলার সন্ধ্যা। এটিও আঁকা ছবি, আলোকচিত্র নয়">An evening at the fair. This too is a drawing, not a photograph</figcaption></figure>
+      <h3 class="sub" data-bn="যে শব্দগুলো শুনবেন">Words you will hear</h3>
+      <dl class="words" data-list="words"></dl>
+      <p class="lead" data-bn="২০০২ সালের ২৮ সেপ্টেম্বর মেলা চলার সময় সার্কাস প্যান্ডেল আর সিনেমা হলে বোমা হামলায় তিনজন মারা যান। এরপর মেলা অনেকবার থেমেছে। দুই বছর বন্ধ থাকার পর ২০২৬ সালের ১ অক্টোবর আবার বসেছিল শহীদ আব্দুর রাজ্জাক পার্কে। পরের মেলার তারিখ যাওয়ার আগে জেনে নিন।">On 28 September 2002, during the fair, bombs at a circus tent and a cinema killed three people. The fair has stopped more than once since then. After two years without it, it opened again on 1 October 2026 in Shaheed Abdur Razzak Park. Check the date of the next one before you go.</p>
+    </div>
+  </section>
+
+  <section class="band" id="places">
+    <div class="in">
+      <h2 data-bn="জেলাটিকে চিনুন">Find your way around</h2>
+      <p class="lead" data-bn="দেশের দক্ষিণ-পশ্চিম কোণে সাতক্ষীরা। উত্তরে যশোর, পূবে খুলনা, পশ্চিমে সীমান্তের ওপারে পশ্চিমবঙ্গ, আর দক্ষিণে সুন্দরবন পেরিয়ে বঙ্গোপসাগর। মানচিত্রে একটি জায়গা বেছে নিন।">Satkhira is the south-west corner of Bangladesh. Jashore is to the north, Khulna to the east and West Bengal across the border to the west. To the south the Sundarbans run down to the Bay of Bengal. Choose a place on the map.</p>
+      <div class="closed" role="note"><b data-bn="সুন্দরবনে যাওয়ার আগে খোঁজ নিন">Ask before you plan a forest trip</b><span data-bn="২০২৬ সালের নভেম্বর ও ডিসেম্বরে সাতক্ষীরা রেঞ্জে দুজন পর্যটক মারা যাওয়ার পর কাঠের ট্রলারে রাত কাটিয়ে ভ্রমণের অনুমতি নিয়ে কড়াকড়ি চলছে। এর প্রতিবাদে ১৫ থেকে ১৭ ডিসেম্বর ট্রলার বন্ধ ছিল। ২৩ ডিসেম্বরের বৈঠকে কী ঠিক হলো, এই পাতা লেখার সময় (২৪ ডিসেম্বর) তা জানা যায়নি। যাওয়ার আগে বুড়িগোয়ালিনী ফরেস্ট স্টেশনে খোঁজ নিন।">Two visitors to the Satkhira Range died in November and December 2026, and permits for overnight trips on wooden trawlers have been restricted since. Boat owners stopped work in protest from 15 to 17 December. A meeting was due on 23 December, but we could not find its outcome when this page was written on the 24th. Ask at the Burigoalini forest station before you go.</span></div>
+      <dl class="facts">
+        <div><dt data-bn="মানুষ (জনশুমারি ২০২২)">people (2022 census)</dt><dd data-bn="২১,৯৬,৫৮২">2,196,582</dd></div>
+        <div><dt data-bn="উপজেলা">upazilas</dt><dd data-bn="৭">7</dd></div>
+        <div><dt data-bn="জেলা হয়">became a district</dt><dd data-bn="১৯৮৪">1984</dd></div>
+        <div><dt data-bn="প্রধান নদী">main rivers</dt><dd data-bn="ইছামতী, কপোতাক্ষ, খোলপেটুয়া">Ichamati, Kobadak, Kholpetua</dd></div>
+      </dl>
+      <div class="atlas">
+        <div class="map"><svg id="map" role="group" aria-label="Map of Satkhira District"></svg>
+          <p class="note" data-bn="অবস্থান আনুমানিক।">Pins are approximate.</p></div>
+        <div><div class="card" id="card" aria-live="polite"></div></div>
+      </div>
+      <div class="pick" id="pick"></div>
+    </div>
+  </section>
+
+  <section class="band year" id="year">
+    <div class="in">
+      <div class="top">
+        <div><h2 data-bn="মধু, আম আর জোয়ারের বছর">A year of honey, mangoes and tides</h2><p class="lead" data-bn="কোন মাসে বন খোলা, কোন মাসে আম পাকে, মেলাই বা কখন। একটি মাস বেছে নিন।">When the forest is open, when the mangoes ripen, when the fair comes round. Choose a month.</p></div>
+        <div class="now" id="now" aria-live="polite"></div>
+      </div>
+      <div class="months" id="months"></div>
+      <div class="yearpic" id="yearpic"></div>
+    </div>
+  </section>
+
+  <section class="band past" id="history">
+    <div class="in"><h2 data-bn="রাজধানী থেকে সীমান্তের জেলা">From a king’s capital to a border district</h2><ol id="time"></ol></div>
+  </section>
+
+  <section class="band folk" id="culture">
+    <div class="in">
+      <figure><img src="img/bees.webp" alt="A honey hunter with his face covered reaches into a comb, bees all around him" loading="lazy"><figcaption data-bn="সুন্দরবনের মৌয়াল, এপ্রিল ২০১৫। ছবি: Mustmamun">A moual in the Sundarbans, April 2015. Photo: Mustmamun</figcaption></figure>
+      <div class="t"><h2 data-bn="বন, নোনা পানি আর মাটি">Forest, salt water and clay</h2><div class="list" data-list="folk"></div></div>
+    </div>
+  </section>
+
+  <section class="band trip" id="trip">
+    <div class="in">
+      <h2 data-bn="কীভাবে যাবেন">Getting there</h2>
+      <div class="cols">
+        <ol>
+          <li><h3 data-bn="ঢাকা থেকে সাতক্ষীরা">Dhaka to Satkhira</h3><p data-bn="পদ্মা সেতু হয়ে সরাসরি বাস যায়। রাস্তা ফাঁকা থাকলে চার-পাঁচ ঘণ্টার পথ। জেলায় ট্রেন নেই।">Direct buses run over the Padma Bridge and take four to five hours when the road is clear. No train reaches the district.</p></li>
+          <li><h3 data-bn="সাতক্ষীরা থেকে শ্যামনগর">Satkhira to Shyamnagar</h3><p data-bn="কালীগঞ্জ হয়ে সড়ক গেছে দক্ষিণে, শ্যামনগর পেরিয়ে মুন্সিগঞ্জ ও বুড়িগোয়ালিনী পর্যন্ত। পথেই পড়ে নলতা, প্রবাজপুর আর ঈশ্বরীপুর।">The road runs south through Kaliganj and Shyamnagar to Munshiganj and Burigoalini. Nalta, Prabajpur and Ishwaripur are on or near the way.</p></li>
+          <li><h3 data-bn="নদী পেরিয়ে বনে">Over the river to the forest</h3><p data-bn="বন বিভাগের অনুমতি নিয়ে নৌকা বা ট্রলারে যেতে হয়। কাছের গন্তব্য কলাগাছিয়া। দোবেকী যেতে আলাদা অনুমতি লাগে।">You need a forest department permit and a boat. Kalagachia is the nearest stop. Dobeki needs separate permission.</p></li>
+        </ol>
+        <div class="care"><h3 data-bn="মনে রাখুন">Good to know</h3><ul>
+          <li data-bn="১ জুন থেকে ৩১ আগস্ট সুন্দরবনে পর্যটক ঢোকা বন্ধ থাকে।">The Sundarbans are closed to visitors from 1 June to 31 August.</li>
+          <li data-bn="নৌকায় সারাক্ষণ লাইফ জ্যাকেট পরে থাকুন। রাতে এক নৌকা থেকে আরেক নৌকায় যাবেন না।">Keep a life jacket on the whole time you are on the water, and do not cross between boats at night.</li>
+          <li data-bn="বনে গাইড ও বনকর্মীর সঙ্গে থাকুন, দল ছেড়ে একা হাঁটবেন না। এ বনে বাঘ আছে, পানিতে কুমির।">In the forest stay with your guide and your group. There are tigers on land and crocodiles in the water.</li>
+          <li data-bn="মসজিদ, মন্দির ও রওজায় শালীন পোশাকে যান, ছবি তোলার আগে অনুমতি নিন।">Dress modestly at mosques, temples and shrines, and ask before taking photographs.</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="in">
+      <h2 lang="bn">সাতক্ষীরা</h2>
+      <p data-bn="এটি একটি স্বাধীন পরিচিতিমূলক সাইট, সরকারি ওয়েবসাইট নয়। ভাড়া, সময়সূচি ও নিয়ম বদলাতে পারে।">An independent introduction to the district, not a government website. Fares, timetables and rules can change.</p>
+      <a class="home" href="../" target="_blank" rel="noopener" data-bn="সব জেলা দেখুন">See all districts</a>
+      <details><summary data-bn="ছবির কৃতিত্ব">Picture credits</summary>
+        <p data-bn="ছবিগুলো উইকিমিডিয়া কমন্স থেকে নেওয়া, কেটে ও ডিজিটাল তুলির ছোঁয়ায় বদলানো। বদলানো ছবিগুলো মূল লাইসেন্সেই ব্যবহারযোগ্য। গুড়পুকুরের গল্প, মেলা, নাগরদোলা ও মৌমাছির ছবি আঁকা, আলোকচিত্র নয়।">Photographs come from Wikimedia Commons, cropped and repainted digitally. The adapted versions stay under the original licences. The Gurpukur story, the fair, the wheel and the bees are drawings, not photographs.</p>
+        <ul id="credits"></ul></details>
+      <details><summary data-bn="তথ্যসূত্র">Sources</summary><ul id="sources"></ul></details>
+    </div>
+  </footer>
+</div>
+</main>
+<script src="map.js"></script>
+<script src="content.js"></script>
+<script src="scenes.js"></script>
+<script src="../kit/film.js"></script>
+</body>
+</html>
