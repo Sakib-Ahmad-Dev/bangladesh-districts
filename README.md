@@ -2,13 +2,13 @@
 
 A painted, scrolling website for each district of Bangladesh, in Bangla and English, made one at a time.
 
-Live: https://sakib-ahmad-dev.github.io/bangladesh-districts/
+Live: https://bangladeshdistricts.pages.dev/
 
 | District | Page |
 | --- | --- |
-| Sunamganj | https://sakib-ahmad-dev.github.io/bangladesh-districts/sunamganj/ |
-| Bandarban | https://sakib-ahmad-dev.github.io/bangladesh-districts/bandarban/ |
-| Satkhira | https://sakib-ahmad-dev.github.io/bangladesh-districts/satkhira/ |
+| Sunamganj | https://bangladeshdistricts.pages.dev/sunamganj/ |
+| Bandarban | https://bangladeshdistricts.pages.dev/bandarban/ |
+| Satkhira | https://bangladeshdistricts.pages.dev/satkhira/ |
 
 ## Make the next one
 

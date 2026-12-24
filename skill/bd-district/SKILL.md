@@ -11,7 +11,7 @@ What they want is the **feeling** of the Sunamganj page with **different content
 
 ## Where things are
 
-`S` is this skill's folder. `REPO` is the folder two levels above its real path (the skill is a symlink into the repo): get it with `cd "$(realpath S)/../.." && pwd`. GitHub: `Sakib-Ahmad-Dev/bangladesh-districts`, live at https://sakib-ahmad-dev.github.io/bangladesh-districts/
+`S` is this skill's folder. `REPO` is the folder two levels above its real path (the skill is a symlink into the repo): get it with `cd "$(realpath S)/../.." && pwd`. GitHub: `Sakib-Ahmad-Dev/bangladesh-districts`, live at https://bangladeshdistricts.pages.dev/ (Cloudflare Pages publishes every push to `main`; the old sakib-ahmad-dev.github.io address sends visitors there)
 
 - `REPO/kit/`: the engine and shared look, used by every district. `REPO/sunamganj/`: the finished example. `REPO/districts.js`: all 64 names and which are ready.
 - `S/scripts/`: tools. `S/template/`: the blank district. `REPO/work/<slug>/`: downloads and check sheets, not committed.
