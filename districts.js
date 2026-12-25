@@ -34,7 +34,7 @@ const DISTRICTS=[
 {s:"bogura",n:["Bogura","বগুড়া"],v:"rajshahi",g:"Bogra"},
 {s:"naogaon",n:["Naogaon","নওগাঁ"],v:"rajshahi"},
 {s:"natore",n:["Natore","নাটোর"],v:"rajshahi"},
-{s:"chapainawabganj",n:["Chapainawabganj","চাঁপাইনবাবগঞ্জ"],v:"rajshahi",g:"Nawabganj",ready:1,pic:"chapainawabganj/img/card.webp",pos:"82% 0",line:["Gambhira’s nana and nati, the mango market of Kansat and a village that paints its walls","গম্ভীরার নানা-নাতি, কানসাটের আমের বাজার আর আলপনার গ্রাম"]},
+{s:"chapainawabganj",n:["Chapainawabganj","চাঁপাইনবাবগঞ্জ"],v:"rajshahi",g:"Nawabganj",ready:1,pic:"chapainawabganj/img/nana-nati.webp",pos:"94% 0",line:["Gambhira’s nana and nati, the mango market of Kansat and a village that paints its walls","গম্ভীরার নানা-নাতি, কানসাটের আমের বাজার আর আলপনার গ্রাম"]},
 {s:"pabna",n:["Pabna","পাবনা"],v:"rajshahi"},
 {s:"sirajganj",n:["Sirajganj","সিরাজগঞ্জ"],v:"rajshahi"},
 {s:"joypurhat",n:["Joypurhat","জয়পুরহাট"],v:"rajshahi"},
