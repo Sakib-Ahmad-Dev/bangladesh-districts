@@ -47,7 +47,7 @@ Do not wait idle: build the picture while they record.
 
 Then, inside that folder:
 
-- `video.json`: `site` is a folder of finished pages (relative path), or an address such as `http://localhost:3000` or the live site. Also name, seconds, music, and quiet place sounds: `["bees",0,4]`, `["water",22,28]`, `["birds",20,22]`.
+- `video.json`: `site` is a folder of finished pages (relative path), or an address such as `http://localhost:3000` or the live site. Also name, seconds, music, and quiet place sounds: `["bees",0,4]`, `["water",22,28]`, `["birds",20,22]`. If a page shows the time of day (a clock, "open now"), add `"clock":"2026-12-26T10:09:00+06:00"`, or parts of the video will show different times.
 - `lines.json`: each caption, with `at` (when it is spoken), `say` (null until the voice comes) and optionally `show` [from,to] and `look` (`big` for a name, `mid` for the last line). Captions use the spoken words exactly.
 - `reel.html`: colours and fonts from the site, then the list of shots. A shot is a page plus `look` (`full`, `phone`, `desktop`), `from`, `to`, `scroll`, `act` (clicks at a time), `hide` (selectors to remove, such as menus in a full-screen scene), `move:t=>({x,y,s,r})` for special framing, and `live:1` for pages animated by the clock rather than by scrolling. The notes at the top of `scripts/kit.js` and in the file explain the rest.
 
@@ -65,7 +65,7 @@ This lists each spoken piece. Match pieces to lines in order, using length as th
 
     node S/scripts/sound.js build
 
-Fix every FIX. It writes one mix per tune: `calm` (guitar, piano, flute) and `folk` (sitar, guitar, hand drums). Both are original, played on the Mac's own sampled instruments, and duck under the voice. The user liked both, and rejected purely computer-made sounds.
+Fix every FIX. It mixes the voice with the `calm` tune (guitar, piano, flute), which is original, played on the Mac's own sampled instruments, and ducks under the voice. **Make one video, with calm music**: the user chose calm and does not want two versions to pick from. A `folk` tune (sitar, guitar, hand drums) exists for when they ask for it by name: set `music` to `["folk"]` in `video.json`. They rejected purely computer-made sounds.
 
 ### 5. Render and check
 
@@ -82,16 +82,26 @@ You cannot hear. Say so, and ask the user to listen with headphones for timing, 
 
 Edit `cover.html`, run `node S/scripts/render.js cover`, look at `cover-check.jpg`. **The cover is about the whole site, not the video's opening story**: the user turned down a honeycomb cover for a 64-district site. The opening stops people; the cover says what it is. Few, huge words, readable at the small size.
 
+**The cover also goes inside the video**, as its first 0.8 seconds, so people see a thumbnail on every app:
+
+    python3 S/scripts/cover_first.py
+
+It makes `with-cover/<name>-cover-calm.mp4` at the same length, with voice, captions and music moved together. Leave at least 1 second of still ending after the last word. This is the file to hand over.
+
 Caption: the opening question, what the site is and which parts are ready, what you find there, the address, a question to answer in comments, 4 or 5 hashtags. Natural spoken Bangla; for both languages, English first. No filler such as "সময় পেলে".
 
 ### 7. Hand over
 
-Send both videos and the cover, give the caption in a copyable block, and say what was not checked (sound by ear, a real phone). Never post anything yourself.
+Copy the finished video and cover to `~/Videos/<Project name>/` with plain names (`<Name> video.mp4`, `<Name> cover.jpg`) and give those paths; working files stay in the work folder. If older ones are there, move them into `old/` inside it first.
+
+Send the one finished video and the cover, give the caption in a copyable block, and say what was not checked (sound by ear, a real phone). Never post anything yourself.
 
 ## Learned from this user
 
 - Show the plan before building, then build without more questions.
 - When they ask to change one thing, change only that and leave the rest identical.
 - Show the site's real quality: whole pages, several sections, phone and computer.
+- Real photographs only. The user rejected a drawn bridge. If no reusable photo exists, change the subject and its line instead.
+- Your own picture element (`<div class="l">`) needs a width and height, or it stays invisible without any error.
 - Keys, voices and videos never go into git.
 - Give full file paths; they have trouble finding hidden folders.

@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="bn"><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400..800&display=swap">
+<script>
+// Change only this. The approved cover for every district: its name, the ৬৪ line, its real page on a phone, four real photos.
+const SLUG='kurigram';
+const PICS=[ // top left, bottom left, top right, bottom right: [short label, photo in the district's img folder, zoom, which part shows]
+ ['ধরলা সেতু','dharla.webp','cover','50% 80%'],
+ ['মুন্সিবাড়ি','munshibari.webp','cover','50% 50%'],
+ ['নৌকাবাইচ','baich.webp','270%','42% 78%'],
+ ['চিলমারী','port.webp','270%','88% 88%']];
+// the district's own scenery behind everything: [photo, which part shows]
+const BG=['m09.webp','60% 50%'];
+</script><script src="/districts.js"></script>
+<style>*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;position:relative;overflow:hidden;color:#fff;font-family:"Anek Bangla";background:radial-gradient(110% 60% at 50% 62%,#2f7ff0,#1257e0 48%,#0a2f8f)}
+h1{position:absolute;left:0;width:1080px;text-align:center;top:256px;font-weight:800;line-height:1.05;white-space:nowrap}h1 b{display:block;color:#ffc72e;font-weight:800;font-size:276px;letter-spacing:-5px}h1 span{display:block;font-size:122px;font-weight:800;margin-top:2px}
+.ph{position:absolute;left:272px;top:726px;width:536px;height:950px;border-radius:64px;border:14px solid #0a1022;background:#0a1022;overflow:hidden;box-shadow:0 30px 70px #0009,0 0 0 5px #fff}
+.ph iframe{border:0;width:390px;height:712px;transform:scale(1.3026);transform-origin:0 0;display:block}
+.bar{position:absolute;left:40px;top:592px;width:1000px;height:164px;border-radius:82px;background:#fff;color:#0a1633;display:flex;align-items:center;gap:18px;padding:0 30px;font-weight:700;font-size:77px;letter-spacing:-1.5px;white-space:nowrap;box-shadow:0 16px 44px #0008;border:7px solid #ffc72e}
+.bar svg{width:68px;height:68px;flex:none}.bar span{padding-top:10px}.bar em{font-style:normal;font-weight:800;font-size:122px;line-height:1;color:#e5301b;vertical-align:-8px}
+.c{position:absolute;width:280px;height:280px;border-radius:50%;border:10px solid #fff;background-size:cover;background-position:center;box-shadow:0 14px 40px #0008}
+.c i{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);font-style:normal;font-weight:700;font-size:48px;line-height:1;padding:15px 22px 8px;border-radius:40px;background:#fff;color:#0a1633;white-space:nowrap}
+#hand{position:absolute;left:944px;top:722px;width:120px;height:138px;filter:drop-shadow(0 8px 10px #0007)}
+#bg{position:absolute;inset:0;background-size:cover;filter:saturate(1.45) brightness(1.18) contrast(1.05)}#bg::after{content:"";position:absolute;inset:0;background:linear-gradient(#04202ee8,#04202ea8 24%,#04202e55 36%,#04202e00 50%,#04202e00 82%,#04202e70)}h1{text-shadow:0 8px 30px #000a}</style><div id="bg"></div>
+<h1><b></b></h1>
+<div class="ph"><iframe></iframe></div>
+<div class="bar"><svg viewBox="0 0 24 24" fill="none" stroke="#1257e0" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3.5 3 4.500 6.500 4.500 10s-1 7-4.500 10c-3.500-3-4.500-6.500-4.500-10S8.500 5 12 2Z"/></svg><span><em>৬৪</em> জেলা, এক ওয়েবসাইট</span></div>
+<svg id="hand" viewBox="0 0 26 30"><path d="M9 2.500a2.300 2.300 0 0 1 4.600 0V11l1.200-.6a2 2 0 0 1 2.700 1l.2.500.9-.4a2 2 0 0 1 2.700 1.300l.1.500.5-.1a2 2 0 0 1 2.400 2V20c0 5-3 8.500-8 8.500-4 0-6-1.700-8-5L3.400 17a2.200 2.200 0 0 1 3.500-2.600L9 16.500Z" fill="#fff" stroke="#0a1633" stroke-width="1.500" stroke-linejoin="round"/></svg><script>
+const $=q=>document.querySelector(q),b=$('h1 b'),bar=$('.bar');$('#bg').style.cssText=`background-image:url(/${SLUG}/img/${BG[0]});background-position:${BG[1]}`;b.textContent=DISTRICTS.find(d=>d.s===SLUG).n[1];
+PICS.forEach(([l,f,z,p],i)=>{const c=document.createElement('div');c.className='c';c.style.cssText=`left:${i<2?8:792}px;top:${[850,1262,880,1262][i]}px;background:url(/${SLUG}/img/${f}) ${p}/${z} no-repeat`;c.innerHTML=`<i>${l}</i>`;bar.before(c)});
+const f=$('iframe');f.onload=()=>{const s=f.contentDocument.createElement('style');s.textContent='.rail,.hint,.skip{display:none!important}';f.contentDocument.head.append(s)};f.src=`/${SLUG}/index.html`;
+// long names get smaller letters and stay in the middle of their space; long labels shrink to their circle
+document.fonts.load('800 100px "Anek Bangla"',b.textContent).then(()=>document.fonts.ready).then(()=>{b.style.display='inline-block';const k=Math.min(1,1000/b.offsetWidth);b.style.fontSize=276*k+'px';$('h1').style.top=256+(1-k)*150+'px';
+ document.querySelectorAll('.c i').forEach(e=>{if(e.offsetWidth>272)e.style.fontSize=48*272/e.offsetWidth+'px'})})
+</script></html>

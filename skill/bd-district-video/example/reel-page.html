@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400..800&family=Noto+Serif+Bengali:wdth,wght@62.5..100,800&display=swap">
+<style>
+/* Colours and display face of the district's own theme.css. Here: Sylhet's tea green and young-leaf lime */
+:root{--bg:#0f4a2c;--ink:#12261a;--gold:#cfe04a}
+*{box-sizing:border-box;margin:0}body{width:360px;height:640px;overflow:hidden;background:var(--bg);color:#fff;font-family:"Anek Bangla"}
+.l{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden;opacity:0}iframe{border:0;display:block}
+.dev{overflow:hidden;background:#fff;box-shadow:0 0 0 5px #0b1020,0 0 0 6px #3a4566,0 24px 50px #0008}
+#cap{position:absolute;left:24px;right:24px;top:88px;z-index:99}
+.c{position:absolute;left:0;right:0;top:0;opacity:0;font-weight:600;font-size:25px;line-height:1.38;text-wrap:balance;text-shadow:0 1px 12px #0009,0 0 3px #0007}
+.c.big{font:800 62px/1.15 "Noto Serif Bengali";font-stretch:70%;color:var(--gold)}.c.mid{text-align:center;top:6px}
+/* "look" in lines.json: ink = dark words on a light plate, no shadow; low = the lower part of the screen, when the subject is at the top. Both: "low ink" */
+.c.ink{color:var(--ink);text-shadow:none}.c.low{top:372px}
+.tag{position:absolute;left:24px;bottom:142px;z-index:98;opacity:0;font-weight:600;font-size:16px;padding:7px 15px;border-radius:20px;background:#fff;color:var(--ink)}
+#topshade{width:360px;height:300px;background:linear-gradient(#0009,#0000)}
+#end{width:360px;height:640px;background:var(--bg)}
+#url{position:absolute;left:16px;right:16px;top:168px;text-align:center;font-weight:700;font-size:17.2px;color:var(--ink);background:#fff;border-radius:30px;padding:12px 0;white-space:nowrap}
+#end svg{position:absolute;left:14px;top:236px;width:168px;height:318px;overflow:visible}
+#end path{fill:var(--gold);stroke:#0f4a2c;stroke-width:5;stroke-linejoin:round}
+#names{position:absolute;left:204px;top:240px;font-weight:600;font-size:19px;line-height:35px;white-space:nowrap}
+</style></head><body>
+<div class="l" id="end"><div id="url">bangladeshdistricts.pages.dev/sylhet</div><svg></svg><div id="names"></div></div>
+<div class="l" id="topshade"></div><div id="cap"></div><div id="tags"></div>
+<script src="/sylhet/map.js"></script><script src="kit.js"></script><script>
+// A page with a form of its own, no film. Tried on Sylhet's sections with stand-in words: it shows how to drive such a page, it is not a finished video.
+// Ids, classes and what to hide come from sections.js; the time of day on the page's clocks from "clock" in video.json.
+const P='sylhet/index.html',bare='.bar,.skip';
+// rest on a sheet while the whole picture moves slowly closer. '#id' is the mark before the sheet. Do not drift by scrolling: a page scrolls in whole pixels, so a slow drift stutters
+const stop=(id,a,b,z=.05,cy=320)=>({scroll:[[a,['#'+id,0]]],move:t=>{const k=z*cl((t-a)/(b-a));return{s:1+k,x:-180*k,y:-cy*k}}});
+const type=(id,word,a,b)=>[...word].map((_,i,w)=>[a+(b-a)*i/w.length,(win,D)=>{const e=D.getElementById(id);e.value=w.slice(0,i+1).join('');e.dispatchEvent(new win.Event('input',{bubbles:true}))}]);   // a word typed letter by letter
+const NAME='রাজিয়া'.match(/[ক-হড়ঢ়]\u09bc?|./gu);                                  // any everyday name; not a real person's full name
+const PLATE=[[0,5.3],[8.7,17],[33.8,40.6]];                                                   // [from,to] where the ground is plain colour: no dark fade over it
+const MORE=['ওসমানীনগর'];let STEP;                                              // upazilas newer than the map data: the note under the page's own map names them
+{const s=$('#end svg');s.setAttribute('viewBox',MAPBOX);const M=[...MAP].sort((a,b)=>a.c[1]-b.c[1]);s.innerHTML=M.map(u=>`<path d="${u.d}"/>`).join('');const N=[...M.map(u=>u.b),...MORE];$('#names').innerHTML=N.map(n=>`<div>${n}</div>`).join('');$('#names').style.lineHeight=Math.min(35,330/N.length)+'px';if(N.length>11)$('#names').style.fontSize='17px';STEP=Math.min(.28,3.2/N.length)}
+const MON=[[0,1],[43.3,6],[44.6,10]];   // [time, month shown]
+REEL({
+ shots:[
+  // the opening is the page's strongest object with its own words taken away
+  {page:P,look:'full',hide:bare+',.cover .intro,.cover .sound',css:'.cover{padding-top:40px!important;justify-content:flex-start!important}',from:0,to:4.9,...stop('top',0,4.9)},
+  {page:P,look:'phone',hide:'.skip',from:4.5,to:9.5,scroll:[[5.4,0],[6.6,0],[8.6,['#signature',0]]]},
+  // a tool: use it
+  {page:P,look:'full',hide:bare+',.write .fine,.write .acts,.write .case,.tower,.desk h2,.desk label',css:'.write{padding-top:300px!important}#nagri{margin-top:26px}',from:9,to:17,
+   act:[[9,(w,D)=>{const e=D.getElementById('name');e.value='';e.dispatchEvent(new w.Event('input'))}],...type('name',NAME,10.6,13.4)],...stop('signature',9,17)},
+  {page:P,look:'full',hide:bare+',.cha h2,.cha .slab>p:not(.big),.cha .cap',css:'.cha .full{height:106svh!important}.cha .big{margin-top:-1.3em!important}',from:16.5,to:22.4,...stop('cha',16.5,22.4)},
+  // a slider: moved by extra() below, from the time alone
+  {id:'flood',page:P,look:'full',hide:bare+',.bon .text,.tide,.flood .big',css:'.flood{height:106svh!important}',from:22,to:29,...stop('bon',22,29)},
+  {page:P,look:'full',hide:bare+',.ghori .text',css:'.ghori{padding-top:165px!important;justify-content:space-between}.ghori img{transform:translateX(74px)}',from:28.6,to:34.4,...stop('ghori',28.6,34.4)},
+  {page:P,look:'full',hide:bare+',.koitor .text,.koitor figcaption',css:'.koitor figure img{height:44svh!important}.perch{padding-top:44vw!important}.perch img{top:36vw!important}',from:34,to:40.4,...stop('koitor',34,40.4)},
+  {id:'guide',page:P,look:'phone',hide:'.skip',css:'#now{height:176px!important}#yearpic figcaption{z-index:9}',from:40,to:52.6,wait:900,
+   act:[[0,(w,D)=>{const q=s=>[...D.querySelectorAll(s)];q('#months [data-i]').forEach(e=>e.click());q('#pick [data-i]').forEach(e=>e.click());D.querySelector('#months [data-i="1"]').click();
+      const p=D.querySelector('#pick [data-i="0"]');if(!D.querySelector('#card')||p.getAttribute('aria-expanded')!=='true')p.click()}],   // lists that open in place close on a second tap: end with the first one open
+    [43.3,(w,D)=>D.querySelector('#months [data-i="6"]').click()],[44.6,(w,D)=>D.querySelector('#months [data-i="10"]').click()]],
+   scroll:[[40,['#year',0]],[41.4,['#year',0]],[42.6,['#yearpic',120]],[45.8,['#yearpic',120]],[46.8,['#map',90]],[48.2,['#map',90]],[49.2,['#card',90]],[50.2,['#card',90]],[51.2,['#trip',40]],[52.6,['#trip',-60]]]},
+  {el:'#end',from:52.2,to:60,last:1}
+ ],
+ tags:[[17.4,21.8,'কালাগুল চা বাগান'],[22.8,28.2,'রাতারগুল'],[29.4,33.8,'আলী আমজদের ঘড়ি'],[35,39.8,'শাহজালালের দরগাহ']],
+ extra(t){
+  // no dark fade on plain colour; kit.js has just set it for every full-screen shot
+  const p=Math.max(0,...PLATE.map(([a,b])=>soft(cl((t-a)/.4+(a<=0?1:0)))*soft(cl((b-t)/.4))));$('#topshade').style.opacity*=1-p;
+  if(F.flood)F.flood.D.querySelector('#flood').style.setProperty('--lv',8+92*soft(cl((t-23.2)/4.6))+'%');
+  const g=F.guide;if(g)g.D.querySelectorAll('#yearpic img').forEach(e=>{const k=MON.findIndex(m=>m[1]==e.dataset.m);e.style.opacity=k<0?0:k?cl((t-MON[k][0])/.4):1;e.style.zIndex=k+1});
+  const u=out(cl((t-52.6)/.7));$('#url').style.cssText=`opacity:${u};transform:translateY(${(1-u)*24}px)`;
+  for(const q of ['#end path','#names div'])document.querySelectorAll(q).forEach((e,i)=>{const a=soft(cl((t-52.9-i*STEP)/.45));e.style.opacity=q[1]==='e'?.28+.72*a:a});
+  $('#end svg').style.transform=`scale(${.96+.05*cl((t-52.2)/7.8)})`;
+ }
+});
+</script></body></html>

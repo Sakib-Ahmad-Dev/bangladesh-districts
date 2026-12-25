@@ -25,7 +25,7 @@ function seek(t){
     const o=(t<s.from||t>s.to)?0:soft(i)*(covered?1:soft(cl((s.to-t)/s.f+(s.last?1:0))));
     g.d.style.opacity=o;g.d.style.visibility=o>.003?'visible':'hidden';g.d.style.zIndex=s.z;
     if(!s.el){const L=g.L,rise=s.look==='full'?0:(1-out(cl((t-s.from)/.9)))*400,m=s.move?s.move(t):{};g.d.style.transform=`translate(${(m.x??L.x)}px,${(m.y??L.y)+rise}px) scale(${m.s??L.s})`;g.d.style.borderRadius=(m.r??L.r)+'px';
-      if(t>=s.from-.1&&t<=s.to+.1){const acts=s.act||[];while(g.done<acts.length&&acts[g.done][0]<=t)acts[g.done++][1](g.w,g.D);
+      if(t>=s.from-.1&&t<=s.to+.1){g.w.__tick?.(t);const acts=s.act||[];while(g.done<acts.length&&acts[g.done][0]<=t)acts[g.done++][1](g.w,g.D);
         if(s.scroll){g.w.scrollTo(0,along(s.scroll,t,v=>spot(g,v)));g.w.dispatchEvent(new g.w.Event('scroll'))}
         g.w.__step(s.live?t*1000+10000:null);g.D.getAnimations().forEach(a=>{a.pause();a.currentTime=t*1000+3000});g.D.querySelectorAll('video').forEach(v=>{v.pause();v.currentTime=t%(v.duration||1)})}}
     if(s.look==='full'&&!s.el)shade=Math.max(shade,o)}

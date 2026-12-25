@@ -14,6 +14,6 @@ else if(mode==='build'){const L=JSON.parse(fs.readFileSync('lines.json'));
  // stretches with nobody speaking: a flute answers there
  const gaps=[];let e=0;for(const[a,b]of[...busy,[SEC-2.6,SEC]]){if(a-e>1.7)gaps.push([e+.25,a-.25]);e=b}console.log('longer pauses:',gaps.map(g=>g.map(n=>n.toFixed(1)).join('-')).join(', ')||'none');
  require('./place.js')(C.sounds||[],SEC,R,wav);
- for(const k of C.music||['calm','folk']){require('./tunes.js')(k,SEC,gaps,`voice/${k}.txt`);x(__dirname+'/synth',[`voice/${k}.txt`,`voice/${k}.wav`,SEC+'']);const g=(-17.3-lufs(`voice/${k}.wav`)).toFixed(1);
+ for(const k of C.music||['calm']){require('./tunes.js')(k,SEC,gaps,`voice/${k}.txt`);x(__dirname+'/synth',[`voice/${k}.txt`,`voice/${k}.wav`,SEC+'']);const g=(-17.3-lufs(`voice/${k}.wav`)).toFixed(1);
   ff('-i','voice/lines.wav','-i',`voice/${k}.wav`,'-i','voice/place.wav','-filter_complex',`[0]highpass=f=75,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=140:makeup=2,loudnorm=I=-16:TP=-2:LRA=9,aresample=48000,asplit=2[v][k];[1]volume=${g}dB,volume=${C.musicLevel||.5}[m0];[m0][k]sidechaincompress=threshold=0.04:ratio=2.2:attack=40:release=450[m];[2]volume=1.7[pl];[v][m][pl]amix=inputs=3:normalize=0,volume=2.6dB,alimiter=limit=0.8:level=0:attack=3:release=60,atrim=0:${SEC}[a]`,'-map','[a]','-ar','48000',`voice/mix-${k}.wav`);console.log(k,'mixed, loudness',lufs(`voice/mix-${k}.wav`),'LUFS (about -14 suits social media)')}}
 else console.log('cuts <voice file> | build');

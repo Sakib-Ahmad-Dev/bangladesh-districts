@@ -36,6 +36,7 @@ The tools need macOS, Node, Python 3 and Google Chrome.
 - `<district>/`: one district's layout, words, map, colours and pictures
 - `skill/bd-district/`: instructions, template and tools
 - `skill/website-reel-video/`: makes a vertical promo video of any website. Link it the same way: `ln -s "$PWD/skill/website-reel-video" ~/.claude/skills/website-reel-video`
+- `skill/bd-district-video/`: makes the 60-second vertical video of one district (`/bd-district-video Sylhet`). It uses the tools of the skill above, so link both: `ln -s "$PWD/skill/bd-district-video" ~/.claude/skills/bd-district-video`
 
 There is no build step. To see it locally run `python3 -m http.server 4173` and open http://localhost:4173.
 
