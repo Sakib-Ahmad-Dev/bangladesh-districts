@@ -6,9 +6,9 @@ Search in Bangla as well as English; the best local detail is only in Bangla. Go
 
 **2. Places (6 to 8).** Mix nature, heritage and town. For each: the full local name, latitude and longitude, one or two concrete facts, when to go, how to get there from the town. Check that each is inside this district; many famous places are popularly credited to the neighbour.
 
-**3. People (2 to 4)** for the night-sky scene: poets, singers, reformers, freedom fighters. Birth and death years, where in the district, what they made. No living politicians.
+**3. People (2 to 5):** poets, singers, reformers, freedom fighters. Birth and death years, where in the district, what they made. No living politicians.
 
-**4. Year.** Twelve months, each with its own true thing: water, sowing or harvest, a fruit, a flower, fog, a festival, a closed road. Write a list from January to December and put a source beside each. If two months come out the same, keep looking: local farming news, festival dates and what is in the market usually separate them. Never fill a gap with a guess.
+**4. Year.** Look for one measured thing that changes through the year (rain normals by month, river level, what is harvested): it can become the shape of the year section. Twelve months, each with its own true thing: water, sowing or harvest, a fruit, a flower, fog, a festival, a closed road. Write a list from January to December and put a source beside each. If two months come out the same, keep looking: local farming news, festival dates and what is in the market usually separate them. Never fill a gap with a guess.
 
 **5. History.** About six dated points, including 1971 stated with care and exact, sourced numbers, and when it became a district.
 

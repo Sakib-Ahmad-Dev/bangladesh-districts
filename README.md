@@ -1,6 +1,6 @@
 # Districts of Bangladesh
 
-A painted, scrolling website for each district of Bangladesh, in Bangla and English, made one at a time.
+A website for each district of Bangladesh, in Bangla and English, made one at a time. Each has a layout of its own, taken from something that district is known for.
 
 Live: https://bangladeshdistricts.pages.dev/
 
@@ -32,8 +32,8 @@ The tools need macOS, Node, Python 3 and Google Chrome.
 - `index.html`, `home.css`, `home.js`: the home page
 - `districts.js`: all 64 districts and which are ready
 - `bangladesh.js`: country map shapes
-- `kit/`: the engine and look every district shares
-- `<district>/`: one district's scenes, words, map, colours and pictures
+- `kit/`: shared engines: `page.js` and `base.css` for pages with their own layout, `film.js` and `site.css` for the painted film of the first five
+- `<district>/`: one district's layout, words, map, colours and pictures
 - `skill/bd-district/`: instructions, template and tools
 - `skill/website-reel-video/`: makes a vertical promo video of any website. Link it the same way: `ln -s "$PWD/skill/website-reel-video" ~/.claude/skills/website-reel-video`
 
