@@ -3,7 +3,7 @@
 const DIVISIONS={sylhet:["Sylhet","সিলেট"],dhaka:["Dhaka","ঢাকা"],chattogram:["Chattogram","চট্টগ্রাম"],rajshahi:["Rajshahi","রাজশাহী"],khulna:["Khulna","খুলনা"],barishal:["Barishal","বরিশাল"],rangpur:["Rangpur","রংপুর"],mymensingh:["Mymensingh","ময়মনসিংহ"]};
 const DISTRICTS=[
 {s:"sunamganj",n:["Sunamganj","সুনামগঞ্জ"],v:"sylhet",ready:1,pic:"sunamganj/img/haor.webp",line:["Haors, hills, kusti and Hason Raja's songs","হাওর, পাহাড়, কুস্তি আর হাছন রাজার গান"]},
-{s:"sylhet",n:["Sylhet","সিলেট"],v:"sylhet"},
+{s:"sylhet",n:["Sylhet","সিলেট"],v:"sylhet",ready:1,pic:"sylhet/img/lala.webp",line:["Its own alphabet, tea, a drowned forest and an old clock","নিজের বর্ণমালা, চা, ডুবো বন আর পুরোনো ঘড়ি"]},
 {s:"moulvibazar",n:["Moulvibazar","মৌলভীবাজার"],v:"sylhet",g:"Maulvibazar"},
 {s:"habiganj",n:["Habiganj","হবিগঞ্জ"],v:"sylhet"},
 {s:"dhaka",n:["Dhaka","ঢাকা"],v:"dhaka"},

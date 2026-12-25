@@ -7,6 +7,7 @@ Live: https://bangladeshdistricts.pages.dev/
 | District | Page |
 | --- | --- |
 | Sunamganj | https://bangladeshdistricts.pages.dev/sunamganj/ |
+| Sylhet | https://bangladeshdistricts.pages.dev/sylhet/ |
 | Bandarban | https://bangladeshdistricts.pages.dev/bandarban/ |
 | Satkhira | https://bangladeshdistricts.pages.dev/satkhira/ |
 | Kurigram | https://bangladeshdistricts.pages.dev/kurigram/ |

@@ -7,7 +7,7 @@ const plain=s=>s.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&quot;/g,
 const tidy=s=>plain(s||'').replace(/ ?(Touch another star\.|আরেকটি তারা ছুঁয়ে দেখুন।)/,'');
 const ready=load('districts.js','DISTRICTS').filter(d=>d.ready),M=['January,জানুয়ারি','February,ফেব্রুয়ারি','March,মার্চ','April,এপ্রিল','May,মে','June,জুন','July,জুলাই','August,আগস্ট','September,সেপ্টেম্বর','October,অক্টোবর','November,নভেম্বর','December,ডিসেম্বর'].map(m=>m.split(','));
 for(const d of ready){
-  const C=load(`${d.s}/content.js`,'CONTENT'),html=read(`${d.s}/index.html`);
+  const C=load(`${d.s}/content.js`,'CONTENT'),html=read(`${d.s}/index.html`).replace(/<header class="bar"[^]*?<\/header>/,'').replace(/<p[^>]*aria-hidden="true"[^]*?<\/p>/g,'').replace(/<(span|b)[^>]*data-bn[^>]*>[^<]*<\/\1>\s*<b id/g,'<b id');   // no menu, no decoration, no labels of live clocks
   const body=[...html.matchAll(/<(h1|h2|h3|p|li|dt|dd|b|span)\b[^>]*?data-bn="([^"]*)"[^>]*>([\s\S]*?)<\/\1>/g)];
   const part=l=>{const t=(a,b)=>[a,b][l],H=s=>`\n## ${s}\n`,o=[`\n# ${tidy(C.title[l])}\n`];
     const say=body.map(([,tag,bn,en])=>[tag,tidy(l?bn:en).replace(/ ?(Choose a (place on the map|month)\.|মানচিত্রে একটি জায়গা বেছে নিন।|একটি মাস বেছে নিন।)/,'')]).filter(x=>x[1]&&!/^(Scroll to set off|যাত্রা শুরু করতে স্ক্রল করুন)$/.test(x[1]));

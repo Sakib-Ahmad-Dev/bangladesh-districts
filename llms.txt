@@ -5,6 +5,7 @@
 ## Districts
 
 - [Sunamganj (সুনামগঞ্জ)](https://bangladeshdistricts.pages.dev/sunamganj/guide.txt): Haors, hills, kusti and Hason Raja's songs. Page for visitors: https://bangladeshdistricts.pages.dev/sunamganj/
+- [Sylhet (সিলেট)](https://bangladeshdistricts.pages.dev/sylhet/guide.txt): Its own alphabet, tea, a drowned forest and an old clock. Page for visitors: https://bangladeshdistricts.pages.dev/sylhet/
 - [Bandarban (বান্দরবান)](https://bangladeshdistricts.pages.dev/bandarban/guide.txt): The monkeys' dam, the king's Rajpunyah and hills in the clouds. Page for visitors: https://bangladeshdistricts.pages.dev/bandarban/
 - [Chapainawabganj (চাঁপাইনবাবগঞ্জ)](https://bangladeshdistricts.pages.dev/chapainawabganj/guide.txt): Gambhira’s nana and nati, the mango market of Kansat and a village that paints its walls. Page for visitors: https://bangladeshdistricts.pages.dev/chapainawabganj/
 - [Satkhira (সাতক্ষীরা)](https://bangladeshdistricts.pages.dev/satkhira/guide.txt): A snake that gave shade, a fair, and the honey hunters of the Sundarbans. Page for visitors: https://bangladeshdistricts.pages.dev/satkhira/
