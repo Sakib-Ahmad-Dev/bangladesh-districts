@@ -9,6 +9,7 @@ Live: https://bangladeshdistricts.pages.dev/
 | Sunamganj | https://bangladeshdistricts.pages.dev/sunamganj/ |
 | Bandarban | https://bangladeshdistricts.pages.dev/bandarban/ |
 | Satkhira | https://bangladeshdistricts.pages.dev/satkhira/ |
+| Kurigram | https://bangladeshdistricts.pages.dev/kurigram/ |
 
 ## Make the next one
 

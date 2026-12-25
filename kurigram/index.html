@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<script>if(location.hostname==='sakib-ahmad-dev.github.io')location.replace('https://bangladeshdistricts.pages.dev'+location.pathname.replace('/bangladesh-districts','')+location.search+location.hash)</script> <!-- the site's old address -->
+<link rel="canonical" href="https://bangladeshdistricts.pages.dev/kurigram/">
+<link rel="alternate" type="text/plain" href="guide.txt" title="The guide as plain text">
+<title>Kurigram, boats in the rains, horse carts in winter</title>
+<meta name="description" content="Kurigram in northern Bangladesh: the horse carts of the Brahmaputra chars, Chilmari port and its song, Sonahat bridge, Munshibari and boat racing on the Dharla. কুড়িগ্রামের চরের ঘোড়ার গাড়ি, চিলমারীর বন্দর, সোনাহাট সেতু, উলিপুরের মুন্সিবাড়ি ও ধরলার নৌকাবাইচ।">
+<meta property="og:title" content="কুড়িগ্রাম, বর্ষায় নৌকা, শীতে ঘোড়ার গাড়ি">
+<meta property="og:description" content="চরের গাড়িয়াল, চিলমারীর বন্দর, ভাওয়াইয়া আর ষোলো নদীর জেলা।">
+<meta property="og:image" content="https://bangladeshdistricts.pages.dev/kurigram/img/hero.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../kit/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400..700&family=Tiro+Bangla&display=swap">
+<link rel="stylesheet" href="../kit/site.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<a class="skip" href="#places" data-bn="সরাসরি গাইডে যান">Skip to the guide</a>
+<header class="bar" id="bar">
+  <a class="name" href="#top" data-bn="কুড়িগ্রাম">Kurigram</a>
+  <nav class="menu" id="menu">
+    <a class="go" href="#signature" data-bn="গাড়িয়াল">Horse carts</a>
+    <a class="go" href="#places" data-bn="দর্শনীয় স্থান">Places</a>
+    <a class="go" href="#year" data-bn="কখন যাবেন">When to go</a>
+    <a class="go" href="#history" data-bn="ইতিহাস">History</a>
+    <a class="go" href="#culture" data-bn="গান ও চর">Life here</a>
+    <a class="go" href="#trip" data-bn="কীভাবে যাবেন">Getting there</a>
+  </nav>
+  <button class="lang" id="lang" lang="bn">বাংলা</button>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+
+<main id="top">
+<!-- THE FILM. data-k names match FILM.K (pictures) and FILM.X (text) in scenes.js -->
+<div class="film" id="film">
+  <div class="stage" id="stage">
+    <picture><source media="(max-width:820px)" srcset="img/hero-m.webp"><img class="f" data-k="hero" src="img/hero.webp" alt=""></picture>
+    <div class="f" data-k="shade" style="background:linear-gradient(transparent 82%,#0f3039cc),linear-gradient(#0f3039b3,#0f303966 9%,transparent 20%),linear-gradient(100deg,#0f3039f5,#0f3039cc 32%,transparent 62%)"></div>
+    <div class="f" data-k="endshade" style="background:linear-gradient(#0f3039e6,#0f3039a6 45%,#0f303973)"></div>
+    <canvas class="f" data-k="stars" id="stars"></canvas>
+    <img class="f" data-k="char" src="img/char.webp" alt="">
+    <div class="f" data-k="cshade" style="background:linear-gradient(#0f3039b3,#0f303966 9%,transparent 20%),linear-gradient(100deg,#0f3039f5,#0f3039cc 32%,transparent 62%)"></div>
+    <img class="f" data-k="barsha" src="img/barsha.webp" alt="">
+    <div class="f" data-k="rshade" style="background:linear-gradient(#0f3039b3,#0f303966 9%,transparent 20%),linear-gradient(100deg,#0f3039f5,#0f3039cc 32%,transparent 62%)"></div>
+    <img class="l" data-k="boat" src="img/boat.webp" alt="" style="width:calc(var(--u)*88)">
+    <img class="f" data-k="port" src="img/port.webp" alt="">
+    <div class="f" data-k="pshade" style="background:linear-gradient(#0f3039b3,#0f303966 9%,transparent 20%),linear-gradient(100deg,#0f3039f5,#0f3039cc 32%,transparent 62%)"></div>
+    <img class="f" data-k="dudh" src="img/dudh.webp" alt="">
+    <div class="f" data-k="dshade" style="background:linear-gradient(#0f3039e6,#0f3039b3 45%,#0f303959)"></div>
+    <div class="l lineart bridge" data-k="bridge" id="bridge"></div>
+    <img class="f" data-k="munshi" src="img/munshi.webp" alt="">
+    <div class="f" data-k="mshade" style="background:linear-gradient(#2a120ab3,#2a120a66 9%,transparent 20%),linear-gradient(100deg,#2a120af5,#2a120acc 32%,transparent 62%)"></div>
+    <img class="f" data-k="baich" src="img/baich.webp" alt="">
+    <div class="f" data-k="bshade" style="background:linear-gradient(#2a120ab3,#2a120a66 9%,transparent 20%),linear-gradient(100deg,#2a120af5,#2a120acc 32%,transparent 62%)"></div>
+    <div id="petals"></div>
+
+    <section class="say top" data-k="x0">
+      <h1 data-bn="বর্ষায় নৌকা, শীতে ঘোড়ার গাড়ি">Boats in the rains, horse carts in winter</h1>
+      <p data-bn="কুড়িগ্রামের চার শতাধিক চরে একই পথে বছরে দুবার বাহন বদলায়।">On Kurigram’s four hundred chars, the road changes with the river.</p>
+    </section>
+    <p class="hint" data-k="hint" data-bn="যাত্রা শুরু করতে স্ক্রল করুন">Scroll to set off</p>
+    <section class="say top" data-k="x1"><h2 data-bn="গাড়িয়াল">The cart drivers</h2><p data-bn="নদী সরে গেলে পড়ে থাকে মাইলের পর মাইল বালু। আগে এ পথে চলত গরু-মহিষের গাড়ি, এখন বেশির ভাগ মাল টানে ঘোড়া।">When the river falls back it leaves miles of sand. Ox and buffalo carts used to cross it. Now most loads go behind a horse.</p><a class="btn" href="#signature" data-bn="গাড়িয়ালের গল্প">The story of the carts</a></section>
+    <section class="say top" data-k="x2"><h2 data-bn="তারপর আসে পানি">Then the water comes</h2><p data-bn="বর্ষায় চর আবার দ্বীপ হয়ে যায়, কোনোটা ডুবেও যায়। গাড়ি তোলা থাকে, পথ তখন নৌকার।">In the rains the chars are islands again, and some go under. The cart is put away and the boat takes over.</p></section>
+    <section class="say top" data-k="x3"><h2 data-bn="চিলমারীর বন্দর">Chilmari port</h2><p data-bn="একদিন এখানে বড় জাহাজে পাট উঠত। আব্বাসউদ্দীনের গানে সারা বাংলা চিনেছিল এই নাম। নদী বন্দর সরিয়ে দিয়েছে, নৌকা ছাড়ে আজও।">Big ships once loaded jute here, and Abbasuddin sang its name across Bengal. The river has moved the port since, but boats still leave every day.</p></section>
+    <section class="say top" data-k="x4"><h2 data-bn="সোনাহাট সেতু">Sonahat bridge</h2><p data-bn="১৮৮৭ সালে গৌহাটির রেললাইনের জন্য গড়া ১,২০০ ফুটের লোহার সেতু। ট্রেন আর নেই, এখন চলে ট্রাক।">Iron, 1,200 feet long, built in 1887 for the railway to Guwahati. The trains are gone and lorries use it now.</p></section>
+    <section class="say top" data-k="x5"><h2 data-bn="মুন্সিবাড়ি">Munshibari</h2><p data-bn="উলিপুরের মুন্সি পরিবারের বাড়ি। গল্প আছে, এখানে ব্যাঙকে সাপ গিলতে দেখে জায়গাটি বেছে নিয়েছিলেন বনওয়ারী মুন্সি।">The Munshi family’s house at Ulipur. Legend says Banwari Munshi chose the spot after he saw a frog swallow a snake there.</p></section>
+    <section class="say top" data-k="x6"><h2 data-bn="নৌকাবাইচ">The boat race</h2><p data-bn="ভরা নদীতে নামে লম্বা বাইচের নৌকা। ২০২৬ সালে ধরলার বাইচে জিতে একটি মহিষ নিয়ে ঘরে ফেরে বিজয়ী দল।">When the river is full, the long boats come out. On the Dharla in 2026 the winning crew went home with a buffalo.</p></section>
+    <div class="l sky" data-k="sky" id="sky"></div>
+    <section class="say" data-k="x7" id="singer" aria-live="polite"><h2></h2><p></p></section>
+    <section class="say centre top" data-k="x8">
+      <p class="huge" style="font-family:var(--display);margin:0" lang="bn">কুড়িগ্রাম</p>
+      <a class="btn" href="#places" data-bn="জেলাটিকে চিনুন">Get to know the district</a>
+    </section>
+    <nav class="rail" id="rail" aria-label="Scenes"></nav>
+  </div>
+</div>
+
+<div class="guide" id="guide">
+  <section class="band sig" id="signature">
+    <div class="in">
+      <div class="duo">
+        <div><h2 data-bn="চরের গাড়িয়াল">The gariyals of the chars</h2><p class="lead" data-bn="ব্রহ্মপুত্র, ধরলা, তিস্তা আর দুধকুমারের বুকে চার শতাধিক চর। শুকনো মৌসুমে সেখানে মাল নেওয়ার একমাত্র বাহন ঘোড়ার গাড়ি। যিনি চালান, তিনি গাড়িয়াল। এই কাজে সংসার চলে কয়েকশ মানুষের।">More than four hundred chars lie in the Brahmaputra, Dharla, Teesta and Dudhkumar. In the dry months the horse cart is the only thing that can carry goods across them. Its driver is a gariyal, and several hundred people here live by the work.</p></div>
+        <figure><img width="1200" height="1218" src="img/gariyal.webp" alt="A driver stands on a bamboo cart behind a white horse, a boy sitting beside him, on a sandy track above the river" loading="lazy">
+        <figcaption data-bn="যাদুর চর, রৌমারী, ফেব্রুয়ারি ২০২৬। ছবি: Tanvir Rahat">Jadur Char, Rowmari, February 2026. Photo: Tanvir Rahat</figcaption></figure>
+      </div>
+      <p class="rule" data-bn="যাত্রাপুর ঘাটের এক চালক প্রথম আলোকে বলেছিলেন, তিন পুরুষ ধরে তাঁরা এই কাজ করছেন।">One driver at Jatrapur ghat told Prothom Alo that his family has done this for three generations.</p>
+      <h3 class="sub" data-bn="গাড়ি, হাট, বালু">The cart, the market, the sand</h3>
+      <ol class="rounds" data-list="steps"></ol>
+      <h3 class="sub" data-bn="যে শব্দগুলো শুনবেন">Words you will hear</h3>
+      <dl class="words" data-list="words"></dl>
+      <h3 class="sub" data-bn="গানের গাড়িয়াল, গানের বন্দর">The song</h3>
+      <p class="lead" data-bn="‘ওকি গাড়িয়াল ভাই’ উত্তরবঙ্গের খুব চেনা ভাওয়াইয়া। গাড়ি হাঁকিয়ে চিলমারীর বন্দরে চলে যাওয়া এক গাড়িয়ালের পথ চেয়ে থাকার গান। কথাগুলো লোকমুখ থেকে নেওয়া, সুর করে গেয়েছিলেন আব্বাসউদ্দীন আহমদ। তাঁর বাড়ি ছিল কোচবিহারে, আর গানের চিলমারী এই কুড়িগ্রামেই।">“O ki gariyal bhai” is among the best-known Bhawaiya songs of the north. Someone waits for a cart driver who has gone off to Chilmari port. The words were gathered from village singers; Abbasuddin Ahmed set the tune and recorded it. He came from Cooch Behar, but the Chilmari of the song is here.</p>
+    </div>
+  </section>
+
+  <section class="band" id="places">
+    <div class="in">
+      <h2 data-bn="জেলাটিকে চিনুন">Find your way around</h2>
+      <p class="lead" data-bn="দেশের উত্তর সীমান্তের জেলা, ভেতর দিয়ে গেছে ১৬টি নদী। পশ্চিমে লালমনিরহাট ও রংপুর, দক্ষিণে গাইবান্ধা ও জামালপুর। উত্তর ও পূবে সীমান্তের ওপারে পশ্চিমবঙ্গ, আসাম ও মেঘালয়। মানচিত্রে একটি জায়গা বেছে নিন।">A border district in the far north, with sixteen rivers running through it. Lalmonirhat and Rangpur are to the west, Gaibandha and Jamalpur to the south. Across the border to the north and east are West Bengal, Assam and Meghalaya. Choose a place on the map.</p>
+      <div class="closed" role="note"><b data-bn="ওপারে যাওয়ার আগে খোঁজ নিন">Ask before you cross the river</b><span data-bn="রৌমারী ও চর রাজিবপুর ব্রহ্মপুত্রের ওপারে। চিলমারী-রৌমারী ফেরি ২০২৩ সালে চালু হলেও ২০২৬ সালের আগস্ট পর্যন্ত অর্ধেকের বেশি দিন বন্ধ ছিল, ১৪ আগস্ট থেকে আবার বন্ধ হয়। এই পাতা লেখার সময় (২৫ ডিসেম্বর ২০২৬) ফেরি চলছে কি না, তা নিশ্চিত হওয়া যায়নি। যাত্রীবাহী নৌকা আছে। রমনা ঘাটে সময় জেনে নিন।">Rowmari and Char Rajibpur lie on the far side of the Brahmaputra. The Chilmari to Rowmari ferry opened in 2023, but by August 2026 it had been stopped on more than half of its days, and it closed again on 14 August. We could not confirm whether it was running when this page was written on 25 December 2026. Passenger boats do cross. Ask for times at Ramna ghat.</span></div>
+      <dl class="facts">
+        <div><dt data-bn="মানুষ (জনশুমারি ২০২২)">people (2022 census)</dt><dd data-bn="২৩,২৯,১৬০">2,329,160</dd></div>
+        <div><dt data-bn="উপজেলা">upazilas</dt><dd data-bn="৯">9</dd></div>
+        <div><dt data-bn="জেলা হয়">became a district</dt><dd data-bn="১৯৮৪">1984</dd></div>
+        <div><dt data-bn="প্রধান নদী">main rivers</dt><dd data-bn="ব্রহ্মপুত্র, ধরলা, তিস্তা, দুধকুমার">Brahmaputra, Dharla, Teesta, Dudhkumar</dd></div>
+      </dl>
+      <div class="atlas">
+        <div class="map"><svg id="map" role="group" aria-label="Map of Kurigram District"></svg>
+          <p class="note" data-bn="অবস্থান আনুমানিক।">Pins are approximate.</p></div>
+        <div><div class="card" id="card" aria-live="polite"></div></div>
+      </div>
+      <div class="pick" id="pick"></div>
+    </div>
+  </section>
+
+  <section class="band year" id="year">
+    <div class="in">
+      <div class="top">
+        <div><h2 data-bn="পানি আর বালুর বছর">A year of water and sand</h2><p class="lead" data-bn="কোন মাসে নৌকা, কোন মাসে ঘোড়ার গাড়ি, কখন বাইচ আর কখন মেলা। একটি মাস বেছে নিন।">When to expect boats and when carts, when they race and when the fairs sit. Choose a month.</p></div>
+        <div class="now" id="now" aria-live="polite"></div>
+      </div>
+      <div class="months" id="months"></div>
+      <div class="yearpic" id="yearpic"></div>
+    </div>
+  </section>
+
+  <section class="band past" id="history">
+    <div class="in"><h2 data-bn="রেল, যুদ্ধ আর সীমান্ত">Railway, war and border</h2><ol id="time"></ol></div>
+  </section>
+
+  <section class="band folk" id="culture">
+    <div class="in">
+      <figure><img src="img/boys.webp" alt="Boys playing cricket on the sand beside a river" loading="lazy"><figcaption data-bn="দুধকুমারের পাড়ে ক্রিকেট, এপ্রিল ২০২১। ছবি: Milonadv">Cricket beside the Dudhkumar, April 2021. Photo: Milonadv</figcaption></figure>
+      <div class="t"><h2 data-bn="গান, মিষ্টি আর বালুচর">Song, sweets and sand</h2><div class="list" data-list="folk"></div></div>
+    </div>
+  </section>
+
+  <section class="band trip" id="trip">
+    <div class="in">
+      <h2 data-bn="কীভাবে যাবেন">Getting there</h2>
+      <div class="cols">
+        <ol>
+          <li><h3 data-bn="ঢাকা থেকে কুড়িগ্রাম">Dhaka to Kurigram</h3><p data-bn="কুড়িগ্রাম এক্সপ্রেস ঢাকা থেকে সরাসরি কুড়িগ্রাম যায়। বাসও চলে। ট্রেনের সময় ও সাপ্তাহিক ছুটির দিন আগে দেখে নিন।">The Kurigram Express runs direct from Dhaka, and there are buses. Check the train’s time and its weekly day off first.</p></li>
+          <li><h3 data-bn="কুড়িগ্রাম থেকে চিলমারী">Kurigram to Chilmari</h3><p data-bn="সড়কপথে উলিপুর হয়ে চিলমারী। একটি লোকাল ট্রেনও আছে, দিনে একবার। পাঁচপীর, উলিপুর আর বালাবাড়ী হয়ে রমনা, ২৯ কিলোমিটারে লাগে আড়াই ঘণ্টা।">The road goes through Ulipur. There is also a local train, once a day, by Panchpir, Ulipur and Balabari to Ramna. It takes two and a half hours to cover 29 km.</p></li>
+          <li><h3 data-bn="চিলমারী থেকে চর">Chilmari to the chars</h3><p data-bn="রমনা ঘাট থেকে নৌকা যায় রৌমারী, রাজিবপুর আর মাঝের চরগুলোতে। শীতে ঘাটে নেমে হাঁটা বা ঘোড়ার গাড়ি।">Boats leave Ramna ghat for Rowmari, Rajibpur and the chars between. In winter you walk from the landing, or take a horse cart.</p></li>
+        </ol>
+        <div class="care"><h3 data-bn="মনে রাখুন">Good to know</h3><ul>
+          <li data-bn="শেষ নৌকা কখন ফেরে, যাওয়ার আগেই জেনে নিন। চরে থাকার হোটেল পাবেন বলে ধরে নেবেন না।">Find out when the last boat returns before you leave. Do not count on finding a hotel on a char.</li>
+          <li data-bn="নৌকায় লাইফ জ্যাকেট পরুন। ঝড়ের আকাশ দেখলে নদীতে নামবেন না।">Wear a life jacket on the water, and stay off the river when a storm is building.</li>
+          <li data-bn="শীতে কুয়াশা ঘন, ঠান্ডাও কড়া। গরম কাপড় নিন।">Winter fog is thick and the cold is sharp. Bring warm clothes.</li>
+          <li data-bn="সীমান্তের কাছে কাঁটাতারের দিকে যাবেন না, ছবি তুলতে আগে জিজ্ঞেস করুন।">Keep away from the border fence, and ask before taking pictures near it.</li>
+          <li data-bn="গাড়িয়াল বা চরের মানুষের ছবি তোলার আগে অনুমতি নিন।">Ask drivers and char families before you photograph them.</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="in">
+      <h2 lang="bn">কুড়িগ্রাম</h2>
+      <p data-bn="এটি একটি স্বাধীন পরিচিতিমূলক সাইট, সরকারি ওয়েবসাইট নয়। ভাড়া, সময়সূচি ও নিয়ম বদলাতে পারে।">An independent introduction to the district, not a government website. Fares, timetables and rules can change.</p>
+      <a class="home" href="../" target="_blank" rel="noopener" data-bn="সব জেলা দেখুন">See all districts</a>
+      <p><a href="../contact/" target="_blank" rel="noopener" data-bn="ওয়েবসাইট বানাতে চান?" style="display:inline-block;padding:10px 0">Need a website?</a></p>
+      <details><summary data-bn="ছবির কৃতিত্ব">Picture credits</summary>
+        <p data-bn="ছবিগুলো উইকিমিডিয়া কমন্স থেকে নেওয়া, কেটে ও ডিজিটাল তুলির ছোঁয়ায় বদলানো। প্রথম দৃশ্যের ছবির বাঁ পাশ বড় করা হয়েছে, আর বর্ষার নদীতে নৌকাটি আলাদা ছবি থেকে বসানো। বদলানো ছবিগুলো মূল লাইসেন্সেই ব্যবহারযোগ্য। সোনাহাট সেতু ও তারার ঘোড়া আঁকা, আলোকচিত্র নয়।">Photographs come from Wikimedia Commons, cropped and repainted digitally. The left side of the opening picture was extended, and the boat crossing the monsoon river comes from another photograph. The adapted versions stay under the original licences. Sonahat bridge and the horse of stars are drawings, not photographs.</p>
+        <ul id="credits"></ul></details>
+      <details><summary data-bn="তথ্যসূত্র">Sources</summary><ul id="sources"></ul></details>
+    </div>
+  </footer>
+</div>
+</main>
+<script src="map.js"></script>
+<script src="content.js"></script>
+<script src="scenes.js"></script>
+<script src="../kit/film.js"></script>
+</body>
+</html>

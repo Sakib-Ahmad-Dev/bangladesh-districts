@@ -13,7 +13,7 @@ function speak(){
   const S=COUNTRY.shapes.map(s=>({...s,...by[s.s],c:s.c})).sort((a,b)=>(a.ready||0)-(b.ready||0));
   $('#country').innerHTML=S.map(d=>d.ready?`<a href="${d.s}/" target="_blank" rel="noopener" aria-label="${d.n[L]}"><path d="${d.d}"/></a>`:`<g class="off" data-s="${d.s}"><path d="${d.d}"/></g>`).join('')+
     S.filter(d=>d.ready).map(d=>`<text x="${d.c[0]}" y="${d.c[1]-34}">${d.n[L]}</text>`).join('');
-  $('#open').innerHTML=ready.map(d=>`<a href="${d.s}/" target="_blank" rel="noopener"><img src="${d.pic}" alt="" loading="lazy"><div><h2>${d.n[L]}</h2><p>${d.line[L]}</p><b>${L?'যাত্রা শুরু করুন':'Start the journey'}</b></div></a>`).join('');
+  $('#open').innerHTML=ready.map(d=>`<a href="${d.s}/" target="_blank" rel="noopener"><img src="${d.pic}" alt="" loading="lazy"${d.pos?` style="object-position:${d.pos}"`:''}><div><h2>${d.n[L]}</h2><p>${d.line[L]}</p><b>${L?'যাত্রা শুরু করুন':'Start the journey'}</b></div></a>`).join('');
   $('#count').textContent=L?`৬৪টির মধ্যে ${num(ready.length)}টি জেলার পাতা তৈরি হয়েছে।`:`${ready.length} of 64 ${ready.length>1?'pages are':'page is'} ready.`;
   $('#divisions').innerHTML=Object.entries(DIVISIONS).map(([k,n])=>`<div><h3>${n[L]}</h3><ul>${DISTRICTS.filter(d=>d.v===k).map(d=>`<li>${d.ready?`<a href="${d.s}/" target="_blank" rel="noopener">${d.n[L]}</a>`:d.n[L]}</li>`).join('')}</ul></div>`).join('');
   $('#which').textContent='';

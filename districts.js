@@ -1,5 +1,5 @@
 // The 64 districts. s: folder name, n: [English, বাংলা], v: division, g: name in the boundary data when it differs.
-// A finished district also has ready:1, pic (its card picture) and line (one short sentence).
+// A finished district also has ready:1, pic (its card picture, with pos if the middle is not the part to keep) and line (one short sentence).
 const DIVISIONS={sylhet:["Sylhet","সিলেট"],dhaka:["Dhaka","ঢাকা"],chattogram:["Chattogram","চট্টগ্রাম"],rajshahi:["Rajshahi","রাজশাহী"],khulna:["Khulna","খুলনা"],barishal:["Barishal","বরিশাল"],rangpur:["Rangpur","রংপুর"],mymensingh:["Mymensingh","ময়মনসিংহ"]};
 const DISTRICTS=[
 {s:"sunamganj",n:["Sunamganj","সুনামগঞ্জ"],v:"sylhet",ready:1,pic:"sunamganj/img/haor.webp",line:["Haors, hills, kusti and Hason Raja's songs","হাওর, পাহাড়, কুস্তি আর হাছন রাজার গান"]},
@@ -56,7 +56,7 @@ const DISTRICTS=[
 {s:"jhalokathi",n:["Jhalokathi","ঝালকাঠি"],v:"barishal",g:"Jhalokati"},
 {s:"rangpur",n:["Rangpur","রংপুর"],v:"rangpur"},
 {s:"dinajpur",n:["Dinajpur","দিনাজপুর"],v:"rangpur"},
-{s:"kurigram",n:["Kurigram","কুড়িগ্রাম"],v:"rangpur"},
+{s:"kurigram",n:["Kurigram","কুড়িগ্রাম"],v:"rangpur",ready:1,pic:"kurigram/img/hero.webp",pos:"74% 15%",line:["Boats in the rains, horse carts in winter, and the Chilmari of the song","বর্ষায় নৌকা, শীতে ঘোড়ার গাড়ি আর গানের চিলমারীর বন্দর"]},
 {s:"gaibandha",n:["Gaibandha","গাইবান্ধা"],v:"rangpur"},
 {s:"lalmonirhat",n:["Lalmonirhat","লালমনিরহাট"],v:"rangpur"},
 {s:"nilphamari",n:["Nilphamari","নীলফামারী"],v:"rangpur"},
