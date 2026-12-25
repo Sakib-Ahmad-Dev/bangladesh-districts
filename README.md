@@ -10,6 +10,7 @@ Live: https://bangladeshdistricts.pages.dev/
 | Bandarban | https://bangladeshdistricts.pages.dev/bandarban/ |
 | Satkhira | https://bangladeshdistricts.pages.dev/satkhira/ |
 | Kurigram | https://bangladeshdistricts.pages.dev/kurigram/ |
+| Chapainawabganj | https://bangladeshdistricts.pages.dev/chapainawabganj/ |
 
 ## Make the next one
 
