@@ -132,6 +132,6 @@ const CREDITS=[
  ["Domes of Tetulia Jame Mosque", "Moon Taha Noor Jui", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Domes_of_Tetulia_Jame_Mosque.jpg"],
  ["Rural landscape from FS Hospital Shyamnagar 2024 36", "Cayambe", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Rural_landscape_from_FS_Hospital_Shyamnagar_2024_36.jpg"]];
 
-const CONTENT={title:["Satkhira, where the road ends at the tiger’s forest","সাতক্ষীরা, রাস্তা ফুরোলেই সুন্দরবন"],
+const CONTENT={title:["Satkhira, crocodiles in the water, tigers on land","সাতক্ষীরা, জলে কুমির, ডাঙায় বাঘ"],
  scenes:[["Road’s end","পথের শেষে"],["The snake’s shade","সাপের ছায়া"],["The fair","মেলা"],["Honey hunters","মৌয়াল"],["Mangroves","বাদাবন"],["Tetulia","তেঁতুলিয়া"],["Shyamsundar","শ্যামসুন্দর"],["People","মানুষ"],["Onward","সামনে"]],
  people:PEOPLE,places:PLACES,months:MONTHS,history:HISTORY,lists:LISTS,sources:SOURCES,credits:CREDITS};
