@@ -33,6 +33,11 @@ function speak(){
 $('#lang').addEventListener('click',()=>{L=L?0:1;try{localStorage.setItem('bd-lang',L)}catch(e){}speak()});
 $('#credits').innerHTML=C.credits.map(c=>`<li><a href="${esc(c[3])}" target="_blank" rel="noopener">${esc(c[0])}</a>, ${esc(c[1])}, ${esc(c[2])}</li>`).join('');
 $('#sources').innerHTML=C.sources.map(c=>`<li><a href="${esc(c[1])}" target="_blank" rel="noopener">${esc(c[0])}</a></li>`).join('');
+// a link ending in #place=<picture name> (the home page makes them) opens that place
+function asked(open){const k=(location.hash.match(/^#place=([\w-]+)$/)||[])[1];if(!k)return;
+  addEventListener('load',()=>{const i=C.places.findIndex(p=>p.img===k);if(i<0)return;open(i);/* counted now: a page may re-order its places */let moved=0;for(const e of['wheel','touchstart','keydown'])addEventListener(e,()=>moved=1,{once:true,passive:true});
+    const go=()=>{const c=document.querySelector('#card');if(c&&!moved)scrollTo({top:c.getBoundingClientRect().top+scrollY-90,behavior:'instant'})};go();setTimeout(go,700)})}
+asked(i=>{const b=document.querySelector(`#pick button[data-i="${i}"]`);if(b&&b.getAttribute('aria-pressed')!=='true'&&b.getAttribute('aria-expanded')!=='true')b.click()});
 // BD.say(f): f(L) runs now and again whenever the language changes. BD.start() goes last in page.js
 return{$,$$,esc,num,calm,MONTHS,get L(){return L},t:p=>p[L],say:f=>says.push(f),start:speak};
 })();

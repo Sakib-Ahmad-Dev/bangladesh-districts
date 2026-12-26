@@ -23,6 +23,10 @@ for(const d of ready){
     return o.join('\n')};
   fs.writeFileSync(`${R}/${d.s}/guide.txt`,`${d.n[0]} (${d.n[1]}), Bangladesh\nPage: ${N}${d.s}/\n${part(0)}\n\n${part(1)}\n\n## Sources\n\n${C.sources.map(s=>`- ${s[0]}: ${s[1]}`).join('\n')}\n`);
 }
+// what the home page shows about each place, taken from the district pages
+const pick=ready.map(d=>{const C=load(`${d.s}/content.js`,'CONTENT'),two=x=>x&&x.map(tidy);
+  return{s:d.s,places:C.places.map(p=>({n:two(p.n),t:two(p.t),w:two(p.w),img:p.img}))}});
+fs.writeFileSync(`${R}/tour.js`,`// written by find.js from each district's content.js; do not edit\nconst TOUR=${JSON.stringify(pick)};\n`);
 const urls=['',...ready.map(d=>d.s+'/'),'contact/'];
 fs.writeFileSync(`${R}/sitemap.xml`,`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`<url><loc>${N}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(`${R}/llms.txt`,`# Districts of Bangladesh (বাংলাদেশের জেলা)
@@ -39,4 +43,4 @@ ${ready.map(d=>`- [${d.n[0]} (${d.n[1]})](${N}${d.s}/guide.txt): ${d.line[0]}. P
 `);
 const h=read('index.html'),n=h.replace(/(<section class="open" id="open">)[\s\S]*?(<\/section>)/,(_,a,b)=>a+ready.map(d=>`<a href="${d.s}/" target="_blank" rel="noopener"><div><h2>${d.n[1]} ${d.n[0]}</h2><p>${d.line[1]} ${d.line[0]}</p></div></a>`).join('')+b);
 fs.writeFileSync(`${R}/index.html`,n);
-console.log('Wrote sitemap.xml, llms.txt, the home page links and guide.txt for',ready.map(d=>d.s).join(', '));
+console.log('Wrote tour.js, sitemap.xml, llms.txt, the home page links and guide.txt for',ready.map(d=>d.s).join(', '));

@@ -63,7 +63,7 @@ function answer(){const s=pick,a=$('#a');$('#q').hidden=!!s;a.hidden=!s;if(!s)re
   if(s.ready){w=`<p>${s.line[L]}${t('।','.')}</p>`;b=link(s,'',t(`${n[1]} ঘুরে দেখুন`,`Explore ${n[0]}`))}
   else{const r=stops.map(o=>[Math.hypot(o.c[0]-s.c[0],o.c[1]-s.c[1])*COUNTRY.km,o]).sort((p,q)=>p[0]-q[0])[0],m=by[r[1].s].n;
     w=`<p>${t(`এই জেলার পাতা এখনো তৈরি হয়নি। আপাতত ${m[1]} ঘুরে দেখতে পারেন, দূরত্ব প্রায় ${num(Math.round(r[0]/5)*5)} কিলোমিটার।`,`This district's page isn't ready yet. For now you can explore ${m[0]}, about ${Math.round(r[0]/5)*5} km away.`)}</p>`;b=link(r[1],'',t(`${m[1]} ঘুরে দেখুন`,`Explore ${m[0]}`))}
-  a.innerHTML=`<small>${t('দেশের বাড়ি','Desher bari')}</small><h2>${n[L]}</h2>${w}<div class="acts">${b}<button class="btn dark" id="keep">${t('ছবি ডাউনলোড করুন','Download picture')}</button><button class="btn dark" id="again">${t('অন্য জেলা খুঁজুন','Choose another district')}</button></div><div class="near"><b>${t('আশপাশের জেলা','Neighbouring districts')}</b><div>${s.n.slice(0,7).map(o=>`<button data-to="${o}">${by[o].n[L]}</button>`).join('')}</div></div>`;sizes()}
+  a.innerHTML=`<small>${t(`${DIVISIONS[s.v][1]} বিভাগ`,`${DIVISIONS[s.v][0]} division`)}</small><h2>${n[L]}</h2>${w}<div class="acts">${b}<button class="btn dark" id="keep">${t('ছবি ডাউনলোড করুন','Download picture')}</button><button class="btn dark" id="again">${t('অন্য জেলা খুঁজুন','Choose another district')}</button></div><div class="near"><b>${t('আশপাশের জেলা','Neighbouring districts')}</b><div>${s.n.slice(0,7).map(o=>`<button data-to="${o}">${by[o].n[L]}</button>`).join('')}</div></div>`;sizes()}
 const top0=()=>{if(scrollY>H*.3)scrollTo({top:0,behavior:'instant'})};
 function choose(s,focus){pick=s;over=null;if(s)div=null;$('#say').value='';look();$('#say').blur();$('#ask').classList.remove('typing');answer();divs();top0();travel();if(focus)(s?$('#a'):$('#say')).focus({preventScroll:true})}
 
@@ -111,21 +111,49 @@ $('#travel').addEventListener('pointermove',e=>{if(e.pointerType==='touch'||fly)
 /* a picture to keep: the country with one district on it */
 async function keep(){const s=pick,c=document.createElement('canvas'),g=c.getContext('2d'),n=by[s.s].n[L];c.width=1080;c.height=1350;g.fillStyle=PETAL;g.fillRect(0,0,1080,1350);
   const k=1.36,ox=1080-COUNTRY.w*k-30,oy=70;g.setTransform(k/10,0,0,k/10,ox,oy);g.lineWidth=8;g.strokeStyle=PETAL;for(const q of S){g.fillStyle=q===s?RED:LAND;g.fill(q.p);g.stroke(q.p)}
-  g.setTransform(1,0,0,1,0,0);g.fillStyle=LEAF;g.fontStretch='extra-condensed';g.font='800 62px "Noto Sans Bengali"';g.fillText(t('আমার দেশের বাড়ি','My desher bari'),60,985);
+  g.setTransform(1,0,0,1,0,0);g.fillStyle=LEAF;g.fontStretch='extra-condensed';g.font='800 62px "Noto Sans Bengali"';g.fillText(t('এবার ঘুরতে যাব','My next trip'),60,985);
   g.font='900 300px "Noto Sans Bengali"';const z=Math.min(200,300*960/g.measureText(n).width);g.font=`900 ${z}px "Noto Sans Bengali"`;g.lineWidth=26;g.lineJoin='round';g.strokeStyle=PETAL;g.strokeText(n,60,985+z*1.05);g.fillStyle=RED;g.fillText(n,60,985+z*1.05);
-  g.fillStyle=LEAF;g.font='600 30px "Noto Sans Bengali"';g.fillText('bangladeshdistricts.pages.dev',60,1318);const a=document.createElement('a');a.download=`desher-bari-${s.s}.png`;a.href=c.toDataURL('image/png');a.click()}
+  g.fillStyle=LEAF;g.font='600 30px "Noto Sans Bengali"';g.fillText('bangladeshdistricts.pages.dev',60,1318);const a=document.createElement('a');a.download=`trip-${s.s}.png`;a.href=c.toDataURL('image/png');a.click()}
+
+/* travel: what happens in each month, and places by what you like to see; the words come from the district pages (tour.js) */
+const MONTHS=[['January','জানুয়ারি'],['February','ফেব্রুয়ারি'],['March','মার্চ'],['April','এপ্রিল'],['May','মে'],['June','জুন'],['July','জুলাই'],['August','আগস্ট'],['September','সেপ্টেম্বর'],['October','অক্টোবর'],['November','নভেম্বর'],['December','ডিসেম্বর']];
+const KINDS=[['হাওর, বিল ও নদী','Haors, beels and rivers','sunamganj/houseboat sylhet/aerial natore/halti sunamganj/niladri sylhet/lalagreen tangail/basulia kurigram/chilmari'],
+  ['পাহাড় আর বন','Hills and forests','bandarban/nilachal satkhira/kalagachia sylhet/jaflong tangail/road sunamganj/jadukata sylhet/sada'],
+  ['ঐতিহাসিক জায়গা','Old buildings','chapainawabganj/sonamasjid natore/raj tangail/atia chapainawabganj/darasbari natore/uttara tangail/mohera satkhira/sonabaria kurigram/munshibari'],
+  ['গ্রাম ও হাটবাজার','Markets and villages','chapainawabganj/tikoil chapainawabganj/m06 kurigram/boats natore/aloe tangail/path']];
+// the months each place is worth the trip, read from the "when to go" line on its district page
+const SEASONS=[['sunamganj/houseboat',[6,7,8,9,10,12,1,2]],['sylhet/aerial',[7,8,9,10]],['sylhet/sada',[6,7,8,9,10]],['sylhet/bichna',[7,8,9,10]],['natore/halti',[7,8,9]],['natore/jal',[7,8,9,10]],['tangail/basulia',[7,8,9,12]],['sunamganj/niladri',[6,7,8,9]],['sylhet/jaflong',[6,7,8,9,11,12,1,2]],
+  ['sylhet/dibir',[11,12,1]],['sylhet/lalagreen',[11,12,1,2,3]],['sunamganj/jadukata',[10,11,12,1,2,3]],['sunamganj/shimul-red',[2,3]],['tangail/road',[11,12,1,2,3]],['satkhira/kalagachia',[11,12,1,2]],['bandarban/sangu',[11,12,1,2]],['kurigram/chilmari',[12,1,2]],['natore/uttara',[12,1,2]],['tangail/mohera',[12,1,2]],['tangail/hemnagar',[12,1,2]],
+  ['bandarban/punyah',[4]],['chapainawabganj/tikoil',[4,10]],['chapainawabganj/m06',[5,6,7]]];
+const spot=k=>{const[s,img]=k.split('/'),p=TOUR.find(d=>d.s===s)?.places.find(p=>p.img===img);
+  return p&&{s,p,href:`${s}/#place=${img}`,pic:`${s}/img/${img==='houseboat'?'haor':img}.webp`}};   // the houseboat picture is a cut-out, not a photograph
+const placeCard=k=>{const o=spot(k);return o?card(o.s,o.href,o.pic,by[o.s].n[L],o.p.n[L],o.p.w?o.p.w[L]:''):''};
+/* places by what you like: for each kind, three places shown large and said plainly, then the others by name */
+const first=s=>s.split(/(?<=[।.]) /)[0];
+const spotBig=k=>{const o=spot(k);return o?`<li><a href="${o.href}" target="_blank" rel="noopener"><img src="${o.pic}" alt="" loading="lazy"><h4>${o.p.n[L]}</h4><small>${t(`${by[o.s].n[L]} জেলা`,`${by[o.s].n[L]} district`)}</small><p>${first(o.p.t[L])}</p></a></li>`:''};
+const spotName=k=>{const o=spot(k);return o?`<a href="${o.href}" target="_blank" rel="noopener">${o.p.n[L]} <small>${by[o.s].n[L]}</small></a>`:''};
+const ABOUT=[['নৌকায় ঘোরা আর খোলা পানি দেখার জায়গা।','Open water, and places to go by boat.'],['পাহাড়, ঝরনা আর সবুজ বনের জায়গা।','Hills, waterfalls and green forest.'],['পুরোনো মসজিদ, রাজবাড়ি আর জমিদারবাড়ি।','Old mosques, palaces and zamindar houses.'],['আলপনার গ্রাম, আমের বাজার আর গ্রামের হাট।','Painted villages, mango markets and village haats.']];
+let month=new Date().getMonth();
+const card=(d,href,img,where,head,text)=>`<li><a href="${href}" target="_blank" rel="noopener"><img src="${img}" alt="" loading="lazy"><svg viewBox="${box(at[d])}" aria-hidden="true"><path d="${at[d].d}"/></svg><div><small>${where}</small><h3>${head}</h3><p>${text}</p></div></a></li>`;
+const chips=(e,names,on)=>e.innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===on}">${n}</button>`).join('');
+function tour(){
+  chips($('#mpick'),MONTHS.map(m=>m[L]),month);
+  $('#mlist').innerHTML=SEASONS.filter(([,m])=>m.includes(month+1)).map(([k])=>placeCard(k)).join('');
+  $$('.cards').forEach(e=>e.scrollLeft=0);
+  $('#kinds').innerHTML=KINDS.map((k,i)=>{const all=k[2].split(' ');return`<div class="kind"><h3>${k[1-L]}</h3><p class="what">${ABOUT[i][1-L]}</p><ul>${all.slice(0,3).map(spotBig).join('')}</ul><div class="more-places"><b>${t('আরও দেখতে পারেন','You can also see')}</b>${all.slice(3).map(spotName).join('')}</div></div>`}).join('')}
+$('#mpick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;month=+b.dataset.i;tour();$(`#mpick [data-i="${month}"]`).focus({preventScroll:true})});
 
 function speak(){
-  document.documentElement.lang=L?'bn':'en';document.title=t('দেশের বাড়ি কোথায়? বাংলাদেশের চৌষট্টি জেলা','Where is your desher bari? The 64 districts of Bangladesh');
+  document.documentElement.lang=L?'bn':'en';document.title=t('ঘুরতে কোথায় যাবেন? জেলায় জেলায় বাংলাদেশ','Bangladesh, district by district: where to go and what to know');
   $$('[data-bn]').forEach(e=>e.textContent=L?e.dataset.bn:e.dataset.en);
   $('#lang').textContent=L?'English':'বাংলা';$('#lang').lang=L?'en':'bn';look();$('#go').textContent=t('খুঁজুন','Find');
   $('#say').placeholder=t('যেমন কুমিল্লা','e.g. Cumilla');
   cv.setAttribute('aria-label',t('বাংলাদেশের মানচিত্র, চৌষট্টি জেলা','Map of Bangladesh with its 64 districts'));
-  $('#open').innerHTML=`<h2>${t(`ঘুরে দেখুন এই ${num(stops.length)} জেলা`,`Explore these ${stops.length} districts`)}</h2><div class="pieces">${stops.map((d,i)=>{const[l,u,r,b]=d.b,w=r-l,h=b-u;return`<a href="${d.s}/" target="_blank" rel="noopener"${i>11?' hidden':''}><span class="piece" style="--w:${w};--h:${h}"><svg viewBox="${l*10} ${u*10} ${w*10} ${h*10}" aria-hidden="true"><clipPath id="c-${d.s}" clipPathUnits="objectBoundingBox"><path transform="scale(${1/w/10} ${1/h/10}) translate(${-l*10} ${-u*10})" d="${d.d}"/></clipPath><path d="${d.d}"/></svg><img src="${d.pic}" alt="" loading="lazy" style="clip-path:url(#c-${d.s})${d.pos?`;object-position:${d.pos}`:''}"></span><div><h3${by[d.s].n[L].length>11&&document.documentElement.lang==='en'?' class="long"':''}>${by[d.s].n[L]}</h3><p>${d.line[L]}</p></div></a>`}).join('')}</div>${stops.length>12?`<button class="btn dark" id="rest">${t('আরও জেলা দেখুন','Show more districts')}</button>`:''}`;
+  $('#open').innerHTML=`<h2>${t(`${num(stops.length)}টি জেলা ঘুরে দেখুন`,`Explore ${stops.length} districts`)}</h2><div class="pieces">${stops.map((d,i)=>{const[l,u,r,b]=d.b,w=r-l,h=b-u;return`<a href="${d.s}/" target="_blank" rel="noopener"${i>11?' hidden':''}><span class="piece" style="--w:${w};--h:${h}"><svg viewBox="${l*10} ${u*10} ${w*10} ${h*10}" aria-hidden="true"><clipPath id="c-${d.s}" clipPathUnits="objectBoundingBox"><path transform="scale(${1/w/10} ${1/h/10}) translate(${-l*10} ${-u*10})" d="${d.d}"/></clipPath><path d="${d.d}"/></svg><img src="${d.pic}" alt="" loading="lazy" style="clip-path:url(#c-${d.s})${d.pos?`;object-position:${d.pos}`:''}"></span><div><h3${by[d.s].n[L].length>11&&document.documentElement.lang==='en'?' class="long"':''}>${by[d.s].n[L]}</h3><p>${d.line[L]}</p></div></a>`}).join('')}</div>${stops.length>12?`<button class="btn dark" id="rest">${t('আরও জেলা দেখুন','Show more districts')}</button>`:''}`;
   $('#rest')?.addEventListener('click',e=>{$$('.pieces a').forEach(a=>a.hidden=false);e.target.remove()});
   $('#count').textContent=t(`গোলাপি বক্সের ${num(stops.length)}টি জেলা এখনই ঘুরে দেখতে পারেন। বাকি জেলার পাতা এখনো তৈরি হয়নি, তবে নামে ক্লিক করলে ম্যাপে দেখতে পাবেন।`,`You can explore the ${stops.length} districts in pink boxes now. The others don't have a page yet, but click a name to see it on the map.`);
   $('#divisions').innerHTML=Object.entries(DIVISIONS).map(([k,n])=>`<div class="div"><h3>${n[L]}</h3><ul>${S.filter(d=>d.v===k).sort((a,b)=>b.a-a.a).map(d=>`<li style="--z:${Math.round(Math.sqrt(d.a)*.92*(innerWidth<=820?.72:1))}">${d.ready?`<a href="${d.s}/" target="_blank" rel="noopener">${by[d.s].n[L]}</a>`:`<button data-to="${d.s}">${by[d.s].n[L]}</button>`}</li>`).join('')}</ul></div>`).join('');
-  $('#find').textContent=t('জেলা খুঁজুন','Find a district');answer();divs();sizes();settle();
+  $('#find').textContent=t('জেলা খুঁজুন','Find a district');tour();answer();divs();sizes();settle();
 }
 function size(){const w=cv.clientWidth,h=cv.clientHeight;if(w===W&&h===H)return;W=w;H=h;D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;sizes();if(fly)travel();else settle();if(cam)draw()}
 new ResizeObserver(size).observe(cv);   // the map's own size, not only the window's: text beside it makes it taller or shorter, and a map drawn for another size answers the mouse in the wrong place

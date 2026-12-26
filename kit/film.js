@@ -144,4 +144,9 @@ $('#lang').addEventListener('click',()=>{L=L?0:1;try{localStorage.setItem('bd-la
 $('#credits').innerHTML=C.credits.map(c=>`<li><a href="${esc(c[3])}" target="_blank" rel="noopener">${esc(c[0])}</a>, ${esc(c[1])}, ${esc(c[2])}</li>`).join('');
 $('#sources').innerHTML=C.sources.map(c=>`<li><a href="${esc(c[1])}" target="_blank" rel="noopener">${esc(c[0])}</a></li>`).join('');
 speak();size();
+// a link ending in #place=<picture name> (the home page makes them) opens that place
+function asked(open){const k=(location.hash.match(/^#place=([\w-]+)$/)||[])[1];if(!k)return;
+  addEventListener('load',()=>{const i=C.places.findIndex(p=>p.img===k);if(i<0)return;open(i);/* counted now: a page may re-order its places */let moved=0;for(const e of['wheel','touchstart','keydown'])addEventListener(e,()=>moved=1,{once:true,passive:true});
+    const go=()=>{const c=document.querySelector('#card');if(c&&!moved)scrollTo({top:c.getBoundingClientRect().top+scrollY-90,behavior:'instant'})};go();setTimeout(go,700)})}
+asked(show);
 }

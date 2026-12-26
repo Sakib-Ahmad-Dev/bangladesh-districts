@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <script>if(location.hostname==='sakib-ahmad-dev.github.io')location.replace('https://bangladeshdistricts.pages.dev'+location.pathname.replace('/bangladesh-districts','')+location.search+location.hash)</script> <!-- the site's old address -->
 <link rel="canonical" href="https://bangladeshdistricts.pages.dev/">
-<title>Where is your desher bari? The 64 districts of Bangladesh</title>
-<meta name="description" content="Find your home district on the map of Bangladesh. A guide to the 64 districts, made one at a time, in Bangla and English.">
-<meta property="og:title" content="দেশের বাড়ি কোথায়?">
-<meta property="og:description" content="বাংলাদেশের ৬৪ জেলার গাইড। নিজের জেলার নাম লিখে খুঁজে নিন।">
-<meta property="og:image" content="https://bangladeshdistricts.pages.dev/kit/home.webp?v=2">
+<title>Bangladesh, district by district: where to go and what to know</title>
+<meta name="description" content="Plan a trip in Bangladesh: places to visit, the best time to go and how to get there, district by district, in Bangla and English.">
+<meta property="og:title" content="ঘুরতে কোথায় যাবেন?">
+<meta property="og:description" content="ঘোরার জায়গা, কখন ও কীভাবে যাবেন, সঙ্গে জেলার মানুষ, উৎসব আর ইতিহাস।">
+<meta property="og:image" content="https://bangladeshdistricts.pages.dev/kit/home.webp?v=3">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="kit/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,8 +24,8 @@
     <canvas id="land" role="img"></canvas>
     <section class="ask" id="ask">
       <div class="q" id="q">
-        <h1 data-bn="দেশের বাড়ি কোথায়?">Where is your desher bari?</h1>
-        <p data-bn="নতুন কারও সঙ্গে পরিচয় হলে আমরা প্রথমেই এটা জানতে চাই।">Your desher bari is the district your family comes from. It is one of the first things Bangladeshis ask when they meet.</p>
+        <h1 data-bn="ঘুরতে কোথায় যাবেন?">Where do you want to go?</h1>
+        <p data-bn="ঘোরার জায়গা, উৎসব, মানুষ আর ইতিহাস। জেলার সব কথা এক জায়গায়।">Places to visit, festivals, people and history. Everything about a district in one place.</p>
         <form id="form" autocomplete="off"><label id="form-label" for="say" data-bn="জেলার নাম লিখুন">Type your district</label><div id="blank"><span id="sign"></span><input id="say" type="text" enterkeyhint="go" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="hits" aria-expanded="false"><button id="go"></button></div><ul id="hits" role="listbox" aria-labelledby="form-label"></ul></form>
         <p id="hint" aria-live="polite"></p>
         <div id="divs"></div>
@@ -34,6 +34,34 @@
     </section>
   </div>
   <section class="open" id="open"><a href="sunamganj/" target="_blank" rel="noopener"><div><h2>সুনামগঞ্জ Sunamganj</h2><p>হাওর, পাহাড়, কুস্তি আর হাছন রাজার গান Haors, hills, kusti and Hason Raja's songs</p></div></a><a href="sylhet/" target="_blank" rel="noopener"><div><h2>সিলেট Sylhet</h2><p>নিজের বর্ণমালা, চা, ডুবো বন আর পুরোনো ঘড়ি Its own alphabet, tea, a drowned forest and an old clock</p></div></a><a href="tangail/" target="_blank" rel="noopener"><div><h2>টাঙ্গাইল Tangail</h2><p>শাড়ির পাড় বুনুন, তারপর চমচম, আনারস আর জামাই মেলা Weave a sari border, then chomchom, pineapples and the Jamai Mela</p></div></a><a href="bandarban/" target="_blank" rel="noopener"><div><h2>বান্দরবান Bandarban</h2><p>বানরের বাঁধ, রাজার রাজপুণ্যাহ আর মেঘের পাহাড় The monkeys' dam, the king's Rajpunyah and hills in the clouds</p></div></a><a href="natore/" target="_blank" rel="noopener"><div><h2>নাটোর Natore</h2><p>এক কড়াই কাঁচাগোল্লা নাড়ুন, তারপর রাজবাড়ির জোড়া পরিখা, চলনবিল আর ঔষধি গ্রাম Stir a pan of kanchagolla, then two palace moats, Chalan Beel and a village of herbs</p></div></a><a href="chapainawabganj/" target="_blank" rel="noopener"><div><h2>চাঁপাইনবাবগঞ্জ Chapainawabganj</h2><p>গম্ভীরার নানা-নাতি, কানসাটের আমের বাজার আর আলপনার গ্রাম Gambhira’s nana and nati, the mango market of Kansat and a village that paints its walls</p></div></a><a href="satkhira/" target="_blank" rel="noopener"><div><h2>সাতক্ষীরা Satkhira</h2><p>সাপের ছায়ার গল্প, গুড়পুকুরের মেলা আর সুন্দরবনের মৌয়াল A snake that gave shade, a fair, and the honey hunters of the Sundarbans</p></div></a><a href="kurigram/" target="_blank" rel="noopener"><div><h2>কুড়িগ্রাম Kurigram</h2><p>বর্ষায় নৌকা, শীতে ঘোড়ার গাড়ি আর গানের চিলমারীর বন্দর Boats in the rains, horse carts in winter, and the Chilmari of the song</p></div></a></section>
+  <section class="months" id="when">
+    <h2 data-bn="কোন মাসে কোথায় যাবেন">Where to go, month by month</h2>
+    <p data-bn="মাস বেছে নিন, দেখে নিন তখন কোথায় যাওয়া ভালো।">Pick a month to see where it is good to go then.</p>
+    <div class="pick" id="mpick"></div>
+    <ul class="cards" id="mlist"></ul>
+  </section>
+  <section class="kinds" id="what">
+    <h2 data-bn="কী দেখতে যেতে চান?">What would you like to see?</h2>
+    <div id="kinds"></div>
+  </section>
+  <section class="know">
+    <h2 data-bn="শুধু ঘোরা নয়, জেলাটাকেও চিনুন">Not just a trip: get to know the district</h2>
+    <p data-bn="প্রতিটি জেলার পাতায় যা যা পাবেন।">What you will find on each district's page.</p>
+    <ul>
+      <li><h3 data-bn="দর্শনীয় স্থান">Places to see</h3><p data-bn="কোথায় কী আছে, কখন যাবেন আর কীভাবে যাবেন।">What is where, when to go and how to get there.</p></li>
+      <li><h3 data-bn="বারো মাস">Twelve months</h3><p data-bn="সারা বছর সেখানে কখন কী হয়।">What happens there through the year.</p></li>
+      <li><h3 data-bn="গুণী মানুষ">Notable people</h3><p data-bn="যাঁদের নিয়ে জেলার মানুষ গর্ব করেন।">The people the district is proud of.</p></li>
+      <li><h3 data-bn="ইতিহাস ও ঐতিহ্য">History and tradition</h3><p data-bn="পুরোনো দিনের কথা, খাবার, উৎসব আর রীতি।">Old times, food, festivals and customs.</p></li>
+    </ul>
+  </section>
+  <section class="tips">
+    <h2 data-bn="যাওয়ার আগে জেনে রাখুন">Before you go</h2>
+    <ul>
+      <li><h3 data-bn="খোলা আছে কি না দেখে নিন">Check that it is open</h3><p data-bn="কিছু জায়গা বছরে কয়েক মাস বন্ধ থাকে। যেমন, জুন থেকে আগস্ট পর্যন্ত সুন্দরবনে যাওয়া যায় না।">Some places close for part of the year. The Sundarbans, for one, is closed from June to August.</p></li>
+      <li><h3 data-bn="সঠিক সময়ে যান">Go in the right season</h3><p data-bn="হাওর-বিল বর্ষায় একরকম, শীতে আরেকরকম। কী দেখতে চান, সেই হিসেবে সময় ঠিক করুন।">Haors and beels look very different in the rains and in winter. Choose your month by what you want to see.</p></li>
+      <li><h3 data-bn="স্থানীয় নিয়ম মেনে চলুন">Respect local custom</h3><p data-bn="মসজিদ, মন্দির বা মাজারে গেলে শালীন পোশাক পরুন। কারও ছবি তোলার আগে অনুমতি নিন।">Dress modestly at mosques, temples and shrines. Ask before you photograph people.</p></li>
+    </ul>
+  </section>
   <section class="all" id="all">
     <h2 data-bn="বাংলাদেশের ৬৪ জেলা">The 64 districts of Bangladesh</h2>
     <p id="count"></p>
@@ -48,6 +76,7 @@
 <footer><p data-bn="এটি সরকারি ওয়েবসাইট নয়, নিজের উদ্যোগে বানানো। ম্যাপ নেওয়া হয়েছে geoBoundaries থেকে। কোন ছবি কার, তা প্রতিটি জেলার পাতায় লেখা আছে।">An independent project, not a government website. Map outlines come from geoBoundaries. Picture credits are on each district's page.</p></footer>
 <script src="districts.js"></script>
 <script src="bangladesh.js"></script>
+<script src="tour.js"></script>
 <script src="home.js"></script>
 </body>
 </html>
