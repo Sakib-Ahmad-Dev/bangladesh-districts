@@ -39,9 +39,26 @@ D=geo(2)
 FORCE={'Naikhongchhari':'bandarban','Zianagar':'pirojpur','Kala Para':'patuakhali'}
 if sys.argv[1:]==['--country']:
     by={f['properties']['shapeName']:rings(f['geometry']) for f in D}
-    pj,pr,(w,h)=frame(by.values(),640,900); out=[]
-    for d in districts(): p,c=path(by[d['g']],pr,4,1); out.append(dict(s=d['s'],d=p,c=c))
-    open(f'{REPO}/bangladesh.js','w').write(f"const COUNTRY={{box:'-4 -4 {w+8} {h+8}',shapes:{json.dumps(out,separators=(',',':'))}}};\n"); print(len(out),'districts',os.path.getsize(f'{REPO}/bangladesh.js')//1024,'KB'); sys.exit()
+    pj,pr,(w,h)=frame(by.values(),640,900); out=[]; spots={}
+    def thin(q,t):      # fewer points, no visible change when the home page flies close
+        if len(q)<3: return q
+        (x1,y1),(x2,y2)=q[0],q[-1]; l=math.hypot(x2-x1,y2-y1) or 1e-9; same=l<1e-6
+        m,k=max((math.hypot(x-x1,y-y1) if same else abs((x2-x1)*(y1-y)-(x1-x)*(y2-y1))/l,i) for i,(x,y) in enumerate(q[1:-1],1))
+        return thin(q[:k+1],t)[:-1]+thin(q[k:],t) if m>t else [q[0],q[-1]]
+    for d in districts():
+        R=by[d['g']]; qs=[[tuple(pr(p)) for p in r] for r in R]; qs.sort(key=lambda q:-abs(area(q))); t='';xs=[];ys=[]
+        for n,q in enumerate(qs):
+            for a in q: spots.setdefault((round(a[0]/1.5),round(a[1]/1.5)),set()).add(d['s'])
+            if n and abs(area(q))<.6: continue
+            q=[(round(x*10),round(y*10)) for x,y in thin(q,.09)]; x,y=q[0]; t+=f'M{x} {y}l'
+            t+=' '.join(f'{b[0]-a[0]} {b[1]-a[1]}' for a,b in zip(q,q[1:]) if a!=b)+'z'; xs+=[a[0] for a in q]; ys+=[a[1] for a in q]
+        out.append(dict(s=d['s'],d=t.replace(' -','-'),c=[round(v) for v in cen(qs[0])],b=[min(xs)//10,min(ys)//10,max(xs)//10+1,max(ys)//10+1],a=round(sum(abs(area(q)) for q in qs)*(111.2/pj[3])**2)))
+    touch={}
+    for v in spots.values():
+        for a in v:
+            for b in v-{a}: touch.setdefault(a,{}).setdefault(b,0); touch[a][b]+=1
+    for o in out: o['n']=[k for k,v in sorted(touch.get(o['s'],{}).items(),key=lambda t:-t[1]) if v>2]
+    open(f'{REPO}/bangladesh.js','w').write(f"// Made by map.py --country from geoBoundaries. d: outline in tenths, c: middle, b: box, a: km2, n: neighbours, longest border first\nconst COUNTRY={{w:{w},h:{h},km:{111.2/pj[3]:.4f},shapes:{json.dumps(out,separators=(',',':'))}}};\n"); print(len(out),'districts',os.path.getsize(f'{REPO}/bangladesh.js')//1024,'KB'); sys.exit()
 d=find(sys.argv[1]); by={f['properties']['shapeName']:rings(f['geometry']) for f in D}; home=by[d['g']]
 xs=[p[0] for r in home for p in r]; ys=[p[1] for r in home for p in r]; mine=[]
 for f in geo(3):

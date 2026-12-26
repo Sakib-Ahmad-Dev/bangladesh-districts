@@ -1,5 +1,5 @@
 // The 64 districts. s: folder name, n: [English, বাংলা], v: division, g: name in the boundary data when it differs.
-// A finished district also has ready:1, pic (its card picture, with pos if the middle is not the part to keep) and line (one short sentence).
+// A finished district also has ready:1, pic (the picture that fills its outline on the home page map, with pos if the middle is not the part to keep; a tall or narrow district needs a subject that survives a narrow cut) and line (one short sentence).
 const DIVISIONS={sylhet:["Sylhet","সিলেট"],dhaka:["Dhaka","ঢাকা"],chattogram:["Chattogram","চট্টগ্রাম"],rajshahi:["Rajshahi","রাজশাহী"],khulna:["Khulna","খুলনা"],barishal:["Barishal","বরিশাল"],rangpur:["Rangpur","রংপুর"],mymensingh:["Mymensingh","ময়মনসিংহ"]};
 const DISTRICTS=[
 {s:"sunamganj",n:["Sunamganj","সুনামগঞ্জ"],v:"sylhet",ready:1,pic:"sunamganj/img/haor.webp",line:["Haors, hills, kusti and Hason Raja's songs","হাওর, পাহাড়, কুস্তি আর হাছন রাজার গান"]},
@@ -12,7 +12,7 @@ const DISTRICTS=[
 {s:"narsingdi",n:["Narsingdi","নরসিংদী"],v:"dhaka"},
 {s:"munshiganj",n:["Munshiganj","মুন্সীগঞ্জ"],v:"dhaka"},
 {s:"manikganj",n:["Manikganj","মানিকগঞ্জ"],v:"dhaka"},
-{s:"tangail",n:["Tangail","টাঙ্গাইল"],v:"dhaka",ready:1,pic:"tangail/img/yarn.webp",line:["Weave a sari border, then chomchom, pineapples and the Jamai Mela","শাড়ির পাড় বুনুন, তারপর চমচম, আনারস আর জামাই মেলা"]},
+{s:"tangail",n:["Tangail","টাঙ্গাইল"],v:"dhaka",ready:1,pic:"tangail/img/hands.webp",pos:"50% 80%",line:["Weave a sari border, then chomchom, pineapples and the Jamai Mela","শাড়ির পাড় বুনুন, তারপর চমচম, আনারস আর জামাই মেলা"]},
 {s:"kishoreganj",n:["Kishoreganj","কিশোরগঞ্জ"],v:"dhaka"},
 {s:"faridpur",n:["Faridpur","ফরিদপুর"],v:"dhaka"},
 {s:"gopalganj",n:["Gopalganj","গোপালগঞ্জ"],v:"dhaka"},
@@ -21,7 +21,7 @@ const DISTRICTS=[
 {s:"shariatpur",n:["Shariatpur","শরীয়তপুর"],v:"dhaka"},
 {s:"chattogram",n:["Chattogram","চট্টগ্রাম"],v:"chattogram",g:"Chittagong"},
 {s:"coxs-bazar",n:["Cox's Bazar","কক্সবাজার"],v:"chattogram"},
-{s:"bandarban",n:["Bandarban","বান্দরবান"],v:"chattogram",ready:1,pic:"bandarban/img/hills.webp",line:["The monkeys' dam, the king's Rajpunyah and hills in the clouds","বানরের বাঁধ, রাজার রাজপুণ্যাহ আর মেঘের পাহাড়"]},
+{s:"bandarban",n:["Bandarban","বান্দরবান"],v:"chattogram",ready:1,pic:"bandarban/img/jadi.webp",line:["The monkeys' dam, the king's Rajpunyah and hills in the clouds","বানরের বাঁধ, রাজার রাজপুণ্যাহ আর মেঘের পাহাড়"]},
 {s:"rangamati",n:["Rangamati","রাঙ্গামাটি"],v:"chattogram"},
 {s:"khagrachhari",n:["Khagrachhari","খাগড়াছড়ি"],v:"chattogram"},
 {s:"cumilla",n:["Cumilla","কুমিল্লা"],v:"chattogram",g:"Comilla"},
@@ -40,7 +40,7 @@ const DISTRICTS=[
 {s:"joypurhat",n:["Joypurhat","জয়পুরহাট"],v:"rajshahi"},
 {s:"khulna",n:["Khulna","খুলনা"],v:"khulna"},
 {s:"bagerhat",n:["Bagerhat","বাগেরহাট"],v:"khulna"},
-{s:"satkhira",n:["Satkhira","সাতক্ষীরা"],v:"khulna",ready:1,pic:"satkhira/img/moual.webp",line:["A snake that gave shade, a fair, and the honey hunters of the Sundarbans","সাপের ছায়ার গল্প, গুড়পুকুরের মেলা আর সুন্দরবনের মৌয়াল"]},
+{s:"satkhira",n:["Satkhira","সাতক্ষীরা"],v:"khulna",ready:1,pic:"satkhira/img/bees.webp",pos:"33% 50%",line:["A snake that gave shade, a fair, and the honey hunters of the Sundarbans","সাপের ছায়ার গল্প, গুড়পুকুরের মেলা আর সুন্দরবনের মৌয়াল"]},
 {s:"jashore",n:["Jashore","যশোর"],v:"khulna",g:"Jessore"},
 {s:"jhenaidah",n:["Jhenaidah","ঝিনাইদহ"],v:"khulna"},
 {s:"magura",n:["Magura","মাগুরা"],v:"khulna"},

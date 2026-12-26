@@ -1,62 +1,81 @@
-:root{--blue:#1257e0;--deep:#071a4d;--red:#d92b17;--gold:#f5b51e;--ink:#0a1633;--pad:clamp(20px,5vw,72px);--display:"Tiro Bangla","Noto Serif Bengali",Georgia,serif;--body:"Anek Bangla","Noto Sans Bengali",system-ui,sans-serif}
+/* The home page: one question, "where is your desher bari?", and one large map you travel over to answer it.
+   Colours of the shapla, the national flower: pink petals, dark green leaf. Finished districts are the only photographs. */
+:root{--petal:#ffd3e0;--land:#f59abb;--leaf:#0b3a2c;--red:#c4002b;--pad:clamp(18px,4.6vw,84px);--f:"Noto Sans Bengali",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--blue);color:var(--ink);font:400 18px/1.6 var(--body);overflow-x:clip}
-h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
-p{margin:0;text-wrap:pretty}a{color:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
-header{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:flex-end;padding:12px var(--pad)}
-.lang{font:500 17px var(--body);min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#fff;color:var(--ink);cursor:pointer}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{margin:0;background:var(--petal);color:var(--leaf);font:400 18px/1.65 var(--f);overflow-x:clip}
+h1,h2,h3{font-weight:900;font-stretch:62.5%;line-height:1.08;margin:0}
+p,ul{margin:0;padding:0;text-wrap:pretty}ul{list-style:none}a{color:inherit}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.skip{position:fixed;left:12px;top:-90px;z-index:90;background:#fff;padding:12px 18px}.skip:focus{top:12px}
+header{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;padding:12px var(--pad);pointer-events:none}
+header>*{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:0;background:var(--leaf);color:#fff;font-weight:600;font-size:17px;text-decoration:none}
 
-.sky{position:relative;min-height:100svh;overflow:hidden;color:#fff;background:linear-gradient(#0f4fd2,#3f92f3 82%);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);padding:clamp(72px,10vh,110px) var(--pad) 0;align-items:start}
-.words{padding-top:7vh}
-.words h1{font-size:clamp(44px,6.4vw,104px);line-height:1.08}
-.words p{font-size:clamp(19px,1.6vw,24px);font-weight:500;line-height:1.55;max-width:32em;margin-top:24px}
-.map{position:relative;z-index:1;justify-self:center;width:100%}
-.map svg{display:block;width:100%;height:calc(100svh - clamp(72px,10vh,110px) - 9vh);overflow:visible}
-.map path{fill:#0d43bb;stroke:#8fbcff;stroke-width:1;stroke-linejoin:round}
-.map .off path:hover,.map .at path{fill:#0a3697}
-.map a path{fill:var(--red);stroke:#fff;stroke-width:2;transition:fill .2s}.map a:hover path,.map a:focus-visible path{fill:var(--gold)}
-.map a{outline:none}.map a:focus-visible path{stroke-width:5}
-.map text{font:400 30px var(--display);fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#0a3aa0;stroke-width:6px;pointer-events:none}
-#which{position:absolute;left:0;top:44%;min-height:1.6em;font-weight:600;font-size:20px;text-shadow:0 1px 8px #0a3aa0}
-.river{position:absolute;inset:auto 0 0;height:15vh;background:linear-gradient(#0d3f9f,#062563)}
-.river img{position:absolute;left:var(--pad);bottom:58%;width:clamp(170px,27vw,420px);animation:bob 5s ease-in-out infinite alternate}
-@keyframes bob{from{transform:translateY(-1.5%) rotate(-.7deg)}to{transform:translateY(2%) rotate(.8deg)}}
+.travel{position:relative}
+#land{position:sticky;top:0;display:block;width:100%;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;touch-action:pan-y}
+.ask,.open a{position:relative;min-height:100vh;min-height:100svh;padding:84px var(--pad) 40px;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+.ask>div>*,.open a>div{pointer-events:auto}
+.q,.a{width:min(100%,44vw)}
+h1{font-size:min(11.4vw,25vh);line-height:1.02}
+[lang=en] h1{font-size:min(9vw,20vh)}
+.q p{font-size:clamp(18px,1.45vw,23px);max-width:27em;margin-top:2.4vh}
+form{position:relative;margin-top:3.4vh;max-width:560px}
+label{display:block;font-weight:700;font-size:16px;margin-bottom:6px}
+#say{width:100%;height:70px;border:4px solid var(--leaf);border-radius:0;background:#fff;padding:0 20px;font-size:28px;font-weight:700;font-stretch:75%}
+#hits{position:absolute;z-index:3;left:0;right:0;top:100%;background:#fff;border:4px solid var(--leaf);border-top:0}
+#hits:empty{display:none}
+#hits button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 20px;font-size:22px;font-weight:700;font-stretch:75%}
+#hits li:first-child button,#hits button:hover,#hits button:focus-visible{background:var(--leaf);color:#fff}
+#hits p{padding:12px 20px;font-size:17px}
+.look{display:inline-block;margin-top:22px;padding:8px 0;font-weight:600;text-underline-offset:.25em}
+.a{outline:0}
+.a small{display:block;font-size:20px;font-weight:600}
+.a h2,.open h2{white-space:nowrap;width:max-content;line-height:1.15}
+.a h2{color:var(--red)}
+.a p{font-size:clamp(18px,1.4vw,22px);max-width:27em;margin-top:8px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:4px 24px;border:0;background:var(--red);color:#fff;font-size:20px;font-weight:700;text-decoration:none}
+.btn.dark{background:var(--leaf)}.btn:hover{text-decoration:underline;text-underline-offset:.25em}
+.near{margin-top:28px}.near b{display:block;font-size:16px}
+.near div{display:flex;flex-wrap:wrap;gap:4px 18px}
+.near button{border:0;background:none;padding:7px 0;min-height:44px;font-size:21px;font-weight:700;font-stretch:80%;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
+.near button:hover{color:var(--red)}
 
-.open a{position:relative;display:flex;align-items:flex-end;min-height:min(78vh,720px);padding:var(--pad);color:#fff;text-decoration:none;overflow:hidden;background:var(--deep)}
-.open img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.open a:hover img{transform:scale(1.03)}
-.open a::after{content:"";position:absolute;inset:0;background:linear-gradient(20deg,#04133bf0 5%,#04133b99 32%,transparent 62%)}
-.open div{position:relative;z-index:1}
-.open h2{font-size:clamp(54px,9vw,140px)}
-.open p{font-size:clamp(19px,1.7vw,25px);font-weight:500;margin-top:10px}
-.open b{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:24px;background:#fff;color:var(--ink);font-weight:600;margin-top:22px}
+.open a{min-height:125vh;text-decoration:none}
+.open a>div{width:max-content;max-width:42vw;opacity:var(--o,1)}
+.open p{font-size:clamp(20px,1.7vw,28px);font-weight:500;line-height:1.5;max-width:19em;margin:6px 0 24px}
+.open a:hover .btn{text-decoration:underline}
 
-.all{background:#fff;padding:clamp(72px,9vw,128px) var(--pad)}
-.all>*{max-width:1240px;margin-inline:auto}
-.all h2{font-size:clamp(36px,4.6vw,60px)}
-#count{margin-top:14px;font-size:20px}
-#divisions{margin-top:48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px clamp(24px,3vw,48px)}
-#divisions h3{font-size:30px;color:var(--blue)}
-#divisions ul{list-style:none;margin:10px 0 0;padding:0}
-#divisions li{padding:3px 0}
-#divisions a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
-.go{display:inline-flex;align-items:center;font-weight:600;text-decoration:none}
-.go{min-height:52px;padding:0 26px;border-radius:26px;background:#25d366;color:#111b21;font-size:19px;margin:28px 24px 0 0;white-space:nowrap;vertical-align:middle}   /* WhatsApp's green and dark text */
+.all{position:relative;background:var(--leaf);color:var(--petal);padding:clamp(80px,9vw,150px) var(--pad)}
+.all h2{font-size:clamp(46px,7.4vw,130px);color:#fff;max-width:12em}
+#count{font-size:20px;margin:18px 0 6vw;max-width:36em}
+.div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,5fr);gap:8px 30px;padding:26px 0;border-top:2px solid #3f6a5b}
+.div h3{font-size:24px;font-stretch:80%;font-weight:700;padding-top:12px}
+.div ul{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .9em}
+.div li>*{display:inline-block;border:0;background:none;padding:4px 0;min-height:44px;text-decoration:none;font-weight:800;font-stretch:62.5%;line-height:1.35;font-size:calc(var(--z)*1px);color:var(--petal)}
+.div li>*:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.2em}
+.div a{background:var(--petal);color:var(--leaf);padding:0 .3em}
+.div a:hover{background:#fff}
+
+.yours{position:relative;background:var(--red);color:#fff;padding:clamp(60px,8vw,120px) var(--pad)}
+.yours h2{font-size:clamp(40px,6vw,104px)}.yours p{font-size:clamp(19px,1.7vw,24px);margin-top:14px}
+.go{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;background:#25d366;color:#111b21;font-weight:700;font-size:19px;margin:28px 24px 0 0;text-decoration:none;white-space:nowrap}   /* WhatsApp's green and dark text */
 .go::before{content:"";width:26px;height:26px;margin-right:10px;background:currentColor;-webkit-mask:url(kit/whatsapp.svg) center/contain no-repeat;mask:url(kit/whatsapp.svg) center/contain no-repeat}
 .go:hover{text-decoration:underline;text-underline-offset:.25em}
-.yours{background:var(--gold);padding:clamp(56px,7vw,104px) var(--pad)}.yours>*{max-width:1240px}
-.yours h2{font-size:clamp(36px,4.6vw,60px)}.yours p{font-size:clamp(19px,1.7vw,24px);font-weight:500;margin-top:14px}
-.more{display:inline-flex;align-items:center;min-height:52px;margin-top:28px;vertical-align:middle;font-weight:600;text-underline-offset:.25em}
-footer{background:var(--deep);color:#fff;padding:48px var(--pad)}footer p{max-width:72ch}
+.more{display:inline-flex;align-items:center;min-height:52px;margin-top:28px;font-weight:600;text-underline-offset:.25em}
+footer{position:relative;background:#fff;padding:44px var(--pad)}footer p{max-width:72ch;font-size:16px}
 
 @media(max-width:820px){
-  .open .long{font-size:min(11.2vw,74px)}   /* long English names, such as Chapainawabganj */
-  .sky{grid-template-columns:minmax(0,1fr);padding-bottom:20vh;gap:36px}
-  .words{padding-top:0}.words h1{padding-right:0}
-  .map svg{height:auto;max-height:86vh}
-  #divisions{grid-template-columns:repeat(2,minmax(0,1fr))}#divisions h3{font-size:25px}
-  .river{height:13vh}
+ .q,.a,.open a>div{width:100%;max-width:none}
+ .ask{justify-content:flex-start;padding-top:74px}
+ h1{font-size:min(21vw,15vh)}[lang=en] h1{font-size:min(16.5vw,12vh)}
+ .q p{font-size:17px;line-height:1.5;margin-top:10px}form{margin-top:14px}label{font-size:15px;margin-bottom:3px}#say{height:58px;font-size:23px}
+ .look{margin-top:6px}
+ .a{margin-top:auto}.a p{margin-top:2px}.acts{margin-top:14px;gap:8px}.btn{font-size:17px;min-height:50px;padding:4px 16px}.near{margin-top:14px}.near button{font-size:18px}.near div{flex-wrap:nowrap;overflow-x:auto;margin-right:calc(var(--pad)*-1)}.near button{white-space:nowrap;flex:none}
+ .open a{justify-content:flex-end;min-height:120vh;padding-bottom:9vh}
+ .open p{font-size:19px;margin:0 0 16px}
+ .div{grid-template-columns:minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){.river img{animation:none}.open img{transition:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
