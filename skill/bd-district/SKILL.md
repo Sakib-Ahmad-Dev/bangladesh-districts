@@ -13,7 +13,7 @@ What they want is a page that could belong to **no other district**: its own lay
 
 `S` is this skill's folder. `REPO` is the folder two levels above its real path (the skill is a symlink into the repo): get it with `cd "$(realpath S)/../.." && pwd`. GitHub: `Sakib-Ahmad-Dev/bangladesh-districts`, live at https://bangladeshdistricts.pages.dev/ (Cloudflare Pages publishes every push to `main`; the old sakib-ahmad-dev.github.io address sends visitors there)
 
-- `REPO/kit/`: shared engines. `page.js` and `base.css` do the jobs every page needs (language, contents, map positions, credits) and have no look. `film.js` and `site.css` are the old painted film, used by the first five pages. `REPO/sylhet/` is a finished page with its own form; read it for how things are wired, not for how to look. `REPO/districts.js`: all 64 names and which are ready.
+- `REPO/kit/`: shared engines. `page.js` and `base.css` do the jobs every page needs (language, contents, map positions, credits) and have no look. `film.js` and `site.css` are the old painted film, used by the first five pages. `pages.css` is the look of the contact and 404 pages. Before changing any shared file, `grep -rl` its name and look at every page that uses it: a new `home.css` once made the contact details invisible. `REPO/sylhet/` is a finished page with its own form; read it for how things are wired, not for how to look. `REPO/districts.js`: all 64 names and which are ready.
 - `S/scripts/`: tools. `S/template/page/`: the blank district. `S/references/forms.json`: what each finished page is made of. `REPO/work/<slug>/`: downloads and check sheets, not committed.
 
 First use on a computer: `cd S/scripts && npm i && swiftc -O paint.swift -o paint` (needs macOS and Chrome).

@@ -1,0 +1,16 @@
+/* The contact page and the 404 page. Kept apart from home.css, so that a change to the home page cannot break them. */
+:root{--blue:#1257e0;--deep:#071a4d;--red:#d92b17;--gold:#f5b51e;--ink:#0a1633;--pad:clamp(20px,5vw,72px);--display:"Tiro Bangla","Noto Serif Bengali",Georgia,serif;--body:"Anek Bangla","Noto Sans Bengali",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blue);color:var(--ink);font:400 18px/1.6 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+header{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:flex-end;padding:12px var(--pad)}
+.lang{font:500 17px var(--body);min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#fff;color:var(--ink);cursor:pointer}
+
+.go{display:inline-flex;align-items:center;font-weight:600;text-decoration:none}
+.go{min-height:52px;padding:0 26px;border-radius:26px;background:#25d366;color:#111b21;font-size:19px;margin:28px 24px 0 0;white-space:nowrap;vertical-align:middle}   /* WhatsApp's green and dark text */
+.go::before{content:"";width:26px;height:26px;margin-right:10px;background:currentColor;-webkit-mask:url(whatsapp.svg) center/contain no-repeat;mask:url(whatsapp.svg) center/contain no-repeat}
+.go:hover{text-decoration:underline;text-underline-offset:.25em}
+footer{background:var(--deep);color:#fff;padding:48px var(--pad)}footer p{max-width:72ch}
