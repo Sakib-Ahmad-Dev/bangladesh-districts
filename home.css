@@ -98,7 +98,7 @@ footer{position:relative;background:#fff;padding:44px var(--pad)}footer p{max-wi
 @media(min-width:821px) and (max-height:780px){#blank{height:72px}.ask{padding-top:66px;padding-bottom:16px}h1{font-size:min(11.4vw,23vh)}}
 @media(max-width:820px){
  .q,.a{width:100%}
- .ask{justify-content:flex-start;padding-top:74px}
+ .ask{justify-content:flex-start;padding-top:74px;padding-bottom:14px}.q{margin-bottom:max(78vw,240px)}   /* the map's own room under the buttons, on any phone */
  h1{font-size:min(21vw,15vh)}[lang=en] h1{font-size:min(16.5vw,12vh)}
  .q p{font-size:17px;line-height:1.5;margin-top:10px}form{margin-top:14px}label{font-size:15px;margin-bottom:3px}#blank{height:68px;border-width:6px}#sign{width:56px;height:50px}#sign svg{width:40px;height:48px}#say{font-size:30px}#go{padding:0 18px;font-size:19px;margin-bottom:-6px}#hits [role=option]{min-height:54px;padding-right:14px}#hits svg{width:56px;height:38px}#hits b{font-size:24px}#hits span{font-size:15px}
   #hint{font-size:15px!important;margin-top:10px!important}
@@ -108,8 +108,9 @@ footer{position:relative;background:#fff;padding:44px var(--pad)}footer p{max-wi
  header:has(#find:not([hidden])) .name{display:none}#find{margin:0}
  .a{margin-top:auto}.a p{margin-top:2px}.acts{margin-top:14px;gap:8px}.btn{font-size:17px;min-height:50px;padding:4px 16px}.near{margin-top:14px}.near button{font-size:18px}.near div{flex-wrap:nowrap;overflow-x:auto;margin-right:calc(var(--pad)*-1)}.near button{white-space:nowrap;flex:none}
  .open{--k:calc((100vw - 2*var(--pad) - 18px)/246)}.pieces{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 18px}.pieces p{font-size:15.5px}
- [lang=en] .pieces h3{font-size:min(6.3vw,30px)}[lang=en] #divs button{font-size:min(3.9vw,16px)}
+ [lang=en] .pieces h3{font-size:min(6.3vw,30px)}[lang=en] #divs button{font-size:min(3.7vw,16px);padding:2px 0}
  .div{grid-template-columns:minmax(0,1fr)}
 }
 [lang=en] .pieces h3.long{font-size:min(13.4cqw,52px);line-height:1.5}   /* Chapainawabganj, Brahmanbaria */
+@media(max-width:380px){.go{margin-right:0;padding-left:16px;padding-right:16px;font-size:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

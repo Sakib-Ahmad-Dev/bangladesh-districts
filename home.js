@@ -15,7 +15,7 @@ $$('[data-bn]').forEach(e=>e.dataset.en=e.textContent);
 /* the camera: k pixels per map unit, and the map point that sits in the middle of the free part of the screen */
 const phone=()=>W<=820;
 function area(kind){if(!phone())return kind==='ask'?[.5,.05,.98,.96]:[.52,.12,.96,.9];
-  return kind==='pick'?[.08,.09,.92,Math.max(.24,$('#a').offsetTop/H-.02)]:[.03,Math.min(.72,($('#q').offsetTop+$('#q').offsetHeight)/H+.012),.97,.985]}
+  return kind==='pick'?[.08,.09,.92,Math.max(.24,$('#a').offsetTop/H-.02)]:[.03,($('#q').offsetTop+$('#q').offsetHeight+12)/H,.97,.985]}
 function frame(b,kind){const[l,u,r,d]=area(kind),w=(r-l)*W,h=(d-u)*H;return{x:(b[0]+b[2])/2,y:(b[1]+b[3])/2,k:Math.min(w/(b[2]-b[0]),h/(b[3]-b[1])),sx:(l+r)/2*W,sy:(u+d)/2*H}}
 const whole=()=>frame([0,0,COUNTRY.w,COUNTRY.h],'ask'),part=v=>frame(S.filter(s=>s.v===v).reduce((b,s)=>[Math.min(b[0],s.b[0]),Math.min(b[1],s.b[1]),Math.max(b[2],s.b[2]),Math.max(b[3],s.b[3])],[1e9,1e9,0,0]),phone()?'ask':'div');
 function between(a,b,f){const o={};for(const q of['x','y','sx','sy'])o[q]=a[q]+(b[q]-a[q])*f;const mid=Math.min(a.k,b.k,.75*Math.min(W/(Math.abs(a.x-b.x)+1),H/(Math.abs(a.y-b.y)+1))),la=Math.log(a.k),lb=Math.log(b.k);   // on a long way it rises high enough to see both ends
@@ -127,7 +127,8 @@ function speak(){
   $('#divisions').innerHTML=Object.entries(DIVISIONS).map(([k,n])=>`<div class="div"><h3>${n[L]}</h3><ul>${S.filter(d=>d.v===k).sort((a,b)=>b.a-a.a).map(d=>`<li style="--z:${Math.round(Math.sqrt(d.a)*.92*(innerWidth<=820?.72:1))}">${d.ready?`<a href="${d.s}/" target="_blank" rel="noopener">${by[d.s].n[L]}</a>`:`<button data-to="${d.s}">${by[d.s].n[L]}</button>`}</li>`).join('')}</ul></div>`).join('');
   $('#find').textContent=t('জেলা খুঁজুন','Find a district');answer();divs();sizes();settle();
 }
-function size(){const w=cv.clientWidth,h=cv.clientHeight;if(w===W&&h===H)return;W=w;H=h;D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;sizes();settle()}
+function size(){const w=cv.clientWidth,h=cv.clientHeight;if(w===W&&h===H)return;W=w;H=h;D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;sizes();if(fly)travel();else settle();if(cam)draw()}
+new ResizeObserver(size).observe(cv);   // the map's own size, not only the window's: text beside it makes it taller or shorter, and a map drawn for another size answers the mouse in the wrong place
 addEventListener('resize',size);
 const bar=()=>$('#find').hidden=scrollY<H*.6;addEventListener('scroll',bar,{passive:true});
 $('#lang').addEventListener('click',()=>{L=L?0:1;try{localStorage.setItem('bd-lang',L)}catch(e){}speak()});
