@@ -13,7 +13,7 @@ $$('[data-bn]').forEach(e=>e.dataset.en=e.textContent);
 
 /* the camera: k pixels per map unit, and the map point that sits in the middle of the free part of the screen */
 const phone=()=>W<=820;
-function area(kind){return phone()?(kind==='pick'&&!$('#a').hidden)?[.08,.09,.92,Math.max(.24,$('#a').offsetTop/H-.02)]:(kind==='ask'?[.06,.6,.94,.98]:kind==='pick'?[.08,.1,.92,.47]:[.05,.1,.95,.58]):kind==='ask'?[.5,.05,.98,.96]:[.5,.12,.95,.9]}
+function area(kind){return phone()?(kind==='pick'&&!$('#a').hidden)?[.08,.09,.92,Math.max(.24,$('#a').offsetTop/H-.02)]:(kind==='ask'?[.03,$('#q').hidden?.6:Math.min(.7,($('#q').offsetTop+$('#q').offsetHeight)/H+.01),.97,.99]:kind==='pick'?[.08,.1,.92,.47]:[.05,.1,.95,.58]):kind==='ask'?[.5,.05,.98,.96]:[.5,.12,.95,.9]}
 function frame(b,kind){const[l,u,r,d]=area(kind),w=(r-l)*W,h=(d-u)*H;return{x:(b[0]+b[2])/2,y:(b[1]+b[3])/2,k:Math.min(w/(b[2]-b[0]),h/(b[3]-b[1])),sx:(l+r)/2*W,sy:(u+d)/2*H}}
 const whole=()=>frame([0,0,COUNTRY.w,COUNTRY.h],'ask');
 function between(a,b,f){const o={};for(const q of['x','y','sx','sy'])o[q]=a[q]+(b[q]-a[q])*f;const mid=Math.min(a.k,b.k,.75*Math.min(W/(Math.abs(a.x-b.x)+1),H/(Math.abs(a.y-b.y)+1))),la=Math.log(a.k),lb=Math.log(b.k);   // on a long way it rises high enough to see both ends
@@ -25,7 +25,20 @@ const pics={};function pic(s){let i=pics[s.s];if(!i){i=pics[s.s]=new Image;i.onl
 function photo(c,s,i){const[x0,y0,x1,y1]=s.b,w=x1-x0,h=y1-y0,z=Math.max(w/i.naturalWidth,h/i.naturalHeight),iw=i.naturalWidth*z,ih=i.naturalHeight*z,p=(s.pos||'50% 50%').split(' ').map(v=>parseFloat(v)/100);
   c.save();c.scale(.1,.1);c.clip(s.p);c.scale(10,10);c.drawImage(i,x0+(w-iw)*p[0],y0+(h-ih)*p[1],iw,ih);c.restore()}
 function ask(){if(!due)due=requestAnimationFrame(draw)}
-function name(s,size,fill,edge){const X=(s.c[0]-cam.x)*cam.k+cam.sx,Y=(s.c[1]-cam.y)*cam.k+cam.sy;x.font=`800 ${size}px "Noto Sans Bengali"`;x.fontStretch='extra-condensed';x.textAlign='center';x.textBaseline='middle';if(edge){x.lineJoin='round';x.lineWidth=size*.3;x.strokeStyle=edge;x.strokeText(s.n0[L],X,Y)}x.fillStyle=fill;x.fillText(s.n0[L],X,Y)}
+// names: each takes a size that suits its district, moves a little if another name is in the way, and stays off the map if it would be too small to read
+const font=z=>{x.font=`800 ${z}px "Noto Sans Bengali"`;x.fontStretch='extra-condensed';x.textAlign='center';x.textBaseline='middle'};
+function put(s,X,Y,z,fill,edge){font(z);if(edge){x.lineJoin='round';x.lineWidth=z*.32;x.strokeStyle=edge;x.strokeText(s.n0[L],X,Y)}x.fillStyle=fill;x.fillText(s.n0[L],X,Y)}
+function names(V,ok){const k=cam.k,took=[],least=phone()?10:11,X0=v=>(v-cam.x)*k+cam.sx,Y0=v=>(v-cam.y)*k+cam.sy;
+  const photos=V.filter(shown),on=(X,Y)=>photos.some(p=>x.isPointInPath(p.p,((X-cam.sx)/k+cam.x)*10,((Y-cam.sy)/k+cam.y)*10));
+  const free=(X,Y,w,h,own)=>!took.some(b=>Math.abs(b[0]-X)<(b[2]+w)/2+2&&Math.abs(b[1]-Y)<(b[3]+h)/2)&&(own||![-.5,-.25,0,.25,.5].some(q=>on(X+w*q,Y-h*.3)||on(X+w*q,Y+h*.3)));x.setTransform(1,0,0,1,0,0);
+  const list=[over,...V.filter(s=>s!==over&&s!==pick&&!(lit[s.s]>.3)).sort((a,b)=>(shown(b)-shown(a))||!!DIVISIONS[b.s]-!!DIVISIONS[a.s]||b.a-a.a)].filter(Boolean);
+  for(const s of list){const w=(s.b[2]-s.b[0])*k,h=(s.b[3]-s.b[1])*k,X=X0(s.c[0]),Y=Y0(s.c[1]),pict=shown(s)||s===over;if(!ok(X,Y))continue;
+    font(100);const u=x.measureText(s.n0[L]).width/100,top=s===over?Math.max(20,Math.min(26,w/5)):Math.min(k<1.6?(pict?18:17):24,Math.max(least+(pict?2:0),Math.min(w*.8/u,h*.5)));
+    if(!pict&&!DIVISIONS[s.s]&&phone()&&least*u>w*1.12)continue;   // the eight division towns get the first try
+    out:for(let z=top;z>=least-.01;z=z>least?Math.max(least,z*.86):0)for(const[dx,dy]of pict?[[0,h*.28],[0,h*.5],[0,-h*.4],[0,0]]:[[0,0],[0,z*.7],[0,-z*.7],[w*.12,0],[-w*.12,0],[0,z*1.2],[0,-z*1.2],[w*.15,z*.8],[-w*.15,-z*.8],[w*.15,-z*.8],[-w*.15,z*.8],[w*.3,0],[-w*.3,0],[w*.3,z],[-w*.3,z],[w*.3,-z],[-w*.3,-z],[0,z*1.8],[0,-z*1.8],[0,h*.2],[0,h*.3],[-w*.5,0],[-w*.7,0]]){
+      if(free(X+dx,Y+dy,u*z,z*1.05,pict)||s===over){took.push([X+dx,Y+dy,u*z,z*1.05,s.s]);x.setTransform(D,0,0,D,0,0);put(s,X+dx,Y+dy,z,LEAF,pict?(s===over?'#fff':PETAL):0);x.setTransform(1,0,0,1,0,0);break out}}}
+  cv.dataset.names=took.map(b=>b[4]).join(' ')}
+const shown=s=>s.ready&&rest>.5?1:0;
 S.forEach(s=>s.n0=by[s.s].n);
 function draw(){due=0;if(!cam)return;const{k}=cam,ox=cam.sx-cam.x*k,oy=cam.sy-cam.y*k,see=s=>s.b[2]*k+ox>0&&s.b[0]*k+ox<W&&s.b[3]*k+oy>0&&s.b[1]*k+oy<H,V=S.filter(see);
   x.setTransform(D,0,0,D,0,0);x.fillStyle=PETAL;x.fillRect(0,0,W,H);
@@ -34,10 +47,7 @@ function draw(){due=0;if(!cam)return;const{k}=cam,ox=cam.sx-cam.x*k,oy=cam.sy-ca
   for(const s of V){x.fillStyle=s===pick?RED:s===over?'#fff':LAND;x.fill(s.p);x.stroke(s.p)}
   world();for(const s of V)if(s.ready){const v=Math.max(rest,lit[s.s]||0,s===pick||s===over?1:0);if(v<.02)continue;const i=pic(s);if(i.ok){x.globalAlpha=v;photo(x,s,i);x.globalAlpha=1}}
   tenth();for(const s of V)if(s.ready&&(rest>.3||lit[s.s]>.3||s===pick||s===over)){x.lineWidth=(s===pick||s===over?6:k>2.5?4:2)*10/k;x.strokeStyle=s===pick?RED:s===over?'#fff':LEAF;x.stroke(s.p)}
-  x.setTransform(D,0,0,D,0,0);const clear=s=>{const X=(s.c[0]-cam.x)*k+ox0(),Y=(s.c[1]-cam.y)*k+cam.sy;return phone()?Y<H*(scrollY<H*.35?(pick?area('pick')[3]:2):.56):X>W*.52};
-  for(const s of V){const w=(s.b[2]-s.b[0])*k;if(!s.ready&&s!==pick&&s!==over&&w>105&&clear(s))name(s,Math.min(24,w/7),LEAF)}
-  if(over&&over!==pick)name(over,24,LEAF,'#fff')}
-const ox0=()=>cam.sx;
+  x.setTransform(D,0,0,D,0,0);names(V,(X,Y)=>scrollY<H*.35&&!pick?1:phone()?Y>60&&Y<H*(pick?area('pick')[3]:.56):X>W*.52)}
 
 /* where the camera should be: at the visitor's answer, or along the trip */
 // lit: the district you are at keeps its picture, the others go back to pink so that words stay readable; rest: how much of the others shows
