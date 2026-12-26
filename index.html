@@ -18,21 +18,22 @@
 </head>
 <body>
 <a class="skip" href="#all" data-bn="সব জেলার তালিকা দেখুন">Skip to the list of districts</a>
-<header id="bar"><a class="name" href="#top" data-bn="৬৪ জেলা">64 districts</a><button class="lang" id="lang" lang="en">English</button></header>
+<header id="bar"><a class="name" href="#top" data-bn="৬৪ জেলা">64 districts</a><button id="find" hidden></button><button class="lang" id="lang" lang="en">English</button></header>
 <main id="top">
   <div class="travel" id="travel">
     <canvas id="land" role="img"></canvas>
     <section class="ask" id="ask">
       <div class="q" id="q">
         <h1 data-bn="দেশের বাড়ি কোথায়?">Where is your desher bari?</h1>
-        <p data-bn="নতুন কারও সঙ্গে পরিচয় হলে আমরা প্রথমেই এটা জানতে চাই। আপনার জেলার নাম লিখুন, অথবা ম্যাপ থেকে বেছে নিন।">Your desher bari is the district your family comes from. It is one of the first things Bangladeshis ask when they meet. Type a district, or pick one on the map.</p>
-        <form id="form" autocomplete="off"><label for="say" data-bn="আপনার জেলা">Your district</label><input id="say" type="text" enterkeyhint="go" autocapitalize="off" spellcheck="false"><ul id="hits"></ul></form>
-        <a class="look" href="#open" data-bn="সব জেলা ঘুরে দেখুন">Browse the districts</a>
+        <p data-bn="নতুন কারও সঙ্গে পরিচয় হলে আমরা প্রথমেই এটা জানতে চাই।">Your desher bari is the district your family comes from. It is one of the first things Bangladeshis ask when they meet.</p>
+        <form id="form" autocomplete="off"><label id="form-label" for="say" data-bn="জেলার নাম লিখুন">Type your district</label><div id="blank"><span id="sign"></span><input id="say" type="text" enterkeyhint="go" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="hits" aria-expanded="false"><button id="go"></button></div><ul id="hits" role="listbox" aria-labelledby="form-label"></ul></form>
+        <p id="hint" aria-live="polite"></p>
+        <div id="divs"></div>
       </div>
       <div class="a" id="a" hidden tabindex="-1"></div>
     </section>
-    <section class="open" id="open"><a href="sunamganj/" target="_blank" rel="noopener"><div><h2>সুনামগঞ্জ Sunamganj</h2><p>হাওর, পাহাড়, কুস্তি আর হাছন রাজার গান Haors, hills, kusti and Hason Raja's songs</p></div></a><a href="sylhet/" target="_blank" rel="noopener"><div><h2>সিলেট Sylhet</h2><p>নিজের বর্ণমালা, চা, ডুবো বন আর পুরোনো ঘড়ি Its own alphabet, tea, a drowned forest and an old clock</p></div></a><a href="tangail/" target="_blank" rel="noopener"><div><h2>টাঙ্গাইল Tangail</h2><p>শাড়ির পাড় বুনুন, তারপর চমচম, আনারস আর জামাই মেলা Weave a sari border, then chomchom, pineapples and the Jamai Mela</p></div></a><a href="bandarban/" target="_blank" rel="noopener"><div><h2>বান্দরবান Bandarban</h2><p>বানরের বাঁধ, রাজার রাজপুণ্যাহ আর মেঘের পাহাড় The monkeys' dam, the king's Rajpunyah and hills in the clouds</p></div></a><a href="natore/" target="_blank" rel="noopener"><div><h2>নাটোর Natore</h2><p>এক কড়াই কাঁচাগোল্লা নাড়ুন, তারপর রাজবাড়ির জোড়া পরিখা, চলনবিল আর ঔষধি গ্রাম Stir a pan of kanchagolla, then two palace moats, Chalan Beel and a village of herbs</p></div></a><a href="chapainawabganj/" target="_blank" rel="noopener"><div><h2>চাঁপাইনবাবগঞ্জ Chapainawabganj</h2><p>গম্ভীরার নানা-নাতি, কানসাটের আমের বাজার আর আলপনার গ্রাম Gambhira’s nana and nati, the mango market of Kansat and a village that paints its walls</p></div></a><a href="satkhira/" target="_blank" rel="noopener"><div><h2>সাতক্ষীরা Satkhira</h2><p>সাপের ছায়ার গল্প, গুড়পুকুরের মেলা আর সুন্দরবনের মৌয়াল A snake that gave shade, a fair, and the honey hunters of the Sundarbans</p></div></a><a href="kurigram/" target="_blank" rel="noopener"><div><h2>কুড়িগ্রাম Kurigram</h2><p>বর্ষায় নৌকা, শীতে ঘোড়ার গাড়ি আর গানের চিলমারীর বন্দর Boats in the rains, horse carts in winter, and the Chilmari of the song</p></div></a></section>
   </div>
+  <section class="open" id="open"><a href="sunamganj/" target="_blank" rel="noopener"><div><h2>সুনামগঞ্জ Sunamganj</h2><p>হাওর, পাহাড়, কুস্তি আর হাছন রাজার গান Haors, hills, kusti and Hason Raja's songs</p></div></a><a href="sylhet/" target="_blank" rel="noopener"><div><h2>সিলেট Sylhet</h2><p>নিজের বর্ণমালা, চা, ডুবো বন আর পুরোনো ঘড়ি Its own alphabet, tea, a drowned forest and an old clock</p></div></a><a href="tangail/" target="_blank" rel="noopener"><div><h2>টাঙ্গাইল Tangail</h2><p>শাড়ির পাড় বুনুন, তারপর চমচম, আনারস আর জামাই মেলা Weave a sari border, then chomchom, pineapples and the Jamai Mela</p></div></a><a href="bandarban/" target="_blank" rel="noopener"><div><h2>বান্দরবান Bandarban</h2><p>বানরের বাঁধ, রাজার রাজপুণ্যাহ আর মেঘের পাহাড় The monkeys' dam, the king's Rajpunyah and hills in the clouds</p></div></a><a href="natore/" target="_blank" rel="noopener"><div><h2>নাটোর Natore</h2><p>এক কড়াই কাঁচাগোল্লা নাড়ুন, তারপর রাজবাড়ির জোড়া পরিখা, চলনবিল আর ঔষধি গ্রাম Stir a pan of kanchagolla, then two palace moats, Chalan Beel and a village of herbs</p></div></a><a href="chapainawabganj/" target="_blank" rel="noopener"><div><h2>চাঁপাইনবাবগঞ্জ Chapainawabganj</h2><p>গম্ভীরার নানা-নাতি, কানসাটের আমের বাজার আর আলপনার গ্রাম Gambhira’s nana and nati, the mango market of Kansat and a village that paints its walls</p></div></a><a href="satkhira/" target="_blank" rel="noopener"><div><h2>সাতক্ষীরা Satkhira</h2><p>সাপের ছায়ার গল্প, গুড়পুকুরের মেলা আর সুন্দরবনের মৌয়াল A snake that gave shade, a fair, and the honey hunters of the Sundarbans</p></div></a><a href="kurigram/" target="_blank" rel="noopener"><div><h2>কুড়িগ্রাম Kurigram</h2><p>বর্ষায় নৌকা, শীতে ঘোড়ার গাড়ি আর গানের চিলমারীর বন্দর Boats in the rains, horse carts in winter, and the Chilmari of the song</p></div></a></section>
   <section class="all" id="all">
     <h2 data-bn="বাংলাদেশের ৬৪ জেলা">The 64 districts of Bangladesh</h2>
     <p id="count"></p>
@@ -44,7 +45,7 @@
     <a class="go" href="https://wa.me/8801516083593" target="_blank" rel="noopener" data-bn="হোয়াটসঅ্যাপে লিখুন">Message on WhatsApp</a><a class="more" href="contact/#contact" target="_blank" rel="noopener" data-bn="ইমেইল ও ফেসবুক">Email and Facebook</a>
   </section>
 </main>
-<footer><p data-bn="এটি একটি স্বাধীন উদ্যোগ, সরকারি ওয়েবসাইট নয়। মানচিত্রের সীমারেখা geoBoundaries থেকে নেওয়া। ছবির কৃতিত্ব প্রতিটি জেলার পাতায় দেওয়া আছে।">An independent project, not a government website. Map outlines come from geoBoundaries. Picture credits are on each district's page.</p></footer>
+<footer><p data-bn="এটি সরকারি ওয়েবসাইট নয়, নিজের উদ্যোগে বানানো। ম্যাপ নেওয়া হয়েছে geoBoundaries থেকে। কোন ছবি কার, তা প্রতিটি জেলার পাতায় লেখা আছে।">An independent project, not a government website. Map outlines come from geoBoundaries. Picture credits are on each district's page.</p></footer>
 <script src="districts.js"></script>
 <script src="bangladesh.js"></script>
 <script src="home.js"></script>

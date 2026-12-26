@@ -1,21 +1,23 @@
 // The home page. districts.js says which districts are finished, bangladesh.js has the outlines (map.py --country).
-// One canvas holds the whole country; the visitor's answer or the scroll moves the camera over it.
+// The visitor writes a district, or picks a division and then the district; the camera flies over one canvas with the whole country.
+// Nobody has to scroll to find a district: scrolling only shows the finished pages together and the list of all 64.
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let L=1;try{L=+(localStorage.getItem('bd-lang')??1)?1:0}catch(e){}          // same choice as the district pages
 const by=Object.fromEntries(DISTRICTS.map(d=>[d.s,d])),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const num=n=>L?String(n).replace(/\d/g,c=>'০১২৩৪৫৬৭৮৯'[c]):String(n),t=(b,e)=>L?b:e;
 const S=COUNTRY.shapes.map(s=>({...by[s.s],...s,p:new Path2D(s.d)})),at=Object.fromEntries(S.map(s=>[s.s,s]));
-const stops=S.filter(s=>s.ready).sort((a,b)=>a.c[1]-b.c[1]);                // the trip runs from north to south
-const cv=$('#land'),x=cv.getContext('2d'),PETAL='#ffd3e0',LAND='#f59abb',LEAF='#0b3a2c',RED='#c4002b';
-let W=0,H=0,D=1,lit={},rest=1,cam=null,pick=null,over=null,fly=0,due=0;
+const stops=S.filter(s=>s.ready).sort((a,b)=>(a.b[3]-a.b[1])-(b.b[3]-b.b[1]));   // short outlines first, so that each row of pieces is about one height
+const cv=$('#land'),x=cv.getContext('2d'),PETAL='#ffd3e0',LAND='#f59abb',FAR='#fbbdd0',LEAF='#0b3a2c',RED='#c4002b';
+let W=0,H=0,D=1,cam=null,pick=null,div=null,found=[],over=null,fly=0,due=0;
 $$('[data-bn]').forEach(e=>e.dataset.en=e.textContent);
 
 /* the camera: k pixels per map unit, and the map point that sits in the middle of the free part of the screen */
 const phone=()=>W<=820;
-function area(kind){return phone()?(kind==='pick'&&!$('#a').hidden)?[.08,.09,.92,Math.max(.24,$('#a').offsetTop/H-.02)]:(kind==='ask'?[.03,$('#q').hidden?.6:Math.min(.7,($('#q').offsetTop+$('#q').offsetHeight)/H+.01),.97,.99]:kind==='pick'?[.08,.1,.92,.47]:[.05,.1,.95,.58]):kind==='ask'?[.5,.05,.98,.96]:[.5,.12,.95,.9]}
+function area(kind){if(!phone())return kind==='ask'?[.5,.05,.98,.96]:[.52,.12,.96,.9];
+  return kind==='pick'?[.08,.09,.92,Math.max(.24,$('#a').offsetTop/H-.02)]:[.03,Math.min(.72,($('#q').offsetTop+$('#q').offsetHeight)/H+.012),.97,.985]}
 function frame(b,kind){const[l,u,r,d]=area(kind),w=(r-l)*W,h=(d-u)*H;return{x:(b[0]+b[2])/2,y:(b[1]+b[3])/2,k:Math.min(w/(b[2]-b[0]),h/(b[3]-b[1])),sx:(l+r)/2*W,sy:(u+d)/2*H}}
-const whole=()=>frame([0,0,COUNTRY.w,COUNTRY.h],'ask');
+const whole=()=>frame([0,0,COUNTRY.w,COUNTRY.h],'ask'),part=v=>frame(S.filter(s=>s.v===v).reduce((b,s)=>[Math.min(b[0],s.b[0]),Math.min(b[1],s.b[1]),Math.max(b[2],s.b[2]),Math.max(b[3],s.b[3])],[1e9,1e9,0,0]),phone()?'ask':'div');
 function between(a,b,f){const o={};for(const q of['x','y','sx','sy'])o[q]=a[q]+(b[q]-a[q])*f;const mid=Math.min(a.k,b.k,.75*Math.min(W/(Math.abs(a.x-b.x)+1),H/(Math.abs(a.y-b.y)+1))),la=Math.log(a.k),lb=Math.log(b.k);   // on a long way it rises high enough to see both ends
   o.k=Math.exp(la+(lb-la)*f-Math.max(0,(la+lb)/2-Math.log(mid))*Math.sin(Math.PI*f)**2);return o}
 const ease=f=>f<=0?0:f>=1?1:f*f*(3-2*f);
@@ -31,59 +33,80 @@ function put(s,X,Y,z,fill,edge){font(z);if(edge){x.lineJoin='round';x.lineWidth=
 function names(V,ok){const k=cam.k,took=[],least=phone()?10:11,X0=v=>(v-cam.x)*k+cam.sx,Y0=v=>(v-cam.y)*k+cam.sy;
   const photos=V.filter(shown),on=(X,Y)=>photos.some(p=>x.isPointInPath(p.p,((X-cam.sx)/k+cam.x)*10,((Y-cam.sy)/k+cam.y)*10));
   const free=(X,Y,w,h,own)=>!took.some(b=>Math.abs(b[0]-X)<(b[2]+w)/2+2&&Math.abs(b[1]-Y)<(b[3]+h)/2)&&(own||![-.5,-.25,0,.25,.5].some(q=>on(X+w*q,Y-h*.3)||on(X+w*q,Y+h*.3)));x.setTransform(1,0,0,1,0,0);
-  const list=[over,...V.filter(s=>s!==over&&s!==pick&&!(lit[s.s]>.3)).sort((a,b)=>(shown(b)-shown(a))||!!DIVISIONS[b.s]-!!DIVISIONS[a.s]||b.a-a.a)].filter(Boolean);
+  const list=[over,...V.filter(s=>s!==over&&s!==pick&&(pick||!div||s.v===div)).sort((a,b)=>(shown(b)-shown(a))||!!DIVISIONS[b.s]-!!DIVISIONS[a.s]||b.a-a.a)].filter(Boolean);
   for(const s of list){const w=(s.b[2]-s.b[0])*k,h=(s.b[3]-s.b[1])*k,X=X0(s.c[0]),Y=Y0(s.c[1]),pict=shown(s)||s===over;if(!ok(X,Y))continue;
     font(100);const u=x.measureText(s.n0[L]).width/100,top=s===over?Math.max(20,Math.min(26,w/5)):Math.min(k<1.6?(pict?18:17):24,Math.max(least+(pict?2:0),Math.min(w*.8/u,h*.5)));
     if(!pict&&!DIVISIONS[s.s]&&phone()&&least*u>w*1.12)continue;   // the eight division towns get the first try
     out:for(let z=top;z>=least-.01;z=z>least?Math.max(least,z*.86):0)for(const[dx,dy]of pict?[[0,h*.28],[0,h*.5],[0,-h*.4],[0,0]]:[[0,0],[0,z*.7],[0,-z*.7],[w*.12,0],[-w*.12,0],[0,z*1.2],[0,-z*1.2],[w*.15,z*.8],[-w*.15,-z*.8],[w*.15,-z*.8],[-w*.15,z*.8],[w*.3,0],[-w*.3,0],[w*.3,z],[-w*.3,z],[w*.3,-z],[-w*.3,-z],[0,z*1.8],[0,-z*1.8],[0,h*.2],[0,h*.3],[-w*.5,0],[-w*.7,0]]){
       if(free(X+dx,Y+dy,u*z,z*1.05,pict)||s===over){took.push([X+dx,Y+dy,u*z,z*1.05,s.s]);x.setTransform(D,0,0,D,0,0);put(s,X+dx,Y+dy,z,LEAF,pict?(s===over?'#fff':PETAL):0);x.setTransform(1,0,0,1,0,0);break out}}}
   cv.dataset.names=took.map(b=>b[4]).join(' ')}
-const shown=s=>s.ready&&rest>.5?1:0;
+const shown=s=>s.ready&&!pick&&(!div||s.v===div)?1:0;       // when a district is chosen the other pictures step back, so that words stay readable
 S.forEach(s=>s.n0=by[s.s].n);
 function draw(){due=0;if(!cam)return;const{k}=cam,ox=cam.sx-cam.x*k,oy=cam.sy-cam.y*k,see=s=>s.b[2]*k+ox>0&&s.b[0]*k+ox<W&&s.b[3]*k+oy>0&&s.b[1]*k+oy<H,V=S.filter(see);
   x.setTransform(D,0,0,D,0,0);x.fillStyle=PETAL;x.fillRect(0,0,W,H);
   const world=()=>x.setTransform(D*k,0,0,D*k,D*ox,D*oy),tenth=()=>x.setTransform(D*k/10,0,0,D*k/10,D*ox,D*oy);
   tenth();x.lineJoin='round';x.lineWidth=(k>2.5?2.5:1.2)*10/k;x.strokeStyle=PETAL;
-  for(const s of V){x.fillStyle=s===pick?RED:s===over?'#fff':LAND;x.fill(s.p);x.stroke(s.p)}
-  world();for(const s of V)if(s.ready){const v=Math.max(rest,lit[s.s]||0,s===pick||s===over?1:0);if(v<.02)continue;const i=pic(s);if(i.ok){x.globalAlpha=v;photo(x,s,i);x.globalAlpha=1}}
-  tenth();for(const s of V)if(s.ready&&(rest>.3||lit[s.s]>.3||s===pick||s===over)){x.lineWidth=(s===pick||s===over?6:k>2.5?4:2)*10/k;x.strokeStyle=s===pick?RED:s===over?'#fff':LEAF;x.stroke(s.p)}
-  x.setTransform(D,0,0,D,0,0);names(V,(X,Y)=>scrollY<H*.35&&!pick?1:phone()?Y>60&&Y<H*(pick?area('pick')[3]:.56):X>W*.52)}
+  for(const s of V){x.fillStyle=s===pick?RED:s===over||found.includes(s)?'#fff':!pick&&div&&s.v!==div?FAR:LAND;x.fill(s.p);x.stroke(s.p)}
+  world();for(const s of V)if(s.ready){if(!(shown(s)||s===pick||s===over))continue;const i=pic(s);if(i.ok)photo(x,s,i)}
+  tenth();for(const s of V)if(s.ready&&(shown(s)||s===pick||s===over)){x.lineWidth=(s===pick||s===over?6:k>2.5?4:2)*10/k;x.strokeStyle=s===pick?RED:s===over?'#fff':LEAF;x.stroke(s.p)}
+  x.setTransform(D,0,0,D,0,0);names(V,(X,Y)=>!pick?1:phone()?Y>60&&Y<H*area('pick')[3]:X>W*.52)}
 
-/* where the camera should be: at the visitor's answer, or along the trip */
-// lit: the district you are at keeps its picture, the others go back to pink so that words stay readable; rest: how much of the others shows
-function goal(){const y=scrollY,secs=$$('#open a');const lamp=(n,v)=>{if(n<0)rest=pick?0:v;else lit[stops[n].s]=v};lit={};rest=0;if(y<H*.35){lamp(-1,1);return pick?frame(pick.b,'pick'):whole()}
-  let i=-1;secs.forEach((e,n)=>{if(e.getBoundingClientRect().top<H*.75)i=n});
-  const f=n=>n<0?(pick?frame(pick.b,'pick'):whole()):frame(stops[n].b,'stop');
-  if(i<0){lamp(-1,1);return f(-1)}const top=secs[i].getBoundingClientRect().top,q=ease((H*.75-top)/(H*.7));lamp(i-1,1-q);lamp(i,q);return q>=1?f(i):between(f(i-1),f(i),q)}
-function scroll(){if(fly){cancelAnimationFrame(fly);fly=0}cam=goal();
-  $$('#open a>div').forEach(e=>{const r=e.getBoundingClientRect(),m=phone()?.76:.5,o=phone()?1.9-Math.abs(r.top+r.height/2-H*m)/H*7:1.55-Math.abs(r.top+r.height/2-H*m)/H*3.1;e.style.setProperty('--o',Math.max(0,Math.min(1,o)).toFixed(2));e.style.pointerEvents=o<.3?'none':''});ask()}
-function travel(){const a=cam,b=goal();if(calm||!a){cam=b;ask();return}cancelAnimationFrame(fly);const t0=performance.now(),T=1500;(function go(n){const q=Math.max(0,Math.min(1,(n-t0)/T));cam=between(a,b,ease(q));draw();fly=q<1?requestAnimationFrame(go):0})(t0)}
+const goal=()=>pick?frame(pick.b,'pick'):div?part(div):whole();
+function settle(){if(fly){cancelAnimationFrame(fly);fly=0}cam=goal();ask()}
+function travel(){const a=cam,b=goal();if(calm||!a){cam=b;ask();return}cancelAnimationFrame(fly);const t0=performance.now(),T=1300;(function go(n){const q=Math.max(0,Math.min(1,(n-t0)/T));cam=between(a,b,ease(q));draw();fly=q<1?requestAnimationFrame(go):0})(t0)}
 
 /* the answer */
 const link=(s,c,w)=>`<a class="btn${c}" href="${s.s}/" target="_blank" rel="noopener">${w}</a>`;
 function fit(e,room,most){e.style.fontSize='100px';e.style.fontSize=Math.min(most,100*room/e.offsetWidth)+'px'}
-function sizes(){const p=phone(),room=p?W-2*parseFloat(getComputedStyle($('#ask')).paddingLeft):W*.41;$$('#open h2').forEach(e=>fit(e,room,p?H*.15:Math.min(H*.34,W*.17)));const h=$('#a h2');if(h&&!$('#a').hidden)fit(h,room,p?H*.13:Math.min(H*.3,W*.15))}
+function sizes(){const p=phone(),h=$('#a h2');if(h&&!$('#a').hidden)fit(h,p?W-2*parseFloat(getComputedStyle($('#ask')).paddingLeft):W*.41,p?H*.13:Math.min(H*.3,W*.15))}
 function answer(){const s=pick,a=$('#a');$('#q').hidden=!!s;a.hidden=!s;if(!s)return;const n=by[s.s].n;let w='',b='';
   if(s.ready){w=`<p>${s.line[L]}${t('।','.')}</p>`;b=link(s,'',t(`${n[1]} ঘুরে দেখুন`,`Explore ${n[0]}`))}
   else{const r=stops.map(o=>[Math.hypot(o.c[0]-s.c[0],o.c[1]-s.c[1])*COUNTRY.km,o]).sort((p,q)=>p[0]-q[0])[0],m=by[r[1].s].n;
     w=`<p>${t(`এই জেলার পাতা এখনো তৈরি হয়নি। আপাতত ${m[1]} ঘুরে দেখতে পারেন, দূরত্ব প্রায় ${num(Math.round(r[0]/5)*5)} কিলোমিটার।`,`This district's page isn't ready yet. For now you can explore ${m[0]}, about ${Math.round(r[0]/5)*5} km away.`)}</p>`;b=link(r[1],'',t(`${m[1]} ঘুরে দেখুন`,`Explore ${m[0]}`))}
   a.innerHTML=`<small>${t('দেশের বাড়ি','Desher bari')}</small><h2>${n[L]}</h2>${w}<div class="acts">${b}<button class="btn dark" id="keep">${t('ছবি ডাউনলোড করুন','Download picture')}</button><button class="btn dark" id="again">${t('অন্য জেলা খুঁজুন','Choose another district')}</button></div><div class="near"><b>${t('আশপাশের জেলা','Neighbouring districts')}</b><div>${s.n.slice(0,7).map(o=>`<button data-to="${o}">${by[o].n[L]}</button>`).join('')}</div></div>`;sizes()}
-function choose(s,focus){pick=s;over=null;$('#hits').innerHTML='';$('#say').value='';$('#say').blur();answer();if(scrollY>H*.3){scrollTo({top:0,behavior:'instant'});cam=whole()}travel();if(focus)(s?$('#a'):$('#say')).focus({preventScroll:true})}
+const top0=()=>{if(scrollY>H*.3)scrollTo({top:0,behavior:'instant'})};
+function choose(s,focus){pick=s;over=null;if(s)div=null;$('#say').value='';look();$('#say').blur();$('#ask').classList.remove('typing');answer();divs();top0();travel();if(focus)(s?$('#a'):$('#say')).focus({preventScroll:true})}
+
+/* the short way every form in the country uses: division, then district */
+function divs(){$('#ask').classList.toggle('picking',!!div);$('#divs').innerHTML=Object.entries(DIVISIONS).map(([k,n])=>`<button type="button" data-div="${k}" aria-pressed="${k===div}">${n[L]}</button>`).join('');
+  $('#hint').innerHTML=div?`${t(`ম্যাপ থেকে জেলা বেছে নিন।`,`Pick a district on the map.`)} <button type="button" id="all0">${t('পুরো দেশ দেখুন','Whole country')}</button>`:t('অথবা বিভাগ বেছে নিন','Or choose a division')}
+$('#q').addEventListener('click',e=>{const b=e.target.closest('[data-div],#all0');if(!b)return;const v=b.dataset.div;div=v&&v!==div?v:null;over=null;divs();travel();(v?$(`#divs [data-div="${v}"]`):$('#divs button')).focus({preventScroll:true})});
+$('#find').addEventListener('click',()=>{choose(null);$('#say').focus({preventScroll:true})});
 $('#a').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.to)choose(at[b.dataset.to],1);else if(b.id==='again')choose(null,1);else keep()});
 
-/* writing the name: Bangla or English, old spellings too */
-const key=s=>s.toLowerCase().normalize('NFC').replace(/[^a-z\u0980-\u09ff]/g,''),OLD={kushtia:'kustia',jashore:'jessore',barishal:'barisal',cumilla:'comilla',bogura:'bogra',chattogram:'chittagong ctg',chapainawabganj:'nawabganj chapai',moulvibazar:'maulvibazar',brahmanbaria:'bbaria',netrokona:'netrakona',jhalokathi:'jhalokati',sunamganj:'shunamganj',lakshmipur:'laxmipur',rangamati:'rangamati'};
-const words=s=>[...by[s.s].n,...(OLD[s.s]||'').split(' ')].filter(Boolean).map(key);
-function hits(v){v=key(v);if(!v)return[];return S.map(s=>[Math.min(...words(s).map(w=>w.startsWith(v)?0:w.includes(v)?1:9)),s]).filter(h=>h[0]<9).sort((a,b)=>a[0]-b[0]).map(h=>h[1])}
-$('#say').addEventListener('input',e=>{const h=hits(e.target.value).slice(0,5);$('#hits').innerHTML=h.map(s=>`<li><button type="button" data-to="${s.s}">${by[s.s].n[L]}</button></li>`).join('')||(key(e.target.value)?`<li><p>${t('এই নামে কোনো জেলা পাওয়া যায়নি।','No district found with that name.')}</p></li>`:'');over=h.length===1?h[0]:null;ask()});
-$('#hits').addEventListener('click',e=>{const b=e.target.closest('button');if(b)choose(at[b.dataset.to],1)});
-$('#form').addEventListener('submit',e=>{e.preventDefault();const h=hits($('#say').value)[0];if(h)choose(h,1)});
+/* writing the name: Bangla or English, old spellings and small spelling mistakes too */
+const key=s=>s.toLowerCase().normalize('NFC').replace(/[^a-z\u0980-\u09ff]/g,'').replace(/[\u0981\u09cd]/g,'').replace(/ণ/g,'ন').replace(/ী/g,'ি').replace(/ূ/g,'ু').replace(/[শষ]/g,'স').replace(/য(?!\u09bc)/g,'জ').replace(/ঙ/g,'ং').replace(/ee/g,'i').replace(/oo/g,'u').replace(/(.)\1/g,'$1'),OLD={kushtia:'kustia',jashore:'jessore',barishal:'barisal',cumilla:'comilla',bogura:'bogra',chattogram:'chittagong ctg',chapainawabganj:'nawabganj chapai',moulvibazar:'maulvibazar',brahmanbaria:'bbaria',netrokona:'netrakona',jhalokathi:'jhalokati',sunamganj:'shunamganj',lakshmipur:'laxmipur',rangamati:'rangamati'};
+S.forEach(s=>s.words=[...by[s.s].n,...(OLD[s.s]||'').split(' ')].map(key).filter(Boolean));
+function far(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}return Math.min(...p.slice(-3))}   // letters that differ, also when the word is not finished
+function hits(v){v=key(v);if(!v)return{list:[]};const by1=(f,most)=>S.map(s=>[Math.min(...s.words.map(f)),s]).filter(h=>h[0]<=most).sort((a,b)=>a[0]-b[0]).map(h=>h[1]);
+  const list=by1(w=>w.startsWith(v)?0:v.length>2&&w.includes(v)?1:9,1);if(list.length||v.length<4)return{list};
+  return{list:by1(w=>far(v,w.slice(0,v.length+1)),v.length<6?1:2),near:1}}
+// the district's own outline, with its photograph if its page is ready
+let clip=0;const box=s=>{const[l,u,r,b]=s.b;return`${l*10-30} ${u*10-30} ${(r-l)*10+60} ${(b-u)*10+60}`};
+const shape=s=>{const[l,u,r,b]=s.b,i='k'+clip++;return`<svg viewBox="${box(s)}" aria-hidden="true"><path d="${s.d}"/>${s.ready?`<clipPath id="${i}"><path d="${s.d}"/></clipPath><g clip-path="url(#${i})"><image href="${s.pic}" x="${l*10}" y="${u*10}" width="${(r-l)*10}" height="${(b-u)*10}" preserveAspectRatio="xMidYMid slice"/></g>`:''}</svg>`};
+const LANDS=`<svg viewBox="0 0 ${COUNTRY.w*10} ${COUNTRY.h*10}" aria-hidden="true"><path d="${S.map(s=>s.d).join('')}"/></svg>`;
+let row=0,list=[],mark;
+function sign(s){const k=s?s.s:'';if(k===mark)return;mark=k;$('#sign').innerHTML=s?shape(s):LANDS;$('#sign').className=s?'one':''}
+function point(n){row=n;$$('#hits [role=option]').forEach((e,i)=>e.setAttribute('aria-selected',i===n));list[n]?$('#say').setAttribute('aria-activedescendant','hit-'+n):$('#say').removeAttribute('aria-activedescendant');sign(list[n])}
+function look(){const v=$('#say').value,h=hits(v);list=h.list.slice(0,phone()?4:Math.max(3,Math.min(6,Math.floor((innerHeight-$('#blank').getBoundingClientRect().bottom-6)/54))));found=h.near?list:h.list;over=null;
+  $('#hits').innerHTML=(h.near&&key(v)?`<li class="note" role="presentation">${list.length?t('আপনি কি এর কোনোটি খুঁজছেন?','Did you mean one of these?'):t('এই নামে কোনো জেলা পাওয়া যায়নি।','No district found with that name.')}</li>`:!list.length&&key(v)?`<li class="note" role="presentation">${t('এই নামে কোনো জেলা পাওয়া যায়নি।','No district found with that name.')}</li>`:'')
+    +list.map((s,i)=>`<li role="option" id="hit-${i}" data-to="${s.s}">${shape(s)}<b>${by[s.s].n[L]}</b><span>${t(`${DIVISIONS[s.v][1]} বিভাগ`,phone()?DIVISIONS[s.v][0]:`${DIVISIONS[s.v][0]} division`)}</span></li>`).join('');
+  $('#say').setAttribute('aria-expanded',!!list.length);point(0);if(div&&key(v)){div=null;divs();travel()}else ask()}
+const wide=v=>{if($('#ask').classList.toggle('typing',v)!==undefined&&phone())travel()};   // on a phone the heading gives way, so that the keyboard does not cover the answers
+$('#say').addEventListener('input',look);
+$('#say').addEventListener('focus',()=>{if(!$('#ask').classList.contains('typing'))wide(true)});
+$('#say').addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==$('#say')&&!$('#say').value)wide(false)},250));
+$('#say').addEventListener('keydown',e=>{if(e.isComposing)return;if((e.key==='ArrowDown'||e.key==='ArrowUp')&&list.length){e.preventDefault();point((row+(e.key==='ArrowDown'?1:list.length-1))%list.length)}else if(e.key==='Escape'){e.target.value='';look()}});
+$('#hits').addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')e.preventDefault()});
+$('#hits').addEventListener('pointermove',e=>{const o=e.target.closest('[role=option]'),n=o?+o.id.slice(4):row;if(n!==row)point(n)});
+$('#hits').addEventListener('click',e=>{const o=e.target.closest('[role=option]');if(o)choose(at[o.dataset.to],1)});
+$('#form').addEventListener('submit',e=>{e.preventDefault();if(list[row])choose(list[row],1);else $('#say').focus()});
 $('#divisions').addEventListener('click',e=>{const b=e.target.closest('button');if(b)choose(at[b.dataset.to],1)});
 
 /* touching the map */
-const under=e=>{if(!cam)return null;const r=cv.getBoundingClientRect(),X=((e.clientX-r.left-cam.sx)/cam.k+cam.x)*10,Y=((e.clientY-r.top-cam.sy)/cam.k+cam.y)*10;x.setTransform(1,0,0,1,0,0);const s=S.find(s=>x.isPointInPath(s.p,X,Y))||null;return scrollY<H*.35||s&&lit[s.s]>.9?s:null}   // on the trip only the district you are at answers;
-$('#travel').addEventListener('click',e=>{if(e.target.closest('a,button,input,label,p,h1,h2'))return;const s=under(e);if(!s)return;if(scrollY<H*.35)choose(s);else open(s.s+'/','_blank','noopener')});
-$('#travel').addEventListener('pointermove',e=>{if(e.pointerType==='touch'||fly)return;const s=e.target.closest('a,button,input')?null:under(e);if(s!==over){over=s;cv.parentNode.style.cursor=s?'pointer':'';ask()}});
+const under=e=>{if(!cam)return null;const r=cv.getBoundingClientRect(),X=((e.clientX-r.left-cam.sx)/cam.k+cam.x)*10,Y=((e.clientY-r.top-cam.sy)/cam.k+cam.y)*10;x.setTransform(1,0,0,1,0,0);return S.find(s=>x.isPointInPath(s.p,X,Y))||null};
+$('#travel').addEventListener('click',e=>{if(e.target.closest('a,button,input,label,p,h1,h2,form,#divs'))return;const s=under(e);if(s)choose(s)});
+$('#travel').addEventListener('pointermove',e=>{if(e.pointerType==='touch'||fly)return;const s=e.target.closest('a,button,input,form')?null:under(e);if(s!==over){over=s;cv.parentNode.style.cursor=s?'pointer':'';ask()}});
 
 /* a picture to keep: the country with one district on it */
 async function keep(){const s=pick,c=document.createElement('canvas'),g=c.getContext('2d'),n=by[s.s].n[L];c.width=1080;c.height=1350;g.fillStyle=PETAL;g.fillRect(0,0,1080,1350);
@@ -95,16 +118,18 @@ async function keep(){const s=pick,c=document.createElement('canvas'),g=c.getCon
 function speak(){
   document.documentElement.lang=L?'bn':'en';document.title=t('দেশের বাড়ি কোথায়? বাংলাদেশের চৌষট্টি জেলা','Where is your desher bari? The 64 districts of Bangladesh');
   $$('[data-bn]').forEach(e=>e.textContent=L?e.dataset.bn:e.dataset.en);
-  $('#lang').textContent=L?'English':'বাংলা';$('#lang').lang=L?'en':'bn';$('#hits').innerHTML='';
-  $('#say').placeholder=t('যেমন কুমিল্লা','For example, Cumilla');
+  $('#lang').textContent=L?'English':'বাংলা';$('#lang').lang=L?'en':'bn';look();$('#go').textContent=t('খুঁজুন','Find');
+  $('#say').placeholder=t('যেমন কুমিল্লা','e.g. Cumilla');
   cv.setAttribute('aria-label',t('বাংলাদেশের মানচিত্র, চৌষট্টি জেলা','Map of Bangladesh with its 64 districts'));
-  $('#open').innerHTML=stops.map(d=>`<a href="${d.s}/" target="_blank" rel="noopener"><div><h2>${by[d.s].n[L]}</h2><p>${d.line[L]}</p><b class="btn dark">${t('ঘুরে দেখুন','Explore')}</b></div></a>`).join('');
-  $('#count').textContent=t(`আয়তনে যে জেলা যত বড়, তার নামও তত বড়। এখন পর্যন্ত ${num(stops.length)}টি জেলার পাতা তৈরি হয়েছে, গোলাপি রঙে দেখানো। বাকি জেলার নামে ক্লিক করলে ম্যাপে দেখা যাবে।`,`The bigger the district, the bigger its name. ${stops.length} pages are ready so far, shown in pink. Click any other name to see it on the map.`);
+  $('#open').innerHTML=`<h2>${t(`ঘুরে দেখুন এই ${num(stops.length)} জেলা`,`Explore these ${stops.length} districts`)}</h2><div class="pieces">${stops.map((d,i)=>{const[l,u,r,b]=d.b,w=r-l,h=b-u;return`<a href="${d.s}/" target="_blank" rel="noopener"${i>11?' hidden':''}><span class="piece" style="--w:${w};--h:${h}"><svg viewBox="${l*10} ${u*10} ${w*10} ${h*10}" aria-hidden="true"><clipPath id="c-${d.s}" clipPathUnits="objectBoundingBox"><path transform="scale(${1/w/10} ${1/h/10}) translate(${-l*10} ${-u*10})" d="${d.d}"/></clipPath><path d="${d.d}"/></svg><img src="${d.pic}" alt="" loading="lazy" style="clip-path:url(#c-${d.s})${d.pos?`;object-position:${d.pos}`:''}"></span><div><h3${by[d.s].n[L].length>11&&document.documentElement.lang==='en'?' class="long"':''}>${by[d.s].n[L]}</h3><p>${d.line[L]}</p></div></a>`}).join('')}</div>${stops.length>12?`<button class="btn dark" id="rest">${t('আরও জেলা দেখুন','Show more districts')}</button>`:''}`;
+  $('#rest')?.addEventListener('click',e=>{$$('.pieces a').forEach(a=>a.hidden=false);e.target.remove()});
+  $('#count').textContent=t(`গোলাপি বক্সের ${num(stops.length)}টি জেলা এখনই ঘুরে দেখতে পারেন। বাকি জেলার পাতা এখনো তৈরি হয়নি, তবে নামে ক্লিক করলে ম্যাপে দেখতে পাবেন।`,`You can explore the ${stops.length} districts in pink boxes now. The others don't have a page yet, but click a name to see it on the map.`);
   $('#divisions').innerHTML=Object.entries(DIVISIONS).map(([k,n])=>`<div class="div"><h3>${n[L]}</h3><ul>${S.filter(d=>d.v===k).sort((a,b)=>b.a-a.a).map(d=>`<li style="--z:${Math.round(Math.sqrt(d.a)*.92*(innerWidth<=820?.72:1))}">${d.ready?`<a href="${d.s}/" target="_blank" rel="noopener">${by[d.s].n[L]}</a>`:`<button data-to="${d.s}">${by[d.s].n[L]}</button>`}</li>`).join('')}</ul></div>`).join('');
-  answer();sizes();scroll();
+  $('#find').textContent=t('জেলা খুঁজুন','Find a district');answer();divs();sizes();settle();
 }
-function size(){const w=cv.clientWidth,h=cv.clientHeight;if(w===W&&h===H)return;W=w;H=h;D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;sizes();scroll()}
-addEventListener('resize',size);addEventListener('scroll',scroll,{passive:true});
+function size(){const w=cv.clientWidth,h=cv.clientHeight;if(w===W&&h===H)return;W=w;H=h;D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;sizes();settle()}
+addEventListener('resize',size);
+const bar=()=>$('#find').hidden=scrollY<H*.6;addEventListener('scroll',bar,{passive:true});
 $('#lang').addEventListener('click',()=>{L=L?0:1;try{localStorage.setItem('bd-lang',L)}catch(e){}speak()});
-size();speak();document.fonts.ready.then(()=>{sizes();scroll()});
+size();bar();speak();document.fonts.ready.then(()=>{sizes();settle()});
 }
