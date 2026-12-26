@@ -70,7 +70,7 @@ Give the live link first, then in a few plain sentences: what form the page take
 ## Rules learned from this user
 
 - No two districts get the same layout, vibe or sections. The skill's research, honesty, checks and publishing stay; the form is new each time.
-- Bangla is the default language, English one tap away. Write natural Bangla, not translated English.
+- Bangla is the default language, English one tap away. Write natural Bangla, not translated English. Buttons say what they do in the words Bangladeshi sites use (ঘুরে দেখুন, ছবি ডাউনলোড করুন, অন্য জেলা খুঁজুন), never a clever or poetic line: "আবার বলি" and "বাড়ি চলুন" were rejected.
 - The signature thing comes first, before the famous sights.
 - Hero text must be easy to read on the picture. They noticed when it was not.
 - Every month in the month picker needs its own words and its own picture. Repeats look like a mistake.

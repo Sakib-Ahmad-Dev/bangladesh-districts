@@ -64,10 +64,10 @@ const link=(s,c,w)=>`<a class="btn${c}" href="${s.s}/" target="_blank" rel="noop
 function fit(e,room,most){e.style.fontSize='100px';e.style.fontSize=Math.min(most,100*room/e.offsetWidth)+'px'}
 function sizes(){const p=phone(),room=p?W-2*parseFloat(getComputedStyle($('#ask')).paddingLeft):W*.41;$$('#open h2').forEach(e=>fit(e,room,p?H*.15:Math.min(H*.34,W*.17)));const h=$('#a h2');if(h&&!$('#a').hidden)fit(h,room,p?H*.13:Math.min(H*.3,W*.15))}
 function answer(){const s=pick,a=$('#a');$('#q').hidden=!!s;a.hidden=!s;if(!s)return;const n=by[s.s].n;let w='',b='';
-  if(s.ready){w=`<p>${s.line[L]}${t('।','.')}</p>`;b=link(s,'',t('বাড়ি চলুন','Go home'))}
+  if(s.ready){w=`<p>${s.line[L]}${t('।','.')}</p>`;b=link(s,'',t(`${n[1]} ঘুরে দেখুন`,`Explore ${n[0]}`))}
   else{const r=stops.map(o=>[Math.hypot(o.c[0]-s.c[0],o.c[1]-s.c[1])*COUNTRY.km,o]).sort((p,q)=>p[0]-q[0])[0],m=by[r[1].s].n;
-    w=`<p>${t(`এ জেলার পাতা এখনো তৈরি হয়নি। সবচেয়ে কাছের তৈরি পাতা ${m[1]}, প্রায় ${num(Math.round(r[0]/5)*5)} কিলোমিটার দূরে।`,`There is no page for it yet. The nearest one that is ready is ${m[0]}, about ${Math.round(r[0]/5)*5} km away.`)}</p>`;b=link(r[1],'',t(`${m[1]} দেখুন`,`See ${m[0]}`))}
-  a.innerHTML=`<small>${t('দেশের বাড়ি','Desher bari')}</small><h2>${n[L]}</h2>${w}<div class="acts">${b}<button class="btn dark" id="keep">${t('ছবি রাখুন','Keep a picture')}</button><button class="btn dark" id="again">${t('আবার বলি','Ask me again')}</button></div><div class="near"><b>${t('পাশের জেলা','Next door')}</b><div>${s.n.slice(0,7).map(o=>`<button data-to="${o}">${by[o].n[L]}</button>`).join('')}</div></div>`;sizes()}
+    w=`<p>${t(`এই জেলার পাতা এখনো তৈরি হয়নি। আপাতত ${m[1]} ঘুরে দেখতে পারেন, দূরত্ব প্রায় ${num(Math.round(r[0]/5)*5)} কিলোমিটার।`,`This district's page isn't ready yet. For now you can explore ${m[0]}, about ${Math.round(r[0]/5)*5} km away.`)}</p>`;b=link(r[1],'',t(`${m[1]} ঘুরে দেখুন`,`Explore ${m[0]}`))}
+  a.innerHTML=`<small>${t('দেশের বাড়ি','Desher bari')}</small><h2>${n[L]}</h2>${w}<div class="acts">${b}<button class="btn dark" id="keep">${t('ছবি ডাউনলোড করুন','Download picture')}</button><button class="btn dark" id="again">${t('অন্য জেলা খুঁজুন','Choose another district')}</button></div><div class="near"><b>${t('আশপাশের জেলা','Neighbouring districts')}</b><div>${s.n.slice(0,7).map(o=>`<button data-to="${o}">${by[o].n[L]}</button>`).join('')}</div></div>`;sizes()}
 function choose(s,focus){pick=s;over=null;$('#hits').innerHTML='';$('#say').value='';$('#say').blur();answer();if(scrollY>H*.3){scrollTo({top:0,behavior:'instant'});cam=whole()}travel();if(focus)(s?$('#a'):$('#say')).focus({preventScroll:true})}
 $('#a').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.to)choose(at[b.dataset.to],1);else if(b.id==='again')choose(null,1);else keep()});
 
@@ -75,7 +75,7 @@ $('#a').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
 const key=s=>s.toLowerCase().normalize('NFC').replace(/[^a-z\u0980-\u09ff]/g,''),OLD={kushtia:'kustia',jashore:'jessore',barishal:'barisal',cumilla:'comilla',bogura:'bogra',chattogram:'chittagong ctg',chapainawabganj:'nawabganj chapai',moulvibazar:'maulvibazar',brahmanbaria:'bbaria',netrokona:'netrakona',jhalokathi:'jhalokati',sunamganj:'shunamganj',lakshmipur:'laxmipur',rangamati:'rangamati'};
 const words=s=>[...by[s.s].n,...(OLD[s.s]||'').split(' ')].filter(Boolean).map(key);
 function hits(v){v=key(v);if(!v)return[];return S.map(s=>[Math.min(...words(s).map(w=>w.startsWith(v)?0:w.includes(v)?1:9)),s]).filter(h=>h[0]<9).sort((a,b)=>a[0]-b[0]).map(h=>h[1])}
-$('#say').addEventListener('input',e=>{const h=hits(e.target.value).slice(0,5);$('#hits').innerHTML=h.map(s=>`<li><button type="button" data-to="${s.s}">${by[s.s].n[L]}</button></li>`).join('')||(key(e.target.value)?`<li><p>${t('এ নামে জেলা পাওয়া গেল না।','No district by that name.')}</p></li>`:'');over=h.length===1?h[0]:null;ask()});
+$('#say').addEventListener('input',e=>{const h=hits(e.target.value).slice(0,5);$('#hits').innerHTML=h.map(s=>`<li><button type="button" data-to="${s.s}">${by[s.s].n[L]}</button></li>`).join('')||(key(e.target.value)?`<li><p>${t('এই নামে কোনো জেলা পাওয়া যায়নি।','No district found with that name.')}</p></li>`:'');over=h.length===1?h[0]:null;ask()});
 $('#hits').addEventListener('click',e=>{const b=e.target.closest('button');if(b)choose(at[b.dataset.to],1)});
 $('#form').addEventListener('submit',e=>{e.preventDefault();const h=hits($('#say').value)[0];if(h)choose(h,1)});
 $('#divisions').addEventListener('click',e=>{const b=e.target.closest('button');if(b)choose(at[b.dataset.to],1)});
@@ -96,9 +96,10 @@ function speak(){
   document.documentElement.lang=L?'bn':'en';document.title=t('দেশের বাড়ি কোথায়? বাংলাদেশের চৌষট্টি জেলা','Where is your desher bari? The 64 districts of Bangladesh');
   $$('[data-bn]').forEach(e=>e.textContent=L?e.dataset.bn:e.dataset.en);
   $('#lang').textContent=L?'English':'বাংলা';$('#lang').lang=L?'en':'bn';$('#hits').innerHTML='';
+  $('#say').placeholder=t('যেমন কুমিল্লা','For example, Cumilla');
   cv.setAttribute('aria-label',t('বাংলাদেশের মানচিত্র, চৌষট্টি জেলা','Map of Bangladesh with its 64 districts'));
-  $('#open').innerHTML=stops.map(d=>`<a href="${d.s}/" target="_blank" rel="noopener"><div><h2>${by[d.s].n[L]}</h2><p>${d.line[L]}</p><b class="btn dark">${t('এই জেলায় চলুন','Go to this district')}</b></div></a>`).join('');
-  $('#count').textContent=t(`যে জেলা যত বড়, তার নাম তত বড় অক্ষরে। ${num(stops.length)}টি জেলার পাতা তৈরি, সেগুলো গোলাপি ঘরে। বাকিগুলোয় ছুঁলে মানচিত্রে দেখাবে।`,`The larger the district, the larger its name. ${stops.length} have a page and stand in pink. Touch any of the others to see it on the map.`);
+  $('#open').innerHTML=stops.map(d=>`<a href="${d.s}/" target="_blank" rel="noopener"><div><h2>${by[d.s].n[L]}</h2><p>${d.line[L]}</p><b class="btn dark">${t('ঘুরে দেখুন','Explore')}</b></div></a>`).join('');
+  $('#count').textContent=t(`আয়তনে যে জেলা যত বড়, তার নামও তত বড়। এখন পর্যন্ত ${num(stops.length)}টি জেলার পাতা তৈরি হয়েছে, গোলাপি রঙে দেখানো। বাকি জেলার নামে ক্লিক করলে ম্যাপে দেখা যাবে।`,`The bigger the district, the bigger its name. ${stops.length} pages are ready so far, shown in pink. Click any other name to see it on the map.`);
   $('#divisions').innerHTML=Object.entries(DIVISIONS).map(([k,n])=>`<div class="div"><h3>${n[L]}</h3><ul>${S.filter(d=>d.v===k).sort((a,b)=>b.a-a.a).map(d=>`<li style="--z:${Math.round(Math.sqrt(d.a)*.92*(innerWidth<=820?.72:1))}">${d.ready?`<a href="${d.s}/" target="_blank" rel="noopener">${by[d.s].n[L]}</a>`:`<button data-to="${d.s}">${by[d.s].n[L]}</button>`}</li>`).join('')}</ul></div>`).join('');
   answer();sizes();scroll();
 }
