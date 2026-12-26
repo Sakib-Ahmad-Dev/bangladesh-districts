@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<script>if(location.hostname==='sakib-ahmad-dev.github.io')location.replace('https://bangladeshdistricts.pages.dev'+location.pathname.replace('/bangladesh-districts','')+location.search+location.hash)</script> <!-- the site's old address -->
+<link rel="canonical" href="https://bangladeshdistricts.pages.dev/natore/">
+<link rel="alternate" type="text/plain" href="guide.txt" title="The guide as plain text">
+<title>Natore, not raw and not a ball</title>
+<meta name="description" content="Natore from inside a sweetmaker's pan: stir your own kanchagolla, walk the two moats of Rani Bhabani's palace, then Halti Beel, Chalan Beel and the herb village. Map, months and travel advice in Bangla and English. নাটোরের কাঁচাগোল্লা, রানী ভবানীর রাজবাড়ি, উত্তরা গণভবন, চলনবিল আর ঔষধি গ্রাম।">
+<meta property="og:title" content="নাটোর, কাঁচাও নয় গোল্লাও নয়">
+<meta property="og:description" content="নিজে এক কড়াই কাঁচাগোল্লা নাড়ুন, তারপর ঘুরে আসুন রানী ভবানীর জোড়া পরিখা থেকে চলনবিল">
+<meta property="og:image" content="https://bangladeshdistricts.pages.dev/natore/img/karai.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../kit/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Noto+Sans+Bengali:wght@400;600&display=swap">
+<link rel="stylesheet" href="../kit/base.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<a class="skip" href="#places" data-bn="সরাসরি জায়গার তালিকায় যান">Skip to the places</a>
+<header class="bar" id="bar">
+  <a class="name" href="#top" data-bn="নাটোর">Natore</a>
+  <button class="lang" id="lang" lang="bn">বাংলা</button>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#1b1816"/><circle cx="50" cy="50" r="48" fill="none" stroke="#5a524b" stroke-width="3"/><circle cx="50" cy="50" r="36" fill="#fff6dc"/><g id="hand"><path d="M34 50q8-9 20-3l42 1v4l-42 1q-12 6-20-3Z" fill="#a8692c"/></g></svg>
+    <span data-bn="সূচি">Contents</span></button>
+  <nav class="menu" id="menu">
+    <a href="#signature" data-bn="এক কড়াই নাড়ুন">Stir a pan</a>
+    <a href="#who" data-bn="কে প্রথম বানালেন">Who made it first</a>
+    <a href="#history" data-bn="জোড়া পরিখা">Two moats</a>
+    <a href="#places" data-bn="কোথায় যাবেন">Where to go</a>
+    <a href="#herbs" data-bn="ঔষধি গ্রাম">The herb village</a>
+    <a href="#year" data-bn="বারো মাস">Twelve months</a>
+    <a href="#people" data-bn="মানুষ">People</a>
+    <a href="#trip" data-bn="কীভাবে যাবেন">Getting there</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="firstpan" data-stop="0">
+  <canvas id="bigpan" aria-hidden="true"></canvas>
+  <div class="onmilk">
+    <h1><span data-bn="কাঁচা নয়,">Not raw,</span> <span data-bn="গোল্লাও নয়">not a ball</span></h1>
+    <p data-bn="নাটোরের কাঁচাগোল্লার নামটাই ধাঁধা। ছানা আর চিনি জ্বাল হয় চল্লিশ মিনিটের বেশি, আর মিষ্টিটা মোটেও গোল নয়।">Natore's sweet is called kanchagolla, “raw ball”. It spends more than forty minutes on the fire, and it is not round at all.</p>
+    <a class="go" href="#signature" data-bn="নিজে এক কড়াই নাড়ুন">Stir a pan yourself</a>
+  </div>
+</section>
+
+<section id="signature" class="chula" data-stop="1">
+  <div class="potside"><canvas id="pan" role="img"></canvas><svg id="clock" viewBox="0 0 1000 1000" aria-hidden="true"></svg></div>
+  <div class="cookside">
+    <h2 data-bn="পাক ঠিক হলো কি?">Is it done yet?</h2>
+    <p data-bn="কড়াইয়ে সাত কেজি মিহি ছানা, তিন কেজি চিনি, একটু তরল দুধ। আগুন দিন, তারপর কাঠের হাতা ধরে গোল করে ঘোরান। এক পাক ঘোরালে পাঁচ মিনিট। নামাতে হবে ৪০ থেকে ৪৫ মিনিটের মধ্যে।">In the pan: seven kilos of fine chhana, three of sugar, a little milk. Light the fire, take the wooden paddle and go round. One full turn is five minutes. It has to come off between 40 and 45.</p>
+    <p class="mins"><b id="mins">0</b> <span data-bn="মিনিট">minutes</span></p>
+    <p id="word" aria-live="polite"></p>
+    <div class="knobs"><button id="fire"></button><button id="stir" hidden></button><button id="keep" hidden></button></div>
+  </div>
+  <div class="longnight">
+    <h2 data-bn="এক মণ দুধ, সাত কেজি ছানা">A maund of milk, seven kilos of chhana</h2>
+    <figure><svg viewBox="0 0 620 400" aria-hidden="true"><circle cx="200" cy="200" r="196" fill="#fff"/><circle cx="510" cy="311" r="85" fill="#fff0c4"/></svg><figcaption data-bn="বড় বৃত্ত দুধ, ছোট বৃত্ত তা থেকে পাওয়া ছানা। মাপ ওজনের অনুপাতে।">Large circle: the milk. Small circle: the chhana it gives. Drawn in proportion to weight.</figcaption></figure>
+    <ol data-list="night"></ol>
+  </div>
+</section>
+
+<section id="who" class="gap" data-stop="2">
+  <h2 data-bn="কে প্রথম বানালেন?">Who made it first?</h2>
+  <figure class="real"><img src="img/thala.webp" alt="" loading="lazy"><figcaption data-bn="নাটোরের কাঁচাগোল্লা, ডিসেম্বর ২০০৬">Kanchagolla in Natore, December 2006</figcaption></figure>
+  <div class="tales">
+    <p data-bn="লোকে বলে, লালবাজারের মধুসূদন পাল। একদিন কারিগর আসেনি, দোকানভর্তি ছানা নষ্ট হওয়ার জোগাড়। তিনি চিনির রস ঢেলে জ্বাল দিলেন। সেই মিষ্টি গেল রানী ভবানীর কাছে, রানী মুগ্ধ।">People say it was Madhusudan Pal of Lalbazar. One day his cooks did not come, and a shopful of chhana was about to spoil. He poured in sugar syrup and put it on the fire. Rani Bhabani tasted it and was delighted.</p>
+    <p data-bn="নাটোরের ইতিহাস লিখেছেন সমর পাল। তিনি বলেন, মধুসূদনের জন্ম ১৮৮৫ সালে। আর রানী ভবানী মারা গেছেন ১৭৯৫ সালে।">Samar Pal, who wrote Natore's history, says Madhusudan was born in 1885. Rani Bhabani died in 1795.</p>
+  </div>
+  <p class="ninety"><b data-bn="৯০ বছর">90 years</b> <span data-bn="রানীর মৃত্যু আর ময়রার জন্মের মাঝখানে">between the queen's death and the sweetmaker's birth</span></p>
+  <div class="tales after">
+    <p data-bn="আরেক গল্পে রাতদুপুরে মিষ্টির বায়না ধরেন মহারাজা জগদিন্দ্রনাথ রায়। কারিগর তখনই দুধ জোগাড় করে ছানা কাটেন, চিনির সঙ্গে জ্বাল দেন, আর নাম জিজ্ঞেস করলে যা মুখে আসে তা-ই বলে দেন।">In another story it is Maharaja Jagadindranath Roy who wants something sweet in the middle of the night. His cook finds milk, makes chhana, cooks it with sugar, and when asked for a name says the first thing that comes to him.</p>
+    <p data-bn="আসল উত্তর কেউ জানে না। তবে ২০২৩ সালের ৮ আগস্ট থেকে নাটোরের কাঁচাগোল্লা দেশের ১৭তম জিআই পণ্য। শহরের বারোটি দোকানে দিনে বিক্রি হয় প্রায় ৬০০ কেজি।">Nobody knows the real answer. What is certain is that on 8 August 2023 it became the country's 17th GI product, and that twelve shops in town sell about 600 kilos of it a day.</p>
+  </div>
+</section>
+
+<section id="history" class="water" data-stop="3">
+  <figure class="plan"><svg id="moat" viewBox="20 0 800 850" role="img"></svg></figure>
+  <div class="walk">
+    <h2 data-bn="জোড়া পরিখার ধার ধরে হাঁটুন">Walk between the two moats</h2>
+    <p data-bn="রানী ভবানীর রাজবাড়ি ঘিরে আছে পরপর দুটি পরিখা। নকশাটি আসল মাপে আঁকা, নীল অংশটুকু পানি। মাঝের পাড় ধরে এক চক্কর দিলে প্রায় তিন শ বছর।">Two moats, one inside the other, surround Rani Bhabani's palace. This plan is drawn to scale from the map, and the blue is water. Once round the bank between them takes you through almost three hundred years.</p>
+    <ol id="ledger"></ol>
+    <figure class="old"><img src="img/d1975.webp" alt="" loading="lazy"><figcaption data-bn="রাজবাড়ির পুকুর, ১৯৭৫">Water at the Rajbari, 1975</figcaption></figure>
+    <figure class="old dial"><img src="img/ghori.webp" alt="" loading="lazy"><figcaption data-bn="দিঘাপতিয়া প্রাসাদের ঘড়ি। আজকের উত্তরা গণভবন।">The clock on Dighapatia palace, now Uttara Ganabhaban</figcaption></figure>
+  </div>
+</section>
+
+<section id="places" class="iron" data-stop="4">
+  <h2 data-bn="শহর থেকে কত দূর">How far from town</h2>
+  <figure class="mappan"><svg id="map" role="img" aria-label=""></svg></figure>
+  <ol id="pick"></ol>
+  <div id="card" aria-live="polite"></div>
+  <p class="small" data-bn="দূরত্ব শহর থেকে সোজা মাপে, রাস্তায় বেশি হবে। অবস্থান আনুমানিক, ঔষধি গ্রামের বিন্দুটি বসানো হয়েছে শহর থেকে নয় কিলোমিটার দক্ষিণে। নলডাঙ্গা এখন আলাদা উপজেলা, তবে এই মানচিত্রে নাটোর সদরের ভেতরে আছে।">Distances are straight lines from the town; roads are longer. Positions are approximate, and the herb village is simply marked nine kilometres south. Naldanga is now an upazila of its own, but this map still shows it inside Natore Sadar.</p>
+</section>
+
+<section id="herbs" class="leafy" data-stop="5">
+  <h2 data-bn="যে গ্রামে ওষুধের চাষ">Where they farm medicine</h2>
+  <div class="afaz">
+    <p data-bn="খোলাবাড়িয়ার আফাজ উদ্দিন কবিরাজি করতেন। গাছগাছড়া আনতে বহু দূর যেতে হতো, তাই ১৯৯৫ সালের দিকে বাড়ির পাশেই লাগাতে শুরু করেন। বাড়তি যা হতো, বেচে দিতেন। দেখাদেখি প্রতিবেশীরাও নামলেন।">Afaz Uddin of Kholabaria treated people with plants and had to travel far to find them. Around 1995 he began growing them beside his house, and sold what was left over. His neighbours watched, and followed.</p>
+    <p data-bn="এখন পনেরোটি গ্রামে ১৪০ রকম গাছের চাষ, প্রায় দুই হাজার চাষি, বছরে ১৫ হাজার টন ঘৃতকুমারী। ২০০৪ সালে আফাজ বলেছিলেন, এখানকার গাছগাছড়া একদিন বিমানে চড়ে বিদেশে যাবে। তাঁর জীবনেই না হোক, কথাটা ফলেছে।">Today fifteen villages grow 140 kinds of plant. There are nearly two thousand growers and 15,000 tonnes of aloe a year. In 2004 Afaz said that the plants from here would one day go abroad by plane. They do go abroad now.</p>
+  </div>
+  <figure class="lens big"><img src="img/aloe.webp" alt="" loading="lazy"><figcaption data-bn="ঘৃতকুমারীর মাঠ">A field of aloe</figcaption></figure>
+  <figure class="lens"><img src="img/kalo.webp" alt="" loading="lazy"><figcaption data-bn="কালোমেঘ">Kalomegh</figcaption></figure>
+  <figure class="lens"><img src="img/punar.webp" alt="" loading="lazy"><figcaption data-bn="পুনর্নবা">Punarnava</figcaption></figure>
+  <figure class="lens"><img src="img/akon.webp" alt="" loading="lazy"><figcaption data-bn="আকন্দ">Akanda</figcaption></figure>
+  <figure class="lens"><img src="img/chui.webp" alt="" loading="lazy"><figcaption data-bn="চুইঝাল">Chui jhal</figcaption></figure>
+  <figure class="lens"><img src="img/bij.webp" alt="" loading="lazy"><figcaption data-bn="রোদে শুকানো বীজ">Seeds drying</figcaption></figure>
+  <p class="small" data-bn="ছবিগুলো ২০২৪ সালের নভেম্বরে এই গ্রামেই তোলা, নাম লেখা আছে গাছের পাশের ফলকে। কোন গাছে কী রোগ সারে, তা আমরা লিখিনি। ওষুধ হিসেবে কিছু খাওয়ার আগে চিকিৎসকের সঙ্গে কথা বলুন।">All photographed in the village in November 2024, with the names from the labels beside the plants. We make no claim about what they cure. Speak to a doctor before taking any of them as medicine.</p>
+</section>
+
+<section id="year" class="wheelside" data-stop="6">
+  <div class="chaka"><div class="ring" id="ring"><svg id="bands" viewBox="0 0 1000 1000" aria-hidden="true"></svg><div id="months"></div></div><figure id="yearpic"></figure></div>
+  <div class="telling">
+    <h2 data-bn="বছরের চাকা">The wheel of the year</h2>
+    <div id="now" aria-live="polite"></div>
+    <ul id="keys"></ul>
+  </div>
+</section>
+
+<section id="people" class="feast" data-stop="7">
+  <h2 data-bn="এক পঙ্‌ক্তিতে ছয়জন">Six at one table</h2>
+  <ul id="names"></ul>
+</section>
+
+<section id="trip" class="boxed" data-stop="8">
+  <div class="lid"><h2 data-bn="নাটোর, সঙ্গে নিয়ে ফিরুন">Natore, to take away</h2><p data-bn="কীভাবে যাবেন, কী মাথায় রাখবেন">How to get there and what to look out for</p></div>
+  <div class="tray">
+    <div><h3 data-bn="ট্রেনে">By train</h3><p data-bn="ঢাকা থেকে সরাসরি আন্তনগর ট্রেন থামে নাটোর স্টেশনে। ২০২৬ সালের সূচিতে এমন ট্রেন নয়টি, লাগে চার থেকে পাঁচ ঘণ্টা। মজার ব্যাপার, বনলতা এক্সপ্রেস তার মধ্যে নেই।">Intercity trains run straight from Dhaka to Natore station: nine of them in the 2026 timetable, taking four to five hours. The Banalata Express, named after Natore's own heroine, is not one of them.</p></div>
+    <div><h3 data-bn="সড়কে">By road</h3><p data-bn="ঢাকা থেকে রাজশাহীর বাসে। বড়াইগ্রাম হয়ে মহাসড়ক নাটোর শহরে ঢোকে। সিংড়া আর চলনবিল পড়বে বগুড়ার রাস্তায়।">Take a Rajshahi bus from Dhaka; the highway comes in through Baraigram. Singra and Chalan Beel lie on the road to Bogura.</p></div>
+    <div><h3 data-bn="কত দিন">How long</h3><p data-bn="এক দিনে রাজবাড়ি, উত্তরা গণভবন আর কাঁচাগোল্লা। বিল দেখতে আরও এক দিন, আর সেটি বর্ষায়।">One day covers the Rajbari, Uttara Ganabhaban and the sweet shops. Give the beels a second day, and come in the rains for them.</p></div>
+  </div>
+  <ul class="care" data-list="care"></ul>
+</section>
+</main>
+
+<footer>
+  <p data-bn="এটি একটি স্বাধীন পরিচিতিমূলক সাইট, সরকারি ওয়েবসাইট নয়। ভাড়া, সময়সূচি ও নিয়ম বদলাতে পারে।">An independent introduction to the district, not a government website. Fares, timetables and rules can change.</p>
+  <p><a href="../" target="_blank" rel="noopener" data-bn="সব জেলা দেখুন">See all districts</a> <a href="../contact/" target="_blank" rel="noopener" data-bn="ওয়েবসাইট বানাতে চান?">Need a website?</a></p>
+  <details><summary data-bn="ছবির কৃতিত্ব">Picture credits</summary>
+    <p data-bn="আলোকচিত্রগুলো উইকিমিডিয়া কমন্সের, সবই নাটোর জেলায় তোলা। ছোট করা হয়েছে, আর পাতায় গোল করে কাটা। কড়াই, দুধের বৃত্ত আর রাজবাড়ির নকশা আঁকা, আলোকচিত্র নয়। নকশার তথ্য © OpenStreetMap-এর অবদানকারীরা।">The photographs are from Wikimedia Commons and all were taken in Natore district. They have been made smaller and are shown cropped to circles. The pans, the milk circles and the palace plan are drawings, not photographs. Plan data © OpenStreetMap contributors.</p>
+    <ul id="credits"></ul></details>
+  <details><summary data-bn="তথ্যসূত্র">Sources</summary><ul id="sources"></ul></details>
+</footer>
+<script src="map.js"></script>
+<script src="moat.js"></script>
+<script src="content.js"></script>
+<script src="../kit/page.js"></script>
+<script src="karai.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

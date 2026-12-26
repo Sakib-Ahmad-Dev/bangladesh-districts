@@ -33,7 +33,7 @@ const DISTRICTS=[
 {s:"rajshahi",n:["Rajshahi","রাজশাহী"],v:"rajshahi"},
 {s:"bogura",n:["Bogura","বগুড়া"],v:"rajshahi",g:"Bogra"},
 {s:"naogaon",n:["Naogaon","নওগাঁ"],v:"rajshahi"},
-{s:"natore",n:["Natore","নাটোর"],v:"rajshahi"},
+{s:"natore",n:["Natore","নাটোর"],v:"rajshahi",ready:1,pic:"natore/img/halti.webp",line:["Stir a pan of kanchagolla, then two palace moats, Chalan Beel and a village of herbs","এক কড়াই কাঁচাগোল্লা নাড়ুন, তারপর রাজবাড়ির জোড়া পরিখা, চলনবিল আর ঔষধি গ্রাম"]},
 {s:"chapainawabganj",n:["Chapainawabganj","চাঁপাইনবাবগঞ্জ"],v:"rajshahi",g:"Nawabganj",ready:1,pic:"chapainawabganj/img/nana-nati.webp",pos:"94% 0",line:["Gambhira’s nana and nati, the mango market of Kansat and a village that paints its walls","গম্ভীরার নানা-নাতি, কানসাটের আমের বাজার আর আলপনার গ্রাম"]},
 {s:"pabna",n:["Pabna","পাবনা"],v:"rajshahi"},
 {s:"sirajganj",n:["Sirajganj","সিরাজগঞ্জ"],v:"rajshahi"},
