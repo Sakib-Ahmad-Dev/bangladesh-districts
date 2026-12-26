@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<script>if(location.hostname==='sakib-ahmad-dev.github.io')location.replace('https://bangladeshdistricts.pages.dev'+location.pathname.replace('/bangladesh-districts','')+location.search+location.hash)</script> <!-- the site's old address -->
+<link rel="canonical" href="https://bangladeshdistricts.pages.dev/tangail/">
+<link rel="alternate" type="text/plain" href="guide.txt" title="The guide as plain text">
+<title>Tangail, one length of sari</title>
+<meta name="description" content="Tangail as one handloom sari, twelve haat long: punch a card and weave your own border, then meet Porabari chomchom, Madhupur's pineapples, the Jamai Mela, Atia Mosque and Basulia. Map, months and travel advice in Bangla and English.">
+<meta property="og:title" content="টাঙ্গাইল, এক শাড়ির সমান লম্বা">
+<meta property="og:description" content="কার্ডে ফুটো করে নিজের পাড় বুনুন, তারপর আঁচল থেকে শেষ হাত পর্যন্ত চিনুন টাঙ্গাইল">
+<meta property="og:image" content="https://bangladeshdistricts.pages.dev/tangail/img/yarn.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../kit/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="../kit/base.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<a class="skip" href="#places" data-bn="সরাসরি জায়গার তালিকায় যান">Skip to the places</a>
+<header class="bar" id="bar">
+  <a class="name" href="#top" data-bn="টাঙ্গাইল">Tangail</a>
+  <div class="length" id="length"></div>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu"><span data-bn="সূচি">Contents</span></button>
+  <button class="lang" id="lang" lang="bn">বাংলা</button>
+  <nav class="menu" id="menu">
+    <a href="#top" data-bn="আঁচল">The anchal</a>
+    <a href="#signature" data-bn="নিজের পাড় বুনুন">Weave your border</a>
+    <a href="#making" data-bn="যেভাবে শাড়ি হয়">How a sari is made</a>
+    <a href="#basak" data-bn="বসাকদের পথ">The Basaks' road</a>
+    <a href="#chomchom" data-bn="পোড়াবাড়ির চমচম">Porabari chomchom</a>
+    <a href="#garh" data-bn="মধুপুর গড়">Madhupur Garh</a>
+    <a href="#mela" data-bn="জামাই মেলা">Jamai Mela</a>
+    <a href="#year" data-bn="বারো মাস">Twelve months</a>
+    <a href="#places" data-bn="দেখার জায়গা">Places to see</a>
+    <a href="#trip" data-bn="যাওয়ার পথ">Getting there</a>
+    <a href="#people" data-bn="মানুষ">People</a>
+    <a href="#history" data-bn="ইতিহাস">History</a>
+  </nav>
+</header>
+
+<main id="top" class="sari">
+<section class="anchal" data-haat>
+  <div class="fringe" aria-hidden="true"></div>
+  <div class="weft" data-tile="d,24" aria-hidden="true"></div>
+  <div class="weft" data-tile="8,36" aria-hidden="true"></div>
+  <div class="plainband">
+    <h1 data-bn="টাঙ্গাইল শাড়ির জন্ম মাটির গর্তে">The Tangail sari was born in a pit in the ground</h1>
+    <p data-bn="মাটিতে গর্ত কেটে তাতে পা নামিয়ে তাঁতে বসতেন তাঁতি। এই বসা কাজ থেকেই নাকি নাম হয়েছে বসাক। পাতাটি তাঁদের বোনা শাড়ির মতো: আঁচল থেকে শুরু, বারো হাত লম্বা।">The weaver cut a pit in the floor, put his legs in it and sat down to the loom. From that sitting, bosha, comes the name Basak, or so they say. This page is made like their sari: it begins at the anchal and is twelve haat long.</p>
+  </div>
+  <div class="weft" data-tile="5,36" aria-hidden="true"></div>
+  <div class="weft" data-tile="d,24" aria-hidden="true"></div>
+</section>
+
+<section id="signature" class="pit" data-haat>
+  <div class="pithead">
+    <h2 data-bn="নিজের পাড় নিজে বুনুন">Weave your own border</h2>
+    <p data-bn="কার্ডের ফুটো তাঁতকে বলে দেয় কোন সুতা উঠবে। ঘরে চাপ দিয়ে ফুটো করুন, তারপর মাকু ছুড়ুন। যা বুনবেন, সেটাই হবে এই পাতার দুই পাশের পাড়।">Holes in a card tell the loom which threads to lift. Tap the squares to punch them, then throw the shuttle. What you weave becomes the border down both sides of this page.</p>
+  </div>
+  <div class="card12">
+    <div id="punch" role="group"></div>
+    <div class="patterns" id="patterns" role="group"></div>
+  </div>
+  <div class="clothside">
+    <canvas id="woven" width="864" height="864" role="img"></canvas>
+    <button class="maku" id="throw"><svg viewBox="0 0 220 44" aria-hidden="true"><path d="M2 22Q50 2 110 2T218 22Q170 42 110 42T2 22Z"/><path class="hollow" d="M62 22q12-9 48-9t48 9q-12 9-48 9t-48-9Z"/><path class="spool" d="M74 22h72"/></svg><span data-bn="মাকু ছুড়ুন">Throw the shuttle</span></button>
+    <p class="count" id="count" aria-live="polite"></p>
+  </div>
+  <div class="tools">
+    <div class="dyes" id="dyes" role="group"></div>
+    <div class="keep">
+      <button id="all" data-bn="পুরো নকশা বুনুন">Weave the whole pattern</button>
+      <button id="clear" data-bn="কার্ড খালি করুন">Empty the card</button>
+      <button id="save" data-bn="ছবি রাখুন">Keep as a picture</button>
+      <button id="share" data-bn="লিংক কপি করুন">Copy the link</button>
+      <button id="sound" aria-pressed="true" data-bn="খটখট শব্দ">Loom sound</button>
+    </div>
+    <p id="told" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="making" class="making" data-haat>
+  <figure class="yarnpic"><img src="img/yarn.webp" alt="" width="1500" height="1125"><figcaption data-bn="রং করা সুতা রোদে শুকাচ্ছে, আলোয়া গ্রাম, দেলদুয়ার, অক্টোবর ২০০৭">Dyed yarn drying in the sun, Aloa village, Delduar, October 2007</figcaption></figure>
+  <h2 data-bn="একটি শাড়িতে পুরো বাড়ি লাগে">One sari takes the whole household</h2>
+  <ol class="ribbons">
+    <li class="she"><p data-bn="চরকায় সুতা কাটেন মেয়েরা">Women wind the thread on the wheel</p></li>
+    <li class="he"><p data-bn="সুতায় রং দেন ছেলেরা">Men dye it</p></li>
+    <li class="she"><p data-bn="ভাতের মাড় মাখান মেয়েরা">Women stiffen it with rice starch</p></li>
+    <li class="he"><p data-bn="নকশা আঁকেন, কার্ডে ফুটো করেন ছেলেরা">Men draw the design and punch the cards</p></li>
+    <li class="he"><p data-bn="তাঁতে বসে বোনেন ছেলেরা">Men sit at the loom and weave</p></li>
+    <li class="she"><p data-bn="শেষ কাজটুকু মেয়েদের হাতে">Women finish it by hand</p></li>
+  </ol>
+  <div class="days">
+    <figure><img src="img/hands.webp" alt="" loading="lazy" width="900" height="1186"><figcaption data-bn="তাঁতে বসা এক তাঁতির হাত, পাশে মাকু, বেড়াবুচিনা, দেলদুয়ার, ২০০৭">A weaver's hands at the loom with the shuttle beside them, Berabuchina, Delduar, 2007</figcaption></figure>
+    <p data-bn="সাধারণ একটি শাড়ি গর্ততাঁতে বুনতে তিন–চার দিন লাগে। কঠিন নকশা হলে তিন মাসও লাগে।">A plain sari takes three or four days on a pit loom. A difficult one can take three months.</p>
+    <p data-bn="আগে শাড়ি ছিল দশ হাত। পরে এগারো, বারো। এখন ব্লাউজের কাপড়সহ চৌদ্দ হাত।">Saris used to be ten haat long, then eleven, then twelve. Now, with the blouse piece, fourteen.</p>
+  </div>
+</section>
+
+<section id="basak" class="basak" data-haat>
+  <h2 data-bn="বসাকেরা এসেছিলেন পাঁচ জায়গা ঘুরে">The Basaks stopped in five places before this one</h2>
+  <p class="way" id="way"></p>
+  <p data-bn="প্রায় আড়াইশো বছর আগের এই পথের কথা তাঁতিরা মুখে মুখে বলেন। আরেক মতে, উনিশ শতকের শেষে জমিদারেরা ঢাকা আর ধামরাই থেকে তাঁদের ডেকে আনেন। দুই গল্পেরই শেষ পাথরাইলে।">The weavers tell of this road from about 250 years ago. Another account says zamindars invited them from Dhaka and Dhamrai in the late nineteenth century. Both stories end at Pathrail.</p>
+  <figure class="paarpic"><img src="img/border.webp" alt="" loading="lazy" width="1300" height="837"><figcaption data-bn="১৯৭০-এর দশকের একটি টাঙ্গাইল শাড়ির পাড়">Border of a Tangail sari from the 1970s</figcaption></figure>
+  <p data-bn="বাজিতপুরে সপ্তাহে দুদিন শাড়ির হাট বসে। শুরু হয় ভোরের আলো ফোটার আগে, সকাল দশটার মধ্যে শেষ।">Twice a week there is a sari market at Bajitpur. It opens before daylight and is over by ten in the morning.</p>
+  <p data-bn="২০২৫ সালের ৯ ডিসেম্বর এই বুননশিল্প ইউনেসকোর তালিকায় ওঠে। তার আগের মাসেই তাঁতিরা বলছিলেন, শাড়িপ্রতি মজুরি কমেছে।">On 9 December 2025 UNESCO put this craft on its list. Only the month before, weavers were saying that their pay per sari had gone down.</p>
+</section>
+
+<section id="chomchom" class="chomchom" data-haat>
+  <figure><img src="img/chomchom.webp" alt="" loading="lazy" width="1400" height="1050"><figcaption data-bn="পোড়াবাড়ির চমচম">Porabari chomchom</figcaption></figure>
+  <div>
+    <h2 data-bn="পনেরো কেজি দুধ, আধা কেজি মাওয়া">Fifteen kilos of milk, half a kilo of mawa</h2>
+    <div class="weigh" id="weigh" role="img"></div>
+    <p data-bn="চমচমের গায়ে যে গুঁড়া লেগে থাকে, সেটাই মাওয়া। দুধ জ্বাল দিতে দিতে ত্রিশ ভাগের এক ভাগ থাকলে তবে হয়।">The crumbs on a chomchom are mawa: milk boiled down until only one part in thirty is left.</p>
+    <p data-bn="পোড়াবাড়ি ছিল নদীবন্দর, স্টিমার ভিড়ত ঘাটে। দশরথ গৌড় নামের এক কারিগর নদীর পানি আর গরুর দুধ দিয়ে এখানে চমচম বানানো শুরু করেন বলে জানা যায়। এখন গ্রামে আট–দশটি ঘরে তৈরি হয়। শহরে পাবেন পাঁচআনি বাজারে।">Porabari was a river port where steamers called. A sweet-maker named Dasharath Gaur is said to have begun here, with river water and cow's milk. Today eight to ten workshops in the village still make it. In town, go to Panch Ani Bazar.</p>
+    <blockquote data-bn="চমচম, টমটম ও শাড়ি, এই তিনে টাঙ্গাইলের বাড়ি">“Chomchom, tomtom and sari: these three are Tangail's home.” An old saying; a tomtom is a horse carriage.</blockquote>
+  </div>
+</section>
+
+<section id="garh" class="garh" data-haat>
+  <h2 data-bn="৭৫০টি চারা থেকে মধুপুরের আনারস">Madhupur's pineapples began with 750 saplings</h2>
+  <div class="field" id="field" role="img"></div>
+  <p class="fieldnote" data-bn="ওপরে ঠিক ৭৫০টি আনারস বোনা আছে।">There are exactly 750 pineapples woven above.</p>
+  <figure><img src="img/harvest.webp" alt="" loading="lazy" width="1400" height="934"><figcaption data-bn="আনারস তোলা, মধুপুর, আগস্ট ২০২৫">Picking pineapples, Madhupur, August 2025</figcaption></figure>
+  <div class="garhtext">
+    <p data-bn="১৯৪২ সালে ইদিলপুর গ্রামের গারো নারী মিজি দয়াময়ী সাংমা মেঘালয় থেকে ৭৫০টি চারা এনে লাগান। আজ মধুপুরে হাজার হাজার একরে আনারস। ২০২৪ সালে এটি জিআই পণ্য হয়েছে।">In 1942 Mizi Dayamoyee Sangma, a Garo woman of Idilpur village, brought 750 saplings from Meghalaya and planted them. Today pineapples cover thousands of acres here. In 2024 they became a registered GI product.</p>
+    <p data-bn="গারোরা নিজেদের বলেন মান্দি। এই লাল মাটির গড়ে শালবনের পাশে তাঁদের আর কোচদের বহুদিনের বাস।">The Garo call themselves Mandi. They and the Koch have long lived beside the sal forest on this red soil.</p>
+  </div>
+</section>
+
+<section id="mela" class="mela" data-haat>
+  <h2 data-bn="যে মেলায় জামাই মিষ্টি কেনে শাশুড়ির টাকায়">The fair where sons-in-law shop with their mother-in-law's money</h2>
+  <p class="when" data-bn="রসুলপুর, টাঙ্গাইল সদর। প্রতিবছর ১১, ১২ ও ১৩ বৈশাখ, মানে এপ্রিলের শেষ দিকে।">Rasulpur, Tangail Sadar. Every year on 11, 12 and 13 Boishakh, in late April.</p>
+  <ol class="round" id="round"></ol>
+  <p data-bn="আশপাশের অন্তত ত্রিশ গ্রামের মেয়েরা স্বামীকে নিয়ে বাবার বাড়ি আসেন। অনেকে ঈদে না এসে এই মেলার জন্য অপেক্ষা করেন। আয়োজকেরা বলেন, মেলার বয়স দুইশো বছরের বেশি।">Daughters from at least thirty villages around come home with their husbands. Many do not visit at Eid but wait for this. The organisers say the fair is more than two hundred years old.</p>
+</section>
+
+<section id="year" class="year" data-haat>
+  <h2 data-bn="বারো মাসের বারো নকশা">Twelve months, twelve patterns</h2>
+  <div id="months"></div>
+  <div class="monthopen">
+    <figure id="yearpic"></figure>
+    <div><div id="now" aria-live="polite"></div><button id="toloom" data-bn="এই নকশা তাঁতে তুলুন">Put this pattern on the loom</button></div>
+  </div>
+</section>
+
+<section id="places" class="places" data-haat>
+  <h2 data-bn="দশটি জায়গা, একটি টেনে দেখুন">Ten places. Pull one open</h2>
+  <ol id="pick"></ol>
+  <div class="land"><figure class="mapfig"><svg id="map" role="img" aria-label=""></svg><figcaption data-bn="বারোটি উপজেলা। জায়গার অবস্থান আনুমানিক।">The twelve upazilas. Positions are approximate.</figcaption></figure>
+    <p data-bn="পশ্চিমে যমুনা, পুবে লাল মাটির শালবন। মাঝখান দিয়ে গেছে ধলেশ্বরী, লৌহজং, বংশাই, ঝিনাই আর এলেংজানি। ৩,৪১৪ বর্গকিলোমিটারে ৪০ লাখের বেশি মানুষ থাকেন।">The Jamuna is on the west, red soil and sal forest on the east. Between them run the Dhaleshwari, Louhajang, Bangshi, Jhenai and Elengjani. More than four million people live on 3,414 square kilometres.</p></div>
+</section>
+
+<section id="trip" class="trip" data-haat>
+  <h2 data-bn="এক রাস্তায় প্রায় সবকিছু">Almost everything is on one road</h2>
+  <p data-bn="ঢাকার মহাখালী থেকে টাঙ্গাইলের বাস ছাড়ে। কমলাপুর থেকে ট্রেনও আছে। দূরত্ব প্রায় ১০০ কিমি। সময়সূচি আর ভাড়া যাওয়ার আগে দেখে নিন।">Buses leave from Mahakhali in Dhaka, trains from Kamalapur. It is about 100 km. Check times and fares before you go.</p>
+  <ol class="thread" id="thread"></ol>
+  <ul class="care" data-list="care"></ul>
+</section>
+
+<section id="people" class="people" data-haat>
+  <h2 data-bn="পাঁচটি জীবন, পাঁচটি সুতা">Five lives, five threads</h2>
+  <p data-bn="প্রতিটি সুতা একজন মানুষের জন্ম থেকে মৃত্যু পর্যন্ত লম্বা।">Each thread runs from a person's birth to their death.</p>
+  <div class="scale" id="scale" aria-hidden="true"></div>
+  <ul id="names"></ul>
+</section>
+
+<section id="history" class="history" data-haat>
+  <h2 data-bn="চারশো বছর, এক টানে">Four hundred years in one breath</h2>
+  <ol id="ledger"></ol>
+</section>
+</main>
+
+<footer>
+  <h2 data-bn="ব্লাউজ পিস">The blouse piece</h2>
+  <p data-bn="শাড়ির শেষে একটু বাড়তি কাপড় থাকে। এখানে তাই বাকি কথাগুলো।">A sari ends with a little extra cloth. So the rest goes here.</p>
+  <p data-bn="এটি একটি স্বাধীন পরিচিতিমূলক সাইট, সরকারি ওয়েবসাইট নয়। ভাড়া, সময়সূচি ও নিয়ম বদলাতে পারে।">An independent introduction to the district, not a government website. Fares, timetables and rules can change.</p>
+  <p><a href="../" target="_blank" rel="noopener" data-bn="সব জেলা দেখুন">See all districts</a> <a href="../contact/" target="_blank" rel="noopener" data-bn="ওয়েবসাইট বানাতে চান?">Need a website?</a></p>
+  <details><summary data-bn="ছবির কৃতিত্ব">Picture credits</summary>
+    <p data-bn="আলোকচিত্রগুলো উইকিমিডিয়া কমন্স থেকে, শুধু কাটা ও ছোট করা হয়েছে। বোনা নকশাগুলো এই পাতার জন্য আঁকা, পুরোনো কোনো শাড়ির নকল নয়।">The photographs come from Wikimedia Commons and were only cropped and made smaller. The woven patterns were drawn for this page and are not copies of any old sari.</p>
+    <ul id="credits"></ul></details>
+  <details><summary data-bn="তথ্যসূত্র">Sources</summary><ul id="sources"></ul></details>
+</footer>
+<script src="map.js"></script>
+<script src="content.js"></script>
+<script src="../kit/page.js"></script>
+<script src="motifs.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

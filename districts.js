@@ -12,7 +12,7 @@ const DISTRICTS=[
 {s:"narsingdi",n:["Narsingdi","নরসিংদী"],v:"dhaka"},
 {s:"munshiganj",n:["Munshiganj","মুন্সীগঞ্জ"],v:"dhaka"},
 {s:"manikganj",n:["Manikganj","মানিকগঞ্জ"],v:"dhaka"},
-{s:"tangail",n:["Tangail","টাঙ্গাইল"],v:"dhaka"},
+{s:"tangail",n:["Tangail","টাঙ্গাইল"],v:"dhaka",ready:1,pic:"tangail/img/yarn.webp",line:["Weave a sari border, then chomchom, pineapples and the Jamai Mela","শাড়ির পাড় বুনুন, তারপর চমচম, আনারস আর জামাই মেলা"]},
 {s:"kishoreganj",n:["Kishoreganj","কিশোরগঞ্জ"],v:"dhaka"},
 {s:"faridpur",n:["Faridpur","ফরিদপুর"],v:"dhaka"},
 {s:"gopalganj",n:["Gopalganj","গোপালগঞ্জ"],v:"dhaka"},

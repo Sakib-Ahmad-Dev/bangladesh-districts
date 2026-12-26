@@ -1,0 +1,247 @@
+/* Tangail: one handloom sari, twelve haat long. The four cloth colours come from the dyes people ask for by name (basanti, nilambari,
+   moyurkonthi, white with a red border); page.js sets them. Dark brown is the earth of the pit the loom stands in. */
+:root{--cloth:#f6c544;--ink:#2a0d2e;--paar:#a90f49;--on:#fff3cf;--earth:#2b1710;--straw:#f3e3c0;--edge:clamp(24px,6.2vw,112px);--in:clamp(14px,5vw,88px);--dock:60px}
+html{scroll-padding-bottom:var(--dock)}
+body{font:500 clamp(18px,1.15vw,22px)/1.65 "Anek Bangla",sans-serif;color:var(--ink);background:var(--cloth);padding-bottom:var(--dock)}
+h1,h2,h3{font-weight:800;font-stretch:125%;line-height:1.24}
+h2{font-size:clamp(1.8rem,4.6vw,4.1rem);max-width:17em}
+figcaption{font-size:15px;line-height:1.45;padding-top:10px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--on)}
+button{border:0;background:none;padding:0}
+
+/* cloth: fine weave over everything, the border down both sides */
+.sari{position:relative;padding-inline:var(--edge);background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(255,255,255,.09) 0 1px,transparent 1px 4px),var(--cloth)}
+.sari::before,.sari::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--edge);background:var(--border) 0 0/100% auto repeat-y,var(--paar);box-shadow:inset -3px 0 0 var(--paar),inset -5px 0 0 var(--on)}
+.sari::after{inset:0 0 0 auto;box-shadow:inset 3px 0 0 var(--paar),inset 5px 0 0 var(--on)}
+.sari>section{padding:clamp(52px,7vw,112px) var(--in)}
+
+/* 1 anchal */
+.sari>.anchal{padding:0;background:var(--paar);color:var(--on);min-height:calc(100svh - var(--dock));display:flex;flex-direction:column}
+.fringe{height:34px;background:repeating-linear-gradient(90deg,var(--paar) 0 5px,transparent 5px 9px,var(--on) 9px 11px,transparent 11px 14px) var(--cloth)}
+.weft{height:calc(var(--s)*2.4);flex:none;background-size:auto 100%;background-position:50% 0;border-block:3px solid var(--on);margin-block:7px}
+.plainband{flex:1;display:grid;grid-template-columns:1fr;align-content:center;gap:clamp(18px,3vw,40px);padding:clamp(26px,4vw,56px) var(--in)}
+.plainband h1{font-size:clamp(2.45rem,7.4vw,8.4rem);line-height:1.17;max-width:12em}
+.plainband p{font-size:clamp(1.08rem,1.55vw,1.5rem);line-height:1.6;max-width:41em}
+@media(prefers-reduced-motion:no-preference){.weft{animation:beat 1.1s steps(12) both}.weft:nth-of-type(3){animation-delay:.35s}.weft:nth-of-type(5){animation-delay:.7s}.weft:nth-of-type(6){animation-delay:1s}}
+@keyframes beat{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+
+/* 2 the loom in its pit */
+.sari>.pit{padding-block:clamp(44px,5vw,80px);background:var(--earth);color:var(--straw);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:34px clamp(28px,4vw,72px);align-items:start}
+.pit :focus-visible{outline-color:#fff;box-shadow:none}
+.pithead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:18px 48px;align-items:end}
+.card12{background:#e2c48c;color:var(--earth);padding:clamp(10px,1.6vw,22px)}
+#punch{display:grid;grid-template-columns:repeat(12,1fr);touch-action:manipulation;user-select:none}
+#punch button{aspect-ratio:1;display:grid;place-items:center}
+#punch button::before{content:"";width:74%;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1.5px #b08e54}
+#punch button:hover::before{box-shadow:inset 0 0 0 3px #7a5a2c}
+#punch button[aria-pressed=true]::before{background:var(--earth);box-shadow:inset 0 3px 0 #000}
+#punch :focus-visible{outline:3px solid var(--earth);outline-offset:-2px}
+.patterns{display:grid;grid-template-columns:repeat(13,1fr);gap:2px;margin-top:14px;border-top:2px dashed #a07f48;padding-top:12px}
+.patterns i{display:block;aspect-ratio:1;background-size:100% 100%}
+.patterns button:hover{background:#f0d9a8}
+#woven{width:100%;height:auto;aspect-ratio:1;display:block}
+.clothside{display:grid;gap:14px}
+.maku{display:flex;align-items:center;gap:22px;background:var(--straw);color:var(--earth);padding:12px 22px;font-size:1.35rem;font-weight:800;font-stretch:115%;overflow:hidden;text-align:left}
+.maku svg{width:170px;flex:none;fill:#8a4b1c;transition:transform .16s}
+.maku.left svg{transform:translateX(14px)}
+.maku .hollow{fill:var(--earth)}.maku .spool{stroke:#e9b11d;stroke-width:9;stroke-linecap:round}
+.maku:active{background:#fff}
+.count{min-height:1.7em;font-size:1.05rem}
+.tools{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:20px 44px;align-items:center;justify-content:space-between}
+.dyes{display:flex;flex-wrap:wrap;gap:8px 20px}
+.dyes button{display:flex;align-items:center;gap:10px;min-height:46px;border-bottom:4px solid transparent}
+.dyes i{width:38px;height:38px}
+.dyes [aria-pressed=true]{border-color:var(--straw)}
+.keep{display:flex;flex-wrap:wrap;gap:4px 26px}
+.keep button{min-height:46px;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
+#sound[aria-pressed=false]{text-decoration:line-through}
+#told{flex-basis:100%;min-height:1.6em;overflow-wrap:anywhere}
+
+/* 3 making: ribbons from the women's side and the men's side cross like weft */
+.sari>.making{padding-top:0}
+.yarnpic{margin-inline:calc(var(--in)*-1)}
+.yarnpic img{width:100%;height:min(74vh,46vw);object-fit:cover;object-position:50% 45%}
+.yarnpic figcaption{padding-inline:var(--in)}
+.making h2{margin:clamp(40px,6vw,90px) 0 34px}
+.ribbons{list-style:none;margin-inline:calc(var(--in)*-1);display:grid;gap:6px;counter-reset:r}
+.ribbons li{padding:12px var(--in);width:78%;position:relative}
+.ribbons p{font-weight:800;font-stretch:125%;line-height:1.24;font-size:clamp(1.12rem,2.3vw,2rem)}
+.ribbons .she{background:var(--paar);color:var(--on);justify-self:start}
+.ribbons .he{background:var(--ink);color:var(--cloth);justify-self:end;text-align:right}
+.days{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px clamp(28px,6vw,110px);margin-top:clamp(48px,7vw,110px);align-items:center}
+.days figure{grid-row:1/3}.days img{width:100%;height:auto}
+.days p{font-size:clamp(1.25rem,2.3vw,2.1rem);font-weight:600;line-height:1.5;max-width:20em;align-self:end}
+.days p+p{align-self:start}
+
+/* 4 the road of the Basaks */
+.basak{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:34px 28px}
+.basak h2,.basak>.way{grid-column:1/-1}
+.way{font-size:clamp(1.5rem,4.1vw,3.9rem);font-weight:400;font-stretch:112%;line-height:1.45;border-block:3px solid currentColor;padding-block:18px}
+.way span:not(:last-child)::after{content:"\2192";padding-inline:.35em .15em;color:var(--paar)}
+.way span:last-child{font-weight:800}
+.basak>p{grid-column:1/6}
+.basak .paarpic{grid-column:6/-1;grid-row:3/6;margin-right:calc(var(--in)*-1)}
+.paarpic img{width:100%;height:auto}
+
+/* 5 chomchom */
+.sari>.chomchom{padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#7a1a12;color:#fff1d6}
+.chomchom img{width:100%;height:100%;min-height:340px;object-fit:cover;position:absolute;inset:0}
+.chomchom figure{position:relative;min-height:380px}
+.chomchom figcaption{position:absolute;left:0;bottom:0;background:#7a1a12;padding:8px 16px}
+.chomchom>div{padding:clamp(48px,7vw,110px) var(--in);display:grid;gap:24px;align-content:center}
+.chomchom h2{font-size:clamp(1.8rem,3.6vw,3.3rem)}
+.weigh{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;max-width:520px}
+.weigh svg{width:100%;fill:none;stroke:#fff1d6;stroke-width:2.5}
+.weigh .left{fill:#e9a24a}
+blockquote{margin:0;font-size:clamp(1.25rem,1.9vw,1.75rem);font-weight:700;line-height:1.45}
+
+/* 6 the 750 */
+.garh{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px 28px}
+.garh h2,.field,.fieldnote{grid-column:1/-1}
+.field canvas{width:100%;height:auto;display:block}
+.garh figure{grid-column:1/8;margin-left:calc(var(--in)*-1)}
+.garh figure img{width:100%;height:auto}.garh figcaption{padding-left:var(--in)}
+.garhtext{grid-column:8/-1;display:grid;gap:20px;align-content:center;font-size:1.12rem}
+
+/* 7 the round of the fair */
+.mela{text-align:center;display:grid;justify-items:center;gap:26px}
+.mela>p{max-width:38em}.mela .when{font-weight:700;font-size:1.2rem}
+.round{list-style:none;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,84px) 0;width:min(100%,980px);margin-block:20px}
+.round::before{content:"";position:absolute;left:25%;right:25%;top:clamp(42px,6vw,76px);bottom:clamp(130px,13vw,190px);border:7px solid var(--paar);border-radius:40px}
+.round li{position:relative;display:grid;justify-items:center;gap:12px;align-content:start}
+.round li:nth-child(3){order:4}.round li:nth-child(4){order:3}
+.round i{width:clamp(84px,12vw,152px);aspect-ratio:1;background-size:100% 100%}
+.round p{background:var(--cloth);font-size:clamp(1.05rem,1.9vw,1.55rem);font-weight:700;line-height:1.4;max-width:13em;padding:4px 10px}
+
+/* 8 twelve woven strips */
+.year{display:grid;gap:30px}
+#months{display:grid;grid-template-columns:repeat(12,1fr);margin-inline:calc(var(--in)*-1)}
+#months button{height:clamp(210px,30vw,440px);background-size:100% auto;background-position:50% 0;display:flex;align-items:flex-end;transition:transform .25s}
+#months span{width:100%;background:var(--ink);color:var(--cloth);font-size:clamp(12px,1.12vw,17px);font-stretch:85%;font-weight:600;line-height:1.3;padding:9px 1px;text-align:center}
+#months [aria-pressed=true]{transform:translateY(18px)}
+#months [aria-pressed=true] span{background:var(--paar);color:var(--on)}
+#months button:focus-visible{z-index:2;outline-offset:-4px}
+.monthopen{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:14px}
+#yearpic{position:relative}
+#yearpic::before{content:"";display:block;aspect-ratio:3/2}
+#yearpic img{position:absolute;inset:0 0 auto;width:100%;aspect-ratio:3/2;object-fit:cover;opacity:0}
+#yearpic img.on{opacity:1}
+#yearpic figcaption{min-height:3.7em}
+#now h3{font-size:clamp(1.5rem,2.7vw,2.5rem);margin-bottom:12px}
+#now p{font-size:1.15rem}
+#toloom{margin-top:22px;background:var(--ink);color:var(--cloth);min-height:50px;padding:10px 22px;font-weight:700}
+
+/* 9 hanging cloths */
+#pick{list-style:none;display:flex;margin:36px calc(var(--in)*-1) 0;min-height:640px}
+#pick li{flex:1 1 0;display:flex}
+#pick button{position:relative;width:100%;overflow:hidden;background:var(--ink);color:#fff}
+#pick button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#pick button span{position:absolute;left:0;right:0;bottom:0;padding:18px 0;display:flex;justify-content:flex-start;align-items:center;writing-mode:vertical-rl;transform:rotate(180deg);height:100%;font-weight:700;font-size:1.12rem;background:linear-gradient(0deg,transparent 12%,rgba(20,6,20,.74) 58%)}
+#pick li button{border-right:2px solid var(--cloth)}
+#pick [aria-pressed=true]{background:var(--paar)}#pick [aria-pressed=true] img{opacity:0}#pick [aria-pressed=true] span{background:none;color:var(--on)}
+#pick button:focus-visible{z-index:2;outline-offset:-5px;outline-color:#fff}
+#card{flex:0 0 clamp(380px,40vw,620px)!important;flex-direction:column;background:var(--paar);color:var(--on)}
+#card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+#card h3{font-size:clamp(1.5rem,2.3vw,2.2rem);padding:20px 24px 6px}
+#card p,#card dl{padding:0 24px 12px}#card .aside{font-size:15px}
+#card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;padding-bottom:24px}
+#card dt{font-weight:800}
+.land{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,90px);align-items:center;margin-top:clamp(48px,7vw,100px)}
+.land p{font-size:clamp(1.2rem,2vw,1.85rem);line-height:1.6}
+#map{width:100%;height:auto;max-height:860px;overflow:visible}
+#map path{fill:var(--on);fill-opacity:.72;stroke:var(--ink);stroke-width:1.5}
+#map .lbl{font-size:17px;font-weight:600;text-anchor:middle;fill:var(--ink);pointer-events:none}
+.pin{cursor:pointer}.pin circle{fill:var(--paar);stroke:var(--on);stroke-width:2.5}
+.pin.on circle{fill:var(--ink);stroke:var(--on);stroke-width:4;r:13px}
+
+/* 10 the highway as a thread */
+.trip>p{max-width:40em;margin-top:18px;font-size:1.15rem}
+.thread{list-style:none;display:grid;grid-template-columns:repeat(8,1fr);margin:56px calc(var(--in)*-1) 0;position:relative}
+.thread::before{content:"";position:absolute;left:0;right:0;top:12px;height:8px;background:var(--paar)}
+.thread li{padding:42px 10px 0 18px;position:relative}
+.thread li::before{content:"";position:absolute;left:18px;top:0;box-sizing:border-box;width:32px;height:32px;border-radius:50%;background:var(--cloth);border:8px solid var(--paar)}
+.thread h3{font-size:clamp(1.02rem,1.6vw,1.5rem);font-stretch:105%}
+.thread p{font-size:16px;line-height:1.45}
+.care{list-style:none;columns:2;column-gap:64px;margin-top:64px}
+.care li{break-inside:avoid;padding-bottom:22px}
+.care h3{font-size:1.3rem}
+
+/* 11 five threads */
+.people>p{margin-top:14px;font-size:1.15rem}
+.scale{position:relative;height:34px;margin-top:40px;border-bottom:3px solid var(--ink)}
+.scale b{position:absolute;transform:translateX(-50%);font-size:15px;font-weight:600}
+#names{list-style:none;display:grid;gap:44px;padding-top:30px}
+#names li{padding-left:min(var(--a),42%)}
+#names i{display:block;height:20px;margin-left:calc(var(--a) - min(var(--a),42%));width:var(--w);background:repeating-linear-gradient(115deg,var(--paar) 0 9px,color-mix(in srgb,var(--paar),#000 28%) 9px 13px);border-radius:10px;margin-bottom:12px}
+#names li{position:relative}
+#names li>i{position:relative;left:0}
+#names h3{font-size:clamp(1.4rem,2.5vw,2.3rem)}
+#names p{max-width:36em}.span{font-weight:700}
+
+/* 12 history in one breath */
+.sari>.history{background:var(--paar);color:var(--on)}
+#ledger{list-style:none;margin-top:32px;font-size:clamp(1.15rem,2vw,1.8rem);line-height:1.75;max-width:46em}
+#ledger li,#ledger p,#ledger h3{display:inline}
+#ledger h3{font-size:clamp(2.1rem,5vw,4.6rem);line-height:1.1;padding-right:.1em}
+
+/* blouse piece */
+body>footer{background:var(--earth);color:var(--straw);padding:clamp(48px,7vw,100px) calc(var(--edge) + var(--in));display:grid;gap:18px}
+footer h2{font-size:clamp(1.8rem,3.6vw,3rem)}
+footer a{display:inline-block;padding:8px 18px 8px 0}
+#credits a,#sources a{padding:0}
+summary{min-height:44px;font-weight:700;padding-top:8px}
+details p{padding-bottom:14px;max-width:46em}
+
+/* the strip under the thumb */
+.bar{position:fixed;inset:auto 0 0;z-index:50;height:var(--dock);background:var(--ink);color:var(--cloth);display:flex;align-items:center;gap:20px;padding:0 20px}
+.bar .name{font-weight:800;font-stretch:120%;font-size:1.3rem;text-decoration:none}
+.length{flex:1;position:relative;display:flex;height:36px;background:var(--paar)}
+.length a{flex:1;background-size:auto 28px;background-position:50% 50%;border-left:2px solid var(--ink);opacity:.62}
+.length a[aria-current],.length a:hover{opacity:1}
+.rider{position:absolute;left:clamp(26px,var(--go,0)*100%,100% - 26px);top:-13px;width:52px;margin-left:-26px;pointer-events:none;fill:var(--cloth);stroke:var(--ink);stroke-width:1.5}
+.rider .hollow{fill:var(--ink)}
+.burger,.lang{min-height:44px;font-weight:700;white-space:nowrap}
+.bar :focus-visible{outline-color:var(--cloth);box-shadow:none}
+.menu{position:fixed;inset:0 0 var(--dock);z-index:-1;overflow:auto;background:var(--ink);padding:clamp(20px,4vw,56px) clamp(20px,6vw,100px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,auto);grid-auto-flow:column;gap:4px 48px;align-content:center;counter-reset:m;transition:opacity .15s}
+.menu a{font-size:clamp(1.25rem,3.4vw,2.7rem);font-weight:800;font-stretch:118%;text-decoration:none;line-height:1.3;padding:8px 0;border-bottom:2px solid color-mix(in srgb,var(--cloth),transparent 70%)}
+.menu a:hover{color:var(--on)}
+
+@media(max-width:900px){
+ :root{--dock:86px}
+ .bar{flex-wrap:wrap;gap:0 18px;padding:0 14px;align-content:flex-start}
+ .length{order:-1;flex:0 0 calc(100% + 28px);margin-inline:-14px;height:34px}
+ .length a{background-size:auto 24px}
+ .rider{top:-9px;width:42px;margin-left:-21px}
+ .bar .name{margin-right:auto;line-height:52px}.burger,.lang{min-height:52px}
+ .sari>.pit,.pithead,.days,.monthopen,.land,.sari>.chomchom{grid-template-columns:minmax(0,1fr)}
+ .maku svg{width:112px}.maku{gap:14px;padding:12px 14px}
+ .yarnpic img{height:62vw}
+ .ribbons li{width:90%}
+ .days figure{grid-row:auto}
+ .basak>p,.basak .paarpic,.garh figure,.garhtext{grid-column:1/-1;grid-row:auto}
+ .basak .paarpic{margin-inline:calc(var(--in)*-1)}.paarpic figcaption{padding-inline:var(--in)}
+ .garh figure{margin-inline:calc(var(--in)*-1)}
+ .chomchom figure{min-height:78vw}
+ #months{grid-template-columns:repeat(6,1fr);row-gap:6px}
+ #months button{height:132px}
+ #months span{font-size:13px;font-stretch:78%;padding:6px 0}
+ #months [aria-pressed=true]{transform:none;outline:4px solid var(--ink);outline-offset:-4px}
+ #pick{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-flow:dense;min-height:0}
+ #pick li:not(#card){height:176px}
+ #pick button span{font-size:15px;padding:10px 0}
+ #card{grid-column:1/-1}
+ #card h3,#card p,#card dl{padding-inline:18px}
+ .thread{grid-template-columns:1fr;margin-inline:0;gap:22px}
+ .thread::before{left:12px;right:auto;top:6px;bottom:0;width:8px;height:auto}
+ .thread li{padding:0 0 0 50px}.thread li::before{left:0;top:2px}
+ .care{columns:1;margin-top:44px}
+ #names li{padding-left:0}#names i{margin-left:var(--a)}
+}
+@media(max-width:560px){
+ .menu{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row;gap:0}
+ .menu a{font-size:1.22rem;padding:7px 0}
+ .patterns{grid-template-columns:repeat(7,1fr)}
+ .weft{height:calc(var(--s)*1.7)}
+ .fringe{height:24px}
+ .plainband h1{font-size:12vw}
+}

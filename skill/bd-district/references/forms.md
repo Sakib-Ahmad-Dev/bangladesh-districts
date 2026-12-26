@@ -17,7 +17,7 @@ If the form would also fit the neighbouring district, it is not found yet. If it
 
 Sparks, not a menu. Do not take one unless the district truly owns it, and cross it out here once used:
 
-- a woven length read from one end to the other, each motif a chapter (jamdani, tangail sari, shatranji)
+- a woven length read from one end to the other, each motif a chapter (used: Tangail's sari)
 - a dig: scroll down through layers, newest on top (Mahasthan, Wari-Bateshwar)
 - a railway or steamer line, the stations as chapters, with a line map as the navigation
 - a market stall or menu, everything laid out with its season and its name (mango, doi, chomchom, hilsa)

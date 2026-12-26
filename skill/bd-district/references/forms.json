@@ -83,5 +83,19 @@
   "history": "ledger: big years in two columns",
   "trip": "split: ways in on white, care on orange",
   "motion": "stacked-sheets: each plate slides over the last"
+ },
+ "tangail": {
+  "form": "sari-length: one Tangail sari read from anchal to end, twelve haat long",
+  "opening": "woven-end: the fringed anchal weaves itself in, one plain band carries the sentence",
+  "ground": "cloth: marigold with a magenta border, and the visitor can dye it",
+  "type": "Anek Bangla at its widest and heaviest: display and reading in one family",
+  "nav": "bottom-strip: the whole sari laid sideways under the thumb, a shuttle shows where you are",
+  "signature": "loom: punch a jacquard card, throw the shuttle, the pattern becomes the border of the page",
+  "places": "hanging-cloths: ten strips of photo side by side, the chosen one parts them",
+  "months": "cloth-strip: twelve strips each woven with its month's motif",
+  "people": "life-threads: threads at true birth and death dates on one scale",
+  "history": "running-text: one paragraph with the years set large in it",
+  "trip": "road-line: the Dhaka highway as a thread with its stops in order",
+  "motion": "border: what you weave runs down both sides of the page"
  }
 }
