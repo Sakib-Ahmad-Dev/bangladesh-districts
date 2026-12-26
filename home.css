@@ -82,16 +82,41 @@ label{display:block;font-weight:700;font-size:16px;margin-bottom:6px}
 .pick button:hover{background:var(--land)}.pick button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 #mpick{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}#mpick button{border:0;border-bottom:6px solid #3f6a5b;border-radius:0;padding:4px 0;color:var(--petal)}
 #mpick button:hover{background:#17503f}#mpick button[aria-pressed=true]{background:var(--petal);border-color:var(--red);color:var(--leaf)}
-/* places by kind: large photographs, each with its name, district and one sentence under it */
-.kind{margin-top:clamp(48px,6vw,96px);padding-top:28px;border-top:8px solid var(--leaf)}
-.kind h3{font-size:clamp(40px,5vw,80px);line-height:1.2;color:var(--red)}.what{font-size:clamp(20px,1.8vw,26px);font-weight:600}
-.kind ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;margin-top:28px}
-.kind li a{display:block;text-decoration:none}.kind img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--land)}
-.kind h4{font-size:clamp(32px,3vw,48px);font-weight:900;font-stretch:62.5%;line-height:1.25;margin:14px 0 0}.kind li a:hover h4{color:var(--red);text-decoration:underline}
-.kind li small{display:block;font-size:18px;font-weight:700;color:var(--red)}.kind li p{font-size:18px;margin-top:6px}
-.more-places{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:30px}.more-places b{width:100%;font-size:19px}
-.more-places a{background:var(--petal);padding:8px 18px;font-size:22px;font-weight:800;font-stretch:75%;text-decoration:none}.more-places small{font-size:15px;font-weight:600;margin-left:6px}
-.more-places a:hover{background:var(--leaf);color:#fff}
+/* places by kind: large photographs with name, district and one sentence; each kind is dressed as its own subject */
+.kinds{padding-bottom:0}.kinds>h2{margin-bottom:.8em}
+.kind{position:relative;margin:0 calc(var(--pad)*-1);padding:clamp(70px,7vw,110px) var(--pad)}
+.kind h3{font-size:clamp(40px,5vw,80px);line-height:1.2}.what{font-size:clamp(20px,1.8vw,26px);font-weight:600}
+.kind ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;margin-top:36px;align-items:start}
+.kind li a{display:block;text-decoration:none}.kind img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .3s}
+.kind li a:hover img{transform:translateY(-8px)}.kind li a:hover h4{text-decoration:underline}
+.kind h4{font-size:clamp(32px,3vw,48px);font-weight:900;font-stretch:62.5%;line-height:1.25;margin:14px 0 0}
+.kind li small{display:block;font-size:18px;font-weight:700}.kind li p{font-size:18px;margin-top:6px}
+.more-places{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:36px}.more-places b{width:100%;font-size:19px}
+.more-places a{padding:8px 18px;font-size:22px;font-weight:800;font-stretch:75%;text-decoration:none}.more-places small{font-size:15px;font-weight:600;margin-left:6px}
+.more-places a:hover{text-decoration:underline;text-underline-offset:.25em}
+/* water: river blue, waves above, photographs that end in a wave and ride at different heights */
+.k0{background:#0b4a68;color:#fff}.k0 li small{color:#8fdcf0}
+.k0::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:26px;background:#0b4a68;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20V10Q15 0 30 10T60 10T90 10T120 10V20Z'/%3E%3C/svg%3E") 0 0/160px 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20V10Q15 0 30 10T60 10T90 10T120 10V20Z'/%3E%3C/svg%3E") 0 0/160px 100% repeat-x}
+.k0 img{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V93Q87.5 101 75 93T50 93T25 93T0 93Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V93Q87.5 101 75 93T50 93T25 93T0 93Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.k0 .more-places a{background:#ffffff1f;border-radius:40px}
+/* hills and forest: deep green, a ridge across the top, photographs cut as mountains */
+.k1{background:#163f22;color:#fff;margin-top:0}.k1 li small{color:#b9e27a}
+.k1::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:clamp(40px,8vw,120px);background:#163f22;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20V13L12 5L22 11L37 1L52 12L64 6L77 14L88 4L100 11V20Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20V13L12 5L22 11L37 1L52 12L64 6L77 14L88 4L100 11V20Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.k1 img{aspect-ratio:1;clip-path:polygon(0 24%,18% 11%,31% 17%,52% 0,70% 14%,83% 8%,100% 21%,100% 100%,0 100%)}
+.k1 li:nth-child(2) img{clip-path:polygon(0 17%,24% 2%,43% 15%,62% 7%,78% 20%,100% 5%,100% 100%,0 100%)}
+.k1 li:nth-child(3) img{clip-path:polygon(0 9%,16% 19%,38% 3%,55% 16%,72% 0,86% 13%,100% 11%,100% 100%,0 100%)}
+.k1 .more-places a{background:#b9e27a;color:#163f22}
+/* old buildings: brick dust and terracotta, photographs seen through pointed arches */
+.k2{background:#f4e4c8;color:#3d1c10;text-align:center}.k2 h3,.k2 li small{color:#9c3b1f}
+.k2::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;background:conic-gradient(from 90deg at 3px 3px,#0000 90deg,#9c3b1f 0) -3px -3px/30px 15px}
+.k2 img{aspect-ratio:5/6;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V52C0 30 14 20 30 14C40 10 47 6 50 0C53 6 60 10 70 14C86 20 100 30 100 52V120Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V52C0 30 14 20 30 14C40 10 47 6 50 0C53 6 60 10 70 14C86 20 100 30 100 52V120Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.k2 .more-places{justify-content:center}.k2 .more-places a{border:2px solid #9c3b1f;border-radius:30px 30px 0 0}
+/* villages and haats: red earth, each place a market stall under a striped awning */
+.k3{background:#a82a1c;color:#fff}
+.k3 li a{position:relative;background:#fff8ec;color:#2b130c;padding:0 16px 22px;height:100%}.k3 ul{align-items:stretch}
+.k3 li a::before{content:"";display:block;height:46px;margin:0 -24px 14px;background:repeating-linear-gradient(90deg,#f2b705 0 30px,#0b3a2c 30px 60px);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V10A10 10 0 0 1 0 10Z'/%3E%3C/svg%3E") 0 100%/30px 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V10A10 10 0 0 1 0 10Z'/%3E%3C/svg%3E") 0 100%/30px 100% repeat-x}
+.k3 li small{color:#a82a1c}.k3 .more-places a{background:#f2b705;color:#2b130c}
+@media(min-width:821px){.k0 li:nth-child(2){margin-top:44px}.k2 li:nth-child(2){margin-top:-30px}}
 
 /* photographs with the words on them; the first one of a month or a kind is large */
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(250px,24vw,380px);grid-auto-flow:dense;gap:14px}
@@ -156,7 +181,7 @@ footer{position:relative;background:#fff;padding:44px var(--pad)}footer p{max-wi
  [lang=en] .pieces h3{font-size:min(6.3vw,30px)}[lang=en] #divs button{font-size:min(3.7vw,16px);padding:2px 0}
  .div{grid-template-columns:minmax(0,1fr)}
  .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 10px;scroll-padding:0 var(--pad)}.cards li{flex:none;width:min(78vw,340px);height:390px;scroll-snap-align:start}.cards li:only-child{width:100%}.cards li:first-child h3{font-size:34px}.cards li:first-child p{font-size:16px}
- .kind ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;margin-top:20px}.kind li:first-child{grid-column:1/-1}.kind h4{font-size:28px;margin-top:8px}.kind li small{font-size:15px}.kind li p{display:none}.kind li:first-child p{display:block;font-size:17px}.more-places a{font-size:19px;padding:8px 12px}
+ .k3 li a{padding:0 10px 14px}.k3 li a::before{height:30px;margin:0 -14px 10px}.kind ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;margin-top:20px}.kind li:first-child{grid-column:1/-1}.kind h4{font-size:28px;margin-top:8px}.kind li small{font-size:15px}.kind li p{display:none}.kind li:first-child p{display:block;font-size:17px}.more-places a{font-size:19px;padding:8px 12px}
  #mpick{grid-template-columns:repeat(4,minmax(0,1fr))}#mpick button{font-size:17px}
  .know ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tips ul{grid-template-columns:minmax(0,1fr);gap:10px}.know li,.tips li{padding:18px 16px 22px}.know li::before,.tips li::before{width:38px;height:38px;margin-bottom:12px}.know h3,.tips h3{font-size:27px}.know li p{font-size:15.5px}
 }

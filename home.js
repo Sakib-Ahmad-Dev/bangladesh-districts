@@ -140,7 +140,7 @@ function tour(){
   chips($('#mpick'),MONTHS.map(m=>m[L]),month);
   $('#mlist').innerHTML=SEASONS.filter(([,m])=>m.includes(month+1)).map(([k])=>placeCard(k)).join('');
   $$('.cards').forEach(e=>e.scrollLeft=0);
-  $('#kinds').innerHTML=KINDS.map((k,i)=>{const all=k[2].split(' ');return`<div class="kind"><h3>${k[1-L]}</h3><p class="what">${ABOUT[i][1-L]}</p><ul>${all.slice(0,3).map(spotBig).join('')}</ul><div class="more-places"><b>${t('আরও দেখতে পারেন','You can also see')}</b>${all.slice(3).map(spotName).join('')}</div></div>`}).join('')}
+  $('#kinds').innerHTML=KINDS.map((k,i)=>{const all=k[2].split(' ');return`<div class="kind k${i}"><h3>${k[1-L]}</h3><p class="what">${ABOUT[i][1-L]}</p><ul>${all.slice(0,3).map(spotBig).join('')}</ul><div class="more-places"><b>${t('আরও দেখতে পারেন','You can also see')}</b>${all.slice(3).map(spotName).join('')}</div></div>`}).join('')}
 $('#mpick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;month=+b.dataset.i;tour();$(`#mpick [data-i="${month}"]`).focus({preventScroll:true})});
 
 function speak(){
