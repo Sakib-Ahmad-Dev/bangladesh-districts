@@ -117,12 +117,14 @@ async function keep(){const s=pick,c=document.createElement('canvas'),g=c.getCon
 
 /* travel: what happens in each month, and places by what you like to see; the words come from the district pages (tour.js) */
 const MONTHS=[['January','জানুয়ারি'],['February','ফেব্রুয়ারি'],['March','মার্চ'],['April','এপ্রিল'],['May','মে'],['June','জুন'],['July','জুলাই'],['August','আগস্ট'],['September','সেপ্টেম্বর'],['October','অক্টোবর'],['November','নভেম্বর'],['December','ডিসেম্বর']];
-const KINDS=[['হাওর, বিল ও নদী','Haors, beels and rivers','sunamganj/houseboat sylhet/aerial natore/halti sunamganj/niladri sylhet/lalagreen tangail/basulia kurigram/chilmari'],
-  ['পাহাড় আর বন','Hills and forests','bandarban/nilachal satkhira/kalagachia sylhet/jaflong tangail/road sunamganj/jadukata sylhet/sada'],
-  ['ঐতিহাসিক জায়গা','Old buildings','chapainawabganj/sonamasjid natore/raj tangail/atia chapainawabganj/darasbari natore/uttara tangail/mohera satkhira/sonabaria kurigram/munshibari'],
-  ['গ্রাম ও হাটবাজার','Markets and villages','chapainawabganj/tikoil chapainawabganj/m06 kurigram/boats natore/aloe tangail/path']];
+const KINDS=[['সাগর, সৈকত ও দ্বীপ','Sea, beaches and islands','coxs-bazar/laboni coxs-bazar/stmartin coxs-bazar/inani coxs-bazar/kutubdia','k4'],
+  ['হাওর, বিল ও নদী','Haors, beels and rivers','sunamganj/houseboat sylhet/aerial natore/halti sunamganj/niladri sylhet/lalagreen tangail/basulia kurigram/chilmari','k0'],
+  ['পাহাড় আর বন','Hills and forests','bandarban/nilachal satkhira/kalagachia sylhet/jaflong tangail/road sunamganj/jadukata sylhet/sada coxs-bazar/himchari coxs-bazar/dulahazra','k1'],
+  ['ঐতিহাসিক জায়গা','Old buildings','chapainawabganj/sonamasjid natore/raj tangail/atia chapainawabganj/darasbari natore/uttara tangail/mohera satkhira/sonabaria kurigram/munshibari coxs-bazar/ramu coxs-bazar/adinath','k2'],
+  ['গ্রাম ও হাটবাজার','Markets and villages','chapainawabganj/tikoil chapainawabganj/m06 kurigram/boats natore/aloe tangail/path coxs-bazar/nazirartek','k3']];
 // the months each place is worth the trip, read from the "when to go" line on its district page
-const SEASONS=[['sunamganj/houseboat',[6,7,8,9,10,12,1,2]],['sylhet/aerial',[7,8,9,10]],['sylhet/sada',[6,7,8,9,10]],['sylhet/bichna',[7,8,9,10]],['natore/halti',[7,8,9]],['natore/jal',[7,8,9,10]],['tangail/basulia',[7,8,9,12]],['sunamganj/niladri',[6,7,8,9]],['sylhet/jaflong',[6,7,8,9,11,12,1,2]],
+const SEASONS=[['coxs-bazar/laboni',[11,12,1,2]],['coxs-bazar/stmartin',[11,12,1,2,3]],['coxs-bazar/inani',[11,12,1,2]],['coxs-bazar/kutubdia',[11,12,1,2,3]],['coxs-bazar/nazirartek',[11,12,1,2,3,4]],['coxs-bazar/adinath',[2,3]],['coxs-bazar/ramu',[10]],
+  ['sunamganj/houseboat',[6,7,8,9,10,12,1,2]],['sylhet/aerial',[7,8,9,10]],['sylhet/sada',[6,7,8,9,10]],['sylhet/bichna',[7,8,9,10]],['natore/halti',[7,8,9]],['natore/jal',[7,8,9,10]],['tangail/basulia',[7,8,9,12]],['sunamganj/niladri',[6,7,8,9]],['sylhet/jaflong',[6,7,8,9,11,12,1,2]],
   ['sylhet/dibir',[11,12,1]],['sylhet/lalagreen',[11,12,1,2,3]],['sunamganj/jadukata',[10,11,12,1,2,3]],['sunamganj/shimul-red',[2,3]],['tangail/road',[11,12,1,2,3]],['satkhira/kalagachia',[11,12,1,2]],['bandarban/sangu',[11,12,1,2]],['kurigram/chilmari',[12,1,2]],['natore/uttara',[12,1,2]],['tangail/mohera',[12,1,2]],['tangail/hemnagar',[12,1,2]],
   ['bandarban/punyah',[4]],['chapainawabganj/tikoil',[4,10]],['chapainawabganj/m06',[5,6,7]]];
 const spot=k=>{const[s,img]=k.split('/'),p=TOUR.find(d=>d.s===s)?.places.find(p=>p.img===img);
@@ -132,7 +134,7 @@ const placeCard=k=>{const o=spot(k);return o?card(o.s,o.href,o.pic,by[o.s].n[L],
 const first=s=>s.split(/(?<=[।.]) /)[0];
 const spotBig=k=>{const o=spot(k);return o?`<li><a href="${o.href}" target="_blank" rel="noopener"><img src="${o.pic}" alt="" loading="lazy"><h4>${o.p.n[L]}</h4><small>${t(`${by[o.s].n[L]} জেলা`,`${by[o.s].n[L]} district`)}</small><p>${first(o.p.t[L])}</p></a></li>`:''};
 const spotName=k=>{const o=spot(k);return o?`<a href="${o.href}" target="_blank" rel="noopener">${o.p.n[L]} <small>${by[o.s].n[L]}</small></a>`:''};
-const ABOUT=[['নৌকায় ঘোরা আর খোলা পানি দেখার জায়গা।','Open water, and places to go by boat.'],['পাহাড়, ঝরনা আর সবুজ বনের জায়গা।','Hills, waterfalls and green forest.'],['পুরোনো মসজিদ, রাজবাড়ি আর জমিদারবাড়ি।','Old mosques, palaces and zamindar houses.'],['আলপনার গ্রাম, আমের বাজার আর গ্রামের হাট।','Painted villages, mango markets and village haats.']];
+const ABOUT=[['লম্বা সমুদ্রসৈকত, প্রবাল দ্বীপ আর বাতিঘর।','A long sea beach, a coral island and a lighthouse.'],['নৌকায় ঘোরা আর খোলা পানি দেখার জায়গা।','Open water, and places to go by boat.'],['পাহাড়, ঝরনা আর সবুজ বনের জায়গা।','Hills, waterfalls and green forest.'],['পুরোনো মসজিদ, রাজবাড়ি আর জমিদারবাড়ি।','Old mosques, palaces and zamindar houses.'],['আলপনার গ্রাম, আমের বাজার আর গ্রামের হাট।','Painted villages, mango markets and village haats.']];
 let month=new Date().getMonth();
 const card=(d,href,img,where,head,text)=>`<li><a href="${href}" target="_blank" rel="noopener"><img src="${img}" alt="" loading="lazy"><svg viewBox="${box(at[d])}" aria-hidden="true"><path d="${at[d].d}"/></svg><div><small>${where}</small><h3>${head}</h3><p>${text}</p></div></a></li>`;
 const chips=(e,names,on)=>e.innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===on}">${n}</button>`).join('');
@@ -140,7 +142,7 @@ function tour(){
   chips($('#mpick'),MONTHS.map(m=>m[L]),month);
   $('#mlist').innerHTML=SEASONS.filter(([,m])=>m.includes(month+1)).map(([k])=>placeCard(k)).join('');
   $$('.cards').forEach(e=>e.scrollLeft=0);
-  $('#kinds').innerHTML=KINDS.map((k,i)=>{const all=k[2].split(' ');return`<div class="kind k${i}"><h3>${k[1-L]}</h3><p class="what">${ABOUT[i][1-L]}</p><ul>${all.slice(0,3).map(spotBig).join('')}</ul><div class="more-places"><b>${t('আরও দেখতে পারেন','You can also see')}</b>${all.slice(3).map(spotName).join('')}</div></div>`}).join('')}
+  $('#kinds').innerHTML=KINDS.map((k,i)=>{const all=k[2].split(' ');return`<div class="kind ${k[3]}"><h3>${k[1-L]}</h3><p class="what">${ABOUT[i][1-L]}</p><ul>${all.slice(0,3).map(spotBig).join('')}</ul><div class="more-places"><b>${t('আরও দেখতে পারেন','You can also see')}</b>${all.slice(3).map(spotName).join('')}</div></div>`}).join('')}
 $('#mpick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;month=+b.dataset.i;tour();$(`#mpick [data-i="${month}"]`).focus({preventScroll:true})});
 
 function speak(){

@@ -62,7 +62,7 @@ It fails a page that uses an old form or opening, shares more than two parts wit
 
 - Bangla first and English one tap away; the same stored choice on every page.
 - The district's name and the contents always within reach.
-- The signature before the famous sights; ten seconds in, a visitor knows what this place is about.
+- What the district is famous for comes first; ten seconds in, a visitor knows what this place is about.
 - Places on a real map, with when and how to go. Twelve months, each with its own words and picture. People, history, getting there, care, credits, sources. A visitor must be able to find each one.
 - Readable at a glance on a phone, usable with a thumb and with a keyboard, calm when the visitor has asked for less motion.
 - Plain true sentences. The form is allowed to be playful; the facts are not.

@@ -20,7 +20,7 @@ const DISTRICTS=[
 {s:"rajbari",n:["Rajbari","রাজবাড়ী"],v:"dhaka"},
 {s:"shariatpur",n:["Shariatpur","শরীয়তপুর"],v:"dhaka"},
 {s:"chattogram",n:["Chattogram","চট্টগ্রাম"],v:"chattogram",g:"Chittagong"},
-{s:"coxs-bazar",n:["Cox's Bazar","কক্সবাজার"],v:"chattogram",ready:1,pic:"coxs-bazar/img/math.webp",line:["Make salt from sea water, then 120 km of beach, the islands and Ramu","সাগরের পানি থেকে লবণ বানান, তারপর ১২০ কিলোমিটার সৈকত, দ্বীপ আর রামু"]},
+{s:"coxs-bazar",n:["Cox's Bazar","কক্সবাজার"],v:"chattogram",ready:1,pic:"coxs-bazar/img/sunset.webp",line:["120 km of sea beach, Saint Martin's, Ramu and the salt fields","১২০ কিলোমিটার সমুদ্রসৈকত, সেন্টমার্টিন, রামু আর লবণের মাঠ"]},
 {s:"bandarban",n:["Bandarban","বান্দরবান"],v:"chattogram",ready:1,pic:"bandarban/img/jadi.webp",line:["The monkeys' dam, the king's Rajpunyah and hills in the clouds","বানরের বাঁধ, রাজার রাজপুণ্যাহ আর মেঘের পাহাড়"]},
 {s:"rangamati",n:["Rangamati","রাঙ্গামাটি"],v:"chattogram"},
 {s:"khagrachhari",n:["Khagrachhari","খাগড়াছড়ি"],v:"chattogram"},

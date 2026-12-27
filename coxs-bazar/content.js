@@ -17,6 +17,22 @@ const PLACES=[
  {n:["Inani","ইনানী"],ll:[21.185,92.048],img:"inani",t:["An 18 km beach in Ukhia, known for sharp green and black coral stones.","উখিয়ার ১৮ কিলোমিটার সৈকত, সবুজ-কালো ধারালো প্রবাল পাথরের জন্য পরিচিত।"],w:["Come at low tide to see the stones","পাথর দেখতে ভাটার সময় যান"],h:["About 28 km south of the town","শহর থেকে দক্ষিণে প্রায় ২৮ কিলোমিটার"]},
  {n:["Saint Martin's Island","সেন্টমার্টিন দ্বীপ"],ll:[20.6131,92.3267],img:"stmartin",t:["The country's only coral island, about 9 km off the southern tip of Teknaf.","দেশের একমাত্র প্রবাল দ্বীপ, টেকনাফের দক্ষিণ মাথা থেকে প্রায় ৯ কিলোমিটার দূরে।"],w:["2026–27 season: 1 November to 15 March, with a daily limit","২০২৬-২৭ মৌসুম: ১ নভেম্বর থেকে ১৫ মার্চ, দিনে যাত্রী সীমিত"],h:["By ship only. Check the current permit and ticket rules","শুধু জাহাজে। পাস ও টিকিটের নিয়ম আগে দেখে নিন"]}];
 
+
+// the shore from the town southward, then the beach activities. km: by the sourced distances from town; empty where no source gives one
+const WALK=[
+ {img:"laboni",km:0,n:["Laboni","লাবণী"],t:["The beach nearest the town: horse rides, shell stalls and the evening crowd.","শহরের সবচেয়ে কাছের সৈকত: ঘোড়ায় চড়া, ঝিনুকের দোকান আর বিকেলের ভিড়।"]},
+ {img:"w3",km:null,n:["Marine Drive","মেরিন ড্রাইভ"],t:["From Kolatali an 80 km road runs south with hills on one side and the sea on the other.","কলাতলী থেকে ৮০ কিলোমিটার সড়ক গেছে দক্ষিণে, এক পাশে পাহাড়, অন্য পাশে সাগর।"]},
+ {img:"w2",km:12,n:["Himchari","হিমছড়ি"],t:["The hills come down to the road. Climb up and the whole shore lies below.","পাহাড় নেমে এসেছে রাস্তার ধারে। চূড়ায় উঠলে পুরো সৈকত চোখের নিচে।"]},
+ {img:"w4",km:28,n:["Inani","ইনানী"],t:["Black and green coral stones stand out of the water at low tide.","ভাটায় পানি থেকে জেগে ওঠে কালো-সবুজ প্রবাল পাথর।"]},
+ {img:"w5",km:null,n:["Patuartek","পাটুয়ারটেক"],t:["A stony stretch further along Marine Drive.","মেরিন ড্রাইভ ধরে আরও দক্ষিণে পাথুরে সৈকত।"]},
+ {img:"w6",km:80,n:["Teknaf","টেকনাফ"],t:["Moon-shaped fishing boats rest on a wide, quiet beach near the end of the road.","রাস্তার শেষ দিকে চওড়া, নিরিবিলি সৈকতে বিশ্রাম নেয় বাঁকা চাঁদের মতো মাছ ধরার নৌকা।"]}];
+
+const LIFE=[
+ {img:"horse",n:["Ride a horse","ঘোড়ায় চড়ুন"],t:["Horses wait at Laboni. Agree the fare before you get on.","লাবণীতে ঘোড়া থাকে। চড়ার আগে ভাড়া ঠিক করে নিন।"]},
+ {img:"surf",n:["Surfing","সার্ফিং"],t:["People here surf the waves, and national surfing contests are held on this beach.","এখানকার ছেলেমেয়েরা ঢেউয়ে সার্ফ করে, এই সৈকতে জাতীয় সার্ফিং প্রতিযোগিতা হয়।"]},
+ {img:"net",n:["Watch the net come in","জাল টানা দেখুন"],t:["Fishers ring the shallows with a long net and haul it up the sand together.","জেলেরা অগভীর পানিতে লম্বা জাল ফেলে সবাই মিলে বালুতে টেনে তোলেন।"]},
+ {img:"guard",n:["Heed the lifeguards","লাইফগার্ডের কথা শুনুন"],t:["Lifeguards watch from towers at Laboni. Ask them where it is safe to bathe.","লাবণীতে উঁচু চেয়ারে লাইফগার্ড থাকেন। কোথায় নামা নিরাপদ, জিজ্ঞেস করে নিন।"]}];
+
 // r: normal rain in mm, Cox's Bazar station, 1991 to 2020. s: 1 in the salt season
 const MONTHS=[
  {r:6,s:1,l:["Fish on the racks","মাচায় মাচায় মাছ"],t:["Almost no rain. At Nazirartek the catch dries on bamboo racks. Fog and cold slow the salt pans.","বৃষ্টি প্রায় নেই। নাজিরারটেকে বাঁশের মাচায় মাছ শুকায়। কুয়াশা আর শীতে লবণ হতে দেরি হয়।"],img:"m1",cap:["Nazirartek, January 2026","নাজিরারটেক, জানুয়ারি ২০২৬"]},
@@ -61,6 +77,8 @@ const SOURCES=[
  ["Wikipedia: Adinath Temple","https://en.wikipedia.org/wiki/Adinath_Temple,_Maheshkhali"],
  ["Wikipedia: Kutubdia Beach","https://en.wikipedia.org/wiki/Kutubdia_Beach"],
  ["Wikipedia: Dulhazra Safari Park","https://en.wikipedia.org/wiki/Dulhazra_Safari_Park"],
+ ["Wikimedia Commons: Marine Drive","https://commons.wikimedia.org/wiki/File:Marine_Drive,_Cox%27s_Bazar,_Bangladesh.jpg"],
+ ["Wikimedia Commons: national surfing competition 2026","https://commons.wikimedia.org/w/index.php?search=Eighth+National+Surfing+Competition+Cox%27s+Bazar"],
  ["Wikipedia: Nazirartek","https://en.wikipedia.org/wiki/Nazirartek"],
  ["Wikipedia: Ramkot Banashram","https://en.wikipedia.org/wiki/Ramkot_Banashram"],
  ["Wikipedia: Himchari National Park","https://en.wikipedia.org/wiki/Himchari_National_Park"],
@@ -83,6 +101,15 @@ const SOURCES=[
  ["উইকিপিডিয়া: নুরুল হুদা","https://bn.wikipedia.org/wiki/%E0%A6%A8%E0%A7%81%E0%A6%B0%E0%A7%81%E0%A6%B2_%E0%A6%B9%E0%A7%81%E0%A6%A6%E0%A6%BE_%28%E0%A6%AC%E0%A7%80%E0%A6%B0_%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A7%80%E0%A6%95%29"]];
 // Printed by photos.py get: [title, photographer, licence, page]
 const CREDITS=[
+["Sunsets (Cox's Bazar) in 2025.03","CAPTAIN RAJU","CC0","https://commons.wikimedia.org/wiki/File:Sunsets_(Cox%27s_Bazar)_in_2025.03.jpg"],
+["Cox's bazar sea beach Bangladesh-6","Fahad Faisal","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Cox%27s_bazar_sea_beach_Bangladesh-6.jpg"],
+["Kolatoli Marine Drive","Mohammed Tawsif Salam","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Kolatoli_Marine_Drive.jpg"],
+["Patuartek Pathar Rani Beach","Prititunna","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Patuartek_Pathar_Rani_Beach.jpg"],
+["Moon boat at Teknaf sea beach 01","Rocky Masum","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Moon_boat_at_Teknaf_sea_beach_01.jpg"],
+["MG 7340 Horse and The sea 2","Shirin Kona","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:MG_7340_Horse_and_The_sea_2.jpg"],
+["Beach Fishing","Muhammad Amdad Hossain","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Beach_Fishing.jpg"],
+["Girl surfing at Cox's Bazar 03","Kritzolina","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Girl_surfing_at_Cox%27s_Bazar_03.jpg"],
+["Life guard, Laboni beach","কুউ পুলক","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Life_guard,_Laboni_beach.jpg"],
 ["Salt farming in Cox's Bazar","Ayman Nakib Badhan","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Salt_farming_in_Cox%27s_Bazar.jpg"],
 ["Salt Field-Teknaf","Mahbub Hossain Shaheed (mahosha)","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Salt_Field-Teknaf.jpg"],
 ["Glimpse of Nazirartek Dry fish yard of Cox's Bazar","Ayman Nakib Badhan","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Glimpse_of_Nazirartek_Dry_fish_yard_of_Cox%27s_Bazar.jpg"],
@@ -99,11 +126,10 @@ const CREDITS=[
 ["An elephant at the Dulahazra Safari park","Syed Sajidul Islam","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:An_elephant_at_the_Dulahazra_Safari_park,_Bangladsh.jpg"],
 ["Adinath temple 1","Tanweer Morshed","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Adinath_temple_1.JPG"],
 ["Fish drying at Nazirartek","Ayman Nakib Badhan","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Fish_drying_at_Nazirartek.jpg"],
-["A Sampan boat anchored in the Cox's Bazar sea beach","Syedhasibulhasan","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:A_Sampan_boat_anchored_in_the_Cox%27s_Bazar_sea_beach.jpg"],
 ["Ramu","Ekramul Islam Tuhin","CC BY 3.0","https://commons.wikimedia.org/wiki/File:Ramu.JPG"],
 ["Himchari Hill Top View","Faizmomen","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Himchari_Hill_Top_View.jpg"],
-["Inani Beach, Coxs Bazar, Bangladesh 5","Tanvir Rahat","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Inani_Beach,_Coxs_Bazar,_Bangladesh_5.jpg"],
+["Sunrise over Inani Beach, Cox's Bazar, Bangladesh","MoonlitFrames","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Sunrise_over_Inani_Beach,_Cox%27s_Bazar,_Bangladesh.jpg"],
 ["Sunrise aerial view of Saint Martin’s Island","Khondoker Zobaed","CC BY 4.0","https://commons.wikimedia.org/wiki/File:Sunrise_aerial_view_of_Saint_Martin%E2%80%99s_Island,_Bangladesh.jpg"]];
 
-const CONTENT={title:["Cox's Bazar: where the sea becomes salt","কক্সবাজার: সাগরের পানি যেখানে লবণ হয়"],
+const CONTENT={title:["Cox's Bazar: 120 km of unbroken beach","কক্সবাজার: ১২০ কিলোমিটার টানা সমুদ্রসৈকত"],
  people:PEOPLE,places:PLACES,months:MONTHS,history:HISTORY,lists:LISTS,sources:SOURCES,credits:CREDITS};

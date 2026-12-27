@@ -5,11 +5,11 @@
 <script>if(location.hostname==='sakib-ahmad-dev.github.io')location.replace('https://bangladeshdistricts.pages.dev'+location.pathname.replace('/bangladesh-districts','')+location.search+location.hash)</script> <!-- the site's old address -->
 <link rel="canonical" href="https://bangladeshdistricts.pages.dev/coxs-bazar/">
 <link rel="alternate" type="text/plain" href="guide.txt" title="The guide as plain text">
-<title>Cox's Bazar: where the sea becomes salt</title>
-<meta name="description" content="Cox's Bazar district: make salt the way the farmers do, then the 120 km beach, the islands, Ramu, the year month by month and how to get there. কক্সবাজার: লবণ চাষ, সৈকত, দ্বীপ, রামু, বারো মাস আর যাওয়ার উপায়।">
-<meta property="og:title" content="কক্সবাজার: সাগরের পানি যেখানে লবণ হয়">
-<meta property="og:description" content="লবণের মাঠ, ১২০ কিলোমিটার সৈকত, দ্বীপ আর রামুর বিহার।">
-<meta property="og:image" content="https://bangladeshdistricts.pages.dev/coxs-bazar/img/math.webp">
+<title>Cox's Bazar: 120 km of unbroken beach</title>
+<meta name="description" content="Cox's Bazar: walk the 120 km sea beach from Laboni to Teknaf, then the islands, Ramu, the salt fields, the year month by month and how to get there. কক্সবাজার সমুদ্রসৈকত: লাবণী থেকে টেকনাফ, দ্বীপ, রামু, বারো মাস আর যাওয়ার উপায়।">
+<meta property="og:title" content="কক্সবাজার: ১২০ কিলোমিটার টানা সমুদ্রসৈকত">
+<meta property="og:description" content="সৈকত ধরে হাঁটুন, তারপর দ্বীপ, রামু আর লবণের মাঠ।">
+<meta property="og:image" content="https://bangladeshdistricts.pages.dev/coxs-bazar/img/sunset.webp">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="../kit/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,10 +24,10 @@
   <button class="lang" id="lang" lang="bn">বাংলা</button>
   <button class="burger" id="burger" aria-expanded="false" aria-controls="menu"><span data-bn="সূচি">Contents</span></button>
   <nav class="menu" id="menu">
-    <i class="flow" aria-hidden="true"></i>
-    <a href="#signature" data-bn="লবণ বানান">Make salt</a>
-    <a href="#year" data-bn="বারো মাস">The year</a>
+    <a href="#signature" data-bn="সৈকত">The beach</a>
     <a href="#places" data-bn="জায়গা">Places</a>
+    <a href="#salt-part" data-bn="লবণ মাঠ">Salt fields</a>
+    <a href="#year" data-bn="বারো মাস">The year</a>
     <a href="#history" data-bn="ইতিহাস">History</a>
     <a href="#people" data-bn="মানুষ">People</a>
     <a href="#trip" data-bn="কীভাবে যাবেন">Getting there</a>
@@ -35,18 +35,53 @@
 </header>
 
 <main id="top">
-<section class="shore">
-  <img src="img/math.webp" alt="" fetchpriority="high">
-  <div class="slab">
-    <h1 data-bn="যে সাগর দেখতে আসেন, তার পানি শুকিয়েই হয় দেশের বেশির ভাগ লবণ।">The sea you come to look at is dried into most of the country's salt.</h1>
-    <p data-bn="কক্সবাজার জেলা। ১২০ কিলোমিটার সৈকতের পেছনে মাইলের পর মাইল লবণের মাঠ।">Cox's Bazar district. Behind 120 km of beach lie mile after mile of salt pans.</p>
-    <a class="go" href="#signature" data-bn="নিজে লবণ বানান">Make salt yourself</a>
+<section class="dusk">
+  <img src="img/sunset.webp" alt="" fetchpriority="high">
+  <div class="title">
+    <h1 data-bn="১২০ কিলোমিটার টানা বালু, সামনে শুধু সাগর।">120 kilometres of unbroken sand, and nothing ahead but sea.</h1>
+    <p data-bn="কক্সবাজার। বিকেল হলে সবাই এসে দাঁড়ায় সূর্য ডোবা দেখতে।">Cox's Bazar. At evening everyone comes down to watch the sun go.</p>
+    <a class="go" href="#signature" data-bn="সৈকত ধরে ঘুরে দেখুন">See the shore</a>
   </div>
 </section>
 
-<section id="signature" class="pan p1">
+<section id="signature" class="wash shore">
+  <h2 data-bn="সৈকত ধরে দক্ষিণে">South along the shore</h2>
+  <p class="lead" data-bn="পাশে টানুন, শহর থেকে টেকনাফ পর্যন্ত।">Swipe sideways, from the town to Teknaf.</p>
+  <ol id="walk" tabindex="0"></ol>
+  <div class="ruler">
+    <button id="back" type="button" data-bn="আগের">Back</button>
+    <p id="km" aria-live="polite"></p>
+    <button id="on" type="button" data-bn="পরের">Next</button>
+  </div>
+
+  <div class="tide">
+    <div>
+      <h3 data-bn="জোয়ারে এক রকম, ভাটায় আরেক রকম">One beach at high tide, another at low</h3>
+      <p id="tidetext" aria-live="polite"></p>
+      <div class="acts"><button type="button" data-tide="0" data-bn="জোয়ার">High tide</button><button type="button" data-tide="1" data-bn="ভাটা">Low tide</button></div>
+    </div>
+    <div class="section" id="beach" aria-hidden="true"><i class="land"></i><i class="water"></i><b id="width"></b></div>
+  </div>
+
+  <h3 class="lifeh" data-bn="সৈকতে যা করবেন">On the beach</h3>
+  <ul id="life"></ul>
+</section>
+
+<section id="places" class="wash places">
+  <h2 data-bn="উত্তর থেকে দক্ষিণে">From north to south</h2>
+  <p class="lead" data-bn="জেলাটা লম্বা আর সরু, তাই জায়গাগুলো সাজানো আছে উপর থেকে নিচে।">The district is long and narrow, so the places run from top to bottom.</p>
+  <div class="coast">
+    <figure class="chart"><svg id="map" role="img" aria-label="কক্সবাজারের মানচিত্র"></svg>
+      <figcaption data-bn="অবস্থান আনুমানিক। নতুন ঈদগাঁও ও মাতামুহুরী উপজেলা মানচিত্রে আলাদা করে দেখানো নেই।">Positions are approximate. The newer Eidgaon and Matamuhuri upazilas are not shown separately.</figcaption></figure>
+    <ol id="pick"></ol>
+    <div id="card" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="salt-part" class="wash salt-part">
   <div class="intro">
-    <h2 data-bn="এক খোপ মাঠ, আপনার হাতে">One salt pan, in your hands</h2>
+    <img class="salt-pic" src="img/math.webp" alt="" loading="lazy">
+    <h2 data-bn="সৈকতের পেছনে লবণের মাঠ">Behind the beach, the salt fields</h2>
     <p data-bn="কক্সবাজার আর পাশের বাঁশখালীতে ৪০ হাজারের বেশি চাষি শীত থেকে গ্রীষ্ম পর্যন্ত লবণ ফলান। দেশের লবণের প্রায় ৮৭ ভাগ আসে কক্সবাজার থেকে।">More than 40,000 farmers in Cox's Bazar and neighbouring Banshkhali grow salt from winter into summer. About 87 per cent of the country's salt comes from Cox's Bazar.</p>
   </div>
   <div class="work">
@@ -64,9 +99,9 @@
   <p class="after" data-bn="আসল মাঠে সাগরের পানি ছয়-সাতটা খোপ পার হয়, প্রতি খোপে আরও নোনা হয়। শেষ খোপে সাত থেকে দশ দিনে দানা বাঁধে, ভালো লবণের জন্য লাগে বারো থেকে পনেরো দিন।">In the real fields sea water passes through six or seven pans, saltier in each. Crystals form in the last one in seven to ten days; good salt takes twelve to fifteen.</p>
 </section>
 
-<section id="year" class="pan p2">
-  <h2 data-bn="একই মাঠে বারো মাস">Twelve months on the same ground</h2>
-  <p class="lead" data-bn="খোপে নীল পানি যত উঁচু, সে মাসে বৃষ্টি তত বেশি। সাদা স্তূপ মানে লবণের মৌসুম।">The higher the blue water in a square, the more rain that month. A white heap means salt season.</p>
+<section id="year" class="wash year">
+  <h2 data-bn="সাগরপারের বারো মাস">Twelve months by the sea</h2>
+  <p class="lead" data-bn="ঢেউ যত উঁচু, সে মাসে বৃষ্টি তত বেশি।">The higher the wave, the more rain that month.</p>
   <div id="months"></div>
   <div class="month">
     <figure id="yearpic"></figure>
@@ -75,28 +110,17 @@
   <p class="small" data-bn="বৃষ্টির হিসাব: কক্সবাজার আবহাওয়া কেন্দ্রের ১৯৯১–২০২০ সালের গড়।">Rain figures: 1991–2020 normals, Cox's Bazar weather station.</p>
 </section>
 
-<section id="places" class="pan p3">
-  <h2 data-bn="উত্তর থেকে দক্ষিণে">From north to south</h2>
-  <p class="lead" data-bn="জেলাটা লম্বা আর সরু, তাই জায়গাগুলো সাজানো আছে উপর থেকে নিচে।">The district is long and narrow, so the places run from top to bottom.</p>
-  <div class="coast">
-    <figure class="chart"><svg id="map" role="img" aria-label="কক্সবাজারের মানচিত্র"></svg>
-      <figcaption data-bn="অবস্থান আনুমানিক। নতুন ঈদগাঁও ও মাতামুহুরী উপজেলা মানচিত্রে আলাদা করে দেখানো নেই।">Positions are approximate. The newer Eidgaon and Matamuhuri upazilas are not shown separately.</figcaption></figure>
-    <ol id="pick"></ol>
-    <div id="card" aria-live="polite"></div>
-  </div>
-</section>
-
-<section id="history" class="pan p4">
-  <h2 data-bn="বালুতে জোয়ারের দাগ">Tide lines in the sand</h2>
+<section id="history" class="wash history">
+  <h2 data-bn="কক্সবাজারের ইতিহাস">How Cox's Bazar came to be</h2>
   <ol id="ledger"></ol>
 </section>
 
-<section id="people" class="pan p5">
+<section id="people" class="wash people">
   <h2 data-bn="এই মাটির মানুষ">People of this soil</h2>
   <ul id="names"></ul>
 </section>
 
-<section id="trip" class="pan p6">
+<section id="trip" class="wash trip">
   <h2 data-bn="কীভাবে যাবেন">Getting there</h2>
   <div class="ways">
     <div><h3 data-bn="ট্রেনে">By train</h3><p data-bn="ঢাকার কমলাপুর থেকে সরাসরি ট্রেন আছে, যেমন কক্সবাজার এক্সপ্রেস ও পর্যটক এক্সপ্রেস।">Direct trains run from Kamalapur in Dhaka, such as the Cox's Bazar Express and Parjatak Express.</p></div>
@@ -118,7 +142,7 @@
   <p data-bn="এটি একটি স্বাধীন পরিচিতিমূলক সাইট, সরকারি ওয়েবসাইট নয়। ভাড়া, সময়সূচি ও নিয়ম বদলাতে পারে।">An independent introduction to the district, not a government website. Fares, timetables and rules can change.</p>
   <p><a href="../" target="_blank" rel="noopener" data-bn="অন্য জেলা খুঁজুন">Find another district</a> <a href="../contact/" target="_blank" rel="noopener" data-bn="ওয়েবসাইট বানাতে চান?">Need a website?</a></p>
   <details><summary data-bn="ছবির কৃতিত্ব">Picture credits</summary>
-    <p data-bn="সব আলোকচিত্র উইকিমিডিয়া কমন্স থেকে, শুধু আকার ছোট করা হয়েছে। লবণের খোপের খেলাটি আঁকা।">All photographs are from Wikimedia Commons, only made smaller. The salt pan you work is a drawing.</p>
+    <p data-bn="সব আলোকচিত্র উইকিমিডিয়া কমন্স থেকে, শুধু আকার ছোট করা হয়েছে। জোয়ার-ভাটা আর লবণের খোপের ছবি দুটি আঁকা।">All photographs are from Wikimedia Commons, only made smaller. The tide diagram and the salt pan you work are drawings.</p>
     <ul id="credits"></ul></details>
   <details><summary data-bn="তথ্যসূত্র">Sources</summary><ul id="sources"></ul></details>
 </footer>

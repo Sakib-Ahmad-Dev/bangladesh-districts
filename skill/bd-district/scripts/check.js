@@ -15,6 +15,8 @@ if(!home){ // files
   if(kb>6000)warn.push(`pictures total ${kb/1024|0} MB`);
 }
 if(!home&&!fs.existsSync(`${R}/${slug}/scenes.js`)){const r=require('child_process').spawnSync('node',[__dirname+'/forms.js',slug],{encoding:'utf8'});(r.stdout+r.stderr).split('\n').filter(l=>/^FIX/.test(l)).forEach(l=>bad.push('form: '+l.slice(7)));if(r.status&&!/FIX/.test(r.stdout))bad.push('forms.js did not run: '+r.stderr.slice(0,200))}
+if(home){const h=fs.readFileSync(R+'/home.js','utf8'),part=(a,z)=>h.slice(h.indexOf(a),h.indexOf(z,h.indexOf(a)));
+  for(const m of fs.readFileSync(R+'/districts.js','utf8').matchAll(/\{s:"([^"]+)"[^\n]*ready:1/g))for(const[n,s]of[['KINDS',part('const KINDS=','];')],['SEASONS',part('const SEASONS=',']];')]])if(!s.includes(m[1]+'/'))bad.push(`home.js ${n} has no place from ${m[1]}`)}
 srv.listen(0,'127.0.0.1',async()=>{const U=`http://127.0.0.1:${srv.address().port}/${home?'':slug+'/'}`;
 const b=await pp.launch({executablePath:process.env.CHROME||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:'new'});
 const grid=async(im,h,W,out)=>{const t=await Promise.all(im.map(x=>sharp(x).resize({height:h}).toBuffer({resolveWithObject:true})));let x=0,y=0;const c=[];for(const o of t){if(x+o.info.width>W){x=0;y+=h+6}c.push({input:o.data,left:x,top:y});x+=o.info.width+6}

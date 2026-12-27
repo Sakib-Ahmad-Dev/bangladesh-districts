@@ -24,7 +24,7 @@ If the district is already `ready:1`, this is an edit: open its files, change wh
 
 ### 1. Research, and find the one thing
 
-Read `references/research.md`. Come away with the signature thing (the subject locals are proudest of, which gives the page its form and its first chapter), 6 to 8 places, 2 to 4 people, something true and different for each of the twelve months, a short history, how to get there, and a source for every fact. Keep notes in `REPO/work/<slug>/notes.md` with the link beside each fact.
+Read `references/research.md`. Come away with the signature thing (which gives the page its form and its first chapter: if the whole country knows the district for one thing, as it knows Cox's Bazar for its sea beach, that is it; otherwise the subject locals are proudest of), 6 to 8 places, 2 to 4 people, something true and different for each of the twelve months, a short history, how to get there, and a source for every fact. Keep notes in `REPO/work/<slug>/notes.md` with the link beside each fact.
 
 ### 2. Find pictures from that district
 
@@ -61,7 +61,7 @@ It compares the page with the earlier ones, opens it at five sizes in both langu
 
 ### 6. Publish
 
-In `districts.js` give the district `ready:1`, `pic:"<slug>/img/<name>.webp"` and `line:["…","…"]`. The home page updates itself from that: it asks "দেশের বাড়ি কোথায়?", the visitor types a district or picks a division and then the district on the map (nobody should have to scroll past other districts to find theirs), and `pic` fills the district's outline there, so choose a picture whose subject survives that cut (add `pos`), and look at it on the map. Add its row to the table in `README.md`. Run `node S/scripts/find.js` (again after any later text change): it writes the sitemap, `llms.txt`, each `guide.txt` and the plain home page links that Google and AI tools read. Run `node S/scripts/check.js home`, then commit and push only that work. Asking for a district page is the go-ahead to publish it to this repo; if the user says to hold, stop before the push. Commit with the repo's own git identity (a no-reply address): never put the user's email in public files or commits. Pages takes a minute or two; confirm the live page and its pictures load before giving the link.
+In `districts.js` give the district `ready:1`, `pic:"<slug>/img/<name>.webp"` and `line:["…","…"]`. The home page updates itself from that: it asks "দেশের বাড়ি কোথায়?", the visitor types a district or picks a division and then the district on the map (nobody should have to scroll past other districts to find theirs), and `pic` fills the district's outline there, so choose a picture whose subject survives that cut (add `pos`), and look at it on the map. Add its row to the table in `README.md`. In `home.js` add its places to `KINDS` (what would you like to see; add a kind if none fits) and `SEASONS` (where to go by month): these lists are written by hand and nothing fills them for you. Run `node S/scripts/find.js` (again after any later text change): it writes the sitemap, `llms.txt`, each `guide.txt` and the plain home page links that Google and AI tools read. Run `node S/scripts/check.js home`, then commit and push only that work. Asking for a district page is the go-ahead to publish it to this repo; if the user says to hold, stop before the push. Commit with the repo's own git identity (a no-reply address): never put the user's email in public files or commits. Pages takes a minute or two; confirm the live page and its pictures load before giving the link.
 
 ### 7. Report
 
@@ -71,7 +71,8 @@ Give the live link first, then in a few plain sentences: what form the page take
 
 - No two districts get the same layout, vibe or sections. The skill's research, honesty, checks and publishing stay; the form is new each time.
 - Bangla is the default language, English one tap away. Write natural Bangla, not translated English. Buttons say what they do in the words Bangladeshi sites use (ঘুরে দেখুন, ছবি ডাউনলোড করুন, অন্য জেলা খুঁজুন), never a clever or poetic line: "আবার বলি" and "বাড়ি চলুন" were rejected.
-- The signature thing comes first, before the famous sights.
+- What the district is famous for comes first. They rejected a Cox's Bazar page led by salt farming with the beach further down. Quieter local subjects get their own chapter after it.
+- A new district must show up in every section of the home page, not only the district list.
 - Hero text must be easy to read on the picture. They noticed when it was not.
 - Every month in the month picker needs its own words and its own picture. Repeats look like a mistake.
 - A link that leaves the page opens in a new tab: `target="_blank" rel="noopener"`. Links to a part of the same page (`#…`) do not.
