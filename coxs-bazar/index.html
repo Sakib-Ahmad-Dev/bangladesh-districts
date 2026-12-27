@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<script>if(location.hostname==='sakib-ahmad-dev.github.io')location.replace('https://bangladeshdistricts.pages.dev'+location.pathname.replace('/bangladesh-districts','')+location.search+location.hash)</script> <!-- the site's old address -->
+<link rel="canonical" href="https://bangladeshdistricts.pages.dev/coxs-bazar/">
+<link rel="alternate" type="text/plain" href="guide.txt" title="The guide as plain text">
+<title>Cox's Bazar: where the sea becomes salt</title>
+<meta name="description" content="Cox's Bazar district: make salt the way the farmers do, then the 120 km beach, the islands, Ramu, the year month by month and how to get there. কক্সবাজার: লবণ চাষ, সৈকত, দ্বীপ, রামু, বারো মাস আর যাওয়ার উপায়।">
+<meta property="og:title" content="কক্সবাজার: সাগরের পানি যেখানে লবণ হয়">
+<meta property="og:description" content="লবণের মাঠ, ১২০ কিলোমিটার সৈকত, দ্বীপ আর রামুর বিহার।">
+<meta property="og:image" content="https://bangladeshdistricts.pages.dev/coxs-bazar/img/math.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../kit/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mina:wght@400;700&display=swap">
+<link rel="stylesheet" href="../kit/base.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<a class="skip" href="#places" data-bn="সরাসরি জায়গার তালিকায় যান">Skip to the places</a>
+<header class="bar" id="bar">
+  <a class="name" href="#top" data-bn="কক্সবাজার">Cox's Bazar</a>
+  <button class="lang" id="lang" lang="bn">বাংলা</button>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu"><span data-bn="সূচি">Contents</span></button>
+  <nav class="menu" id="menu">
+    <i class="flow" aria-hidden="true"></i>
+    <a href="#signature" data-bn="লবণ বানান">Make salt</a>
+    <a href="#year" data-bn="বারো মাস">The year</a>
+    <a href="#places" data-bn="জায়গা">Places</a>
+    <a href="#history" data-bn="ইতিহাস">History</a>
+    <a href="#people" data-bn="মানুষ">People</a>
+    <a href="#trip" data-bn="কীভাবে যাবেন">Getting there</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="shore">
+  <img src="img/math.webp" alt="" fetchpriority="high">
+  <div class="slab">
+    <h1 data-bn="যে সাগর দেখতে আসেন, তার পানি শুকিয়েই হয় দেশের বেশির ভাগ লবণ।">The sea you come to look at is dried into most of the country's salt.</h1>
+    <p data-bn="কক্সবাজার জেলা। ১২০ কিলোমিটার সৈকতের পেছনে মাইলের পর মাইল লবণের মাঠ।">Cox's Bazar district. Behind 120 km of beach lie mile after mile of salt pans.</p>
+    <a class="go" href="#signature" data-bn="নিজে লবণ বানান">Make salt yourself</a>
+  </div>
+</section>
+
+<section id="signature" class="pan p1">
+  <div class="intro">
+    <h2 data-bn="এক খোপ মাঠ, আপনার হাতে">One salt pan, in your hands</h2>
+    <p data-bn="কক্সবাজার আর পাশের বাঁশখালীতে ৪০ হাজারের বেশি চাষি শীত থেকে গ্রীষ্ম পর্যন্ত লবণ ফলান। দেশের লবণের প্রায় ৮৭ ভাগ আসে কক্সবাজার থেকে।">More than 40,000 farmers in Cox's Bazar and neighbouring Banshkhali grow salt from winter into summer. About 87 per cent of the country's salt comes from Cox's Bazar.</p>
+  </div>
+  <div class="work">
+    <ol class="steps" id="steps" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+    <div class="field">
+      <canvas id="salt" width="800" height="600" role="img" aria-label="লবণের খোপ"></canvas>
+      <p class="day" id="day"></p>
+    </div>
+    <div class="ctl">
+      <h3 id="stitle"></h3>
+      <p id="stext" aria-live="polite"></p>
+      <div class="acts"><button id="act"></button><button id="rain"></button></div>
+    </div>
+  </div>
+  <p class="after" data-bn="আসল মাঠে সাগরের পানি ছয়-সাতটা খোপ পার হয়, প্রতি খোপে আরও নোনা হয়। শেষ খোপে সাত থেকে দশ দিনে দানা বাঁধে, ভালো লবণের জন্য লাগে বারো থেকে পনেরো দিন।">In the real fields sea water passes through six or seven pans, saltier in each. Crystals form in the last one in seven to ten days; good salt takes twelve to fifteen.</p>
+</section>
+
+<section id="year" class="pan p2">
+  <h2 data-bn="একই মাঠে বারো মাস">Twelve months on the same ground</h2>
+  <p class="lead" data-bn="খোপে নীল পানি যত উঁচু, সে মাসে বৃষ্টি তত বেশি। সাদা স্তূপ মানে লবণের মৌসুম।">The higher the blue water in a square, the more rain that month. A white heap means salt season.</p>
+  <div id="months"></div>
+  <div class="month">
+    <figure id="yearpic"></figure>
+    <div id="now" aria-live="polite"></div>
+  </div>
+  <p class="small" data-bn="বৃষ্টির হিসাব: কক্সবাজার আবহাওয়া কেন্দ্রের ১৯৯১–২০২০ সালের গড়।">Rain figures: 1991–2020 normals, Cox's Bazar weather station.</p>
+</section>
+
+<section id="places" class="pan p3">
+  <h2 data-bn="উত্তর থেকে দক্ষিণে">From north to south</h2>
+  <p class="lead" data-bn="জেলাটা লম্বা আর সরু, তাই জায়গাগুলো সাজানো আছে উপর থেকে নিচে।">The district is long and narrow, so the places run from top to bottom.</p>
+  <div class="coast">
+    <figure class="chart"><svg id="map" role="img" aria-label="কক্সবাজারের মানচিত্র"></svg>
+      <figcaption data-bn="অবস্থান আনুমানিক। নতুন ঈদগাঁও ও মাতামুহুরী উপজেলা মানচিত্রে আলাদা করে দেখানো নেই।">Positions are approximate. The newer Eidgaon and Matamuhuri upazilas are not shown separately.</figcaption></figure>
+    <ol id="pick"></ol>
+    <div id="card" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="history" class="pan p4">
+  <h2 data-bn="বালুতে জোয়ারের দাগ">Tide lines in the sand</h2>
+  <ol id="ledger"></ol>
+</section>
+
+<section id="people" class="pan p5">
+  <h2 data-bn="এই মাটির মানুষ">People of this soil</h2>
+  <ul id="names"></ul>
+</section>
+
+<section id="trip" class="pan p6">
+  <h2 data-bn="কীভাবে যাবেন">Getting there</h2>
+  <div class="ways">
+    <div><h3 data-bn="ট্রেনে">By train</h3><p data-bn="ঢাকার কমলাপুর থেকে সরাসরি ট্রেন আছে, যেমন কক্সবাজার এক্সপ্রেস ও পর্যটক এক্সপ্রেস।">Direct trains run from Kamalapur in Dhaka, such as the Cox's Bazar Express and Parjatak Express.</p></div>
+    <div><h3 data-bn="বাসে">By bus</h3><p data-bn="ঢাকা থেকে সড়কপথে সাধারণত ৯ থেকে ১২ ঘণ্টা লাগে, যানজটের ওপর নির্ভর করে।">By road from Dhaka it usually takes 9 to 12 hours, depending on traffic.</p></div>
+    <div><h3 data-bn="উড়োজাহাজে">By air</h3><p data-bn="ঢাকার শাহজালাল থেকে কক্সবাজার বিমানবন্দরে নিয়মিত ফ্লাইট আছে।">There are regular flights from Dhaka's Shahjalal airport to Cox's Bazar.</p></div>
+  </div>
+  <div class="care">
+    <h3 data-bn="খেয়াল রাখুন">Take care</h3>
+    <ul>
+      <li data-bn="ভাটার সময় সৈকতে চোরাবালি দেখা দেয়। সাগরে নামার আগে জোয়ার-ভাটার সময় জেনে নিন।">Quicksand appears on the beach at low tide. Know the tide times before you go into the sea.</li>
+      <li data-bn="সেন্টমার্টিনে রাতে সৈকতে আলো জ্বালানো, জোরে গান ও বারবিকিউ নিষেধ। কেয়াবনে ঢোকা ও কেয়া ফল তোলা যাবে না।">On Saint Martin's, lights on the beach at night, loud music and barbecues are banned. Keep out of the screwpine groves and leave the fruit.</li>
+      <li data-bn="লবণ মাঠ কারও রুজি। আইল ধরে হাঁটুন, পলিথিনে পা দেবেন না, ছবি তোলার আগে জিজ্ঞেস করুন।">A salt field is someone's living. Walk on the ridges, stay off the polythene and ask before photographing.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p data-bn="এটি একটি স্বাধীন পরিচিতিমূলক সাইট, সরকারি ওয়েবসাইট নয়। ভাড়া, সময়সূচি ও নিয়ম বদলাতে পারে।">An independent introduction to the district, not a government website. Fares, timetables and rules can change.</p>
+  <p><a href="../" target="_blank" rel="noopener" data-bn="অন্য জেলা খুঁজুন">Find another district</a> <a href="../contact/" target="_blank" rel="noopener" data-bn="ওয়েবসাইট বানাতে চান?">Need a website?</a></p>
+  <details><summary data-bn="ছবির কৃতিত্ব">Picture credits</summary>
+    <p data-bn="সব আলোকচিত্র উইকিমিডিয়া কমন্স থেকে, শুধু আকার ছোট করা হয়েছে। লবণের খোপের খেলাটি আঁকা।">All photographs are from Wikimedia Commons, only made smaller. The salt pan you work is a drawing.</p>
+    <ul id="credits"></ul></details>
+  <details><summary data-bn="তথ্যসূত্র">Sources</summary><ul id="sources"></ul></details>
+</footer>
+<script src="map.js"></script>
+<script src="content.js"></script>
+<script src="../kit/page.js"></script>
+<script src="salt.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

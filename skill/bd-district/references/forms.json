@@ -111,5 +111,19 @@
   "history": "moat-walk: the palace's real moats from the map, the years standing round them clockwise",
   "trip": "sweet-box: the one square thing, a tied box with its label",
   "motion": "stirring: paddles and wheels turn as you scroll or drag"
+ },
+ "coxs-bazar": {
+   "form": "salt-pans: the salt field seen from above, every part a pan held by clay ridges, the water paler and saltier down the page",
+   "opening": "field-from-above: a drone view of the pans with one slab of salt laid on it",
+   "ground": "brine: clay ridges round water that turns from deep green to white",
+   "type": "Mina: display and reading in one family",
+   "nav": "channel: a water channel down the side with a gate for each part, filling as you go",
+   "signature": "salt-pan: level the ground, lay polythene, let brine in, give it sun or rain, gather the heap",
+   "places": "north-to-south: the tall district map, the places in a column beside it in the order they lie",
+   "months": "rain-beds: twelve squares of one field, rain standing in each and a heap in salt months",
+   "people": "salt-heaps: a heap on the bank for each",
+   "history": "tide-lines: each date under a line of foam",
+   "trip": "ridged-ways: three ways in held by ridges, care on black polythene",
+   "motion": "filling: the channel fills with scrolling"
  }
 }

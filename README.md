@@ -10,6 +10,7 @@ Live: https://bangladeshdistricts.pages.dev/
 | Sylhet | https://bangladeshdistricts.pages.dev/sylhet/ |
 | Tangail | https://bangladeshdistricts.pages.dev/tangail/ |
 | Natore | https://bangladeshdistricts.pages.dev/natore/ |
+| Cox's Bazar | https://bangladeshdistricts.pages.dev/coxs-bazar/ |
 | Bandarban | https://bangladeshdistricts.pages.dev/bandarban/ |
 | Satkhira | https://bangladeshdistricts.pages.dev/satkhira/ |
 | Kurigram | https://bangladeshdistricts.pages.dev/kurigram/ |
